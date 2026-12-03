@@ -8,16 +8,18 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "node server/index.js",
-    "dev": "node --watch-path=server --watch-path=public server/index.js",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node --env-file-if-exists=.env --watch-path=server --watch-path=public server/index.js",
     "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
     "test:unit": "node --test \"test/unit/*.test.js\"",
     "test:integration": "node --test \"test/integration/*.test.js\"",
-    "verify": "node scripts/verify-certificate.mjs",
-    "seed": "node scripts/seed-control-accounts.mjs",
-    "smoke": "node scripts/smoke-e2e.mjs",
-    "hcs:create-topic": "node scripts/create-topic.mjs",
-    "mcp": "node server/mcp/stdio.js"
+    "verify": "node --env-file-if-exists=.env scripts/verify-certificate.mjs",
+    "seed": "node --env-file-if-exists=.env scripts/seed-control-accounts.mjs",
+    "smoke": "node --env-file-if-exists=.env scripts/smoke-e2e.mjs",
+    "hcs:create-topic": "node --env-file-if-exists=.env scripts/create-topic.mjs",
+    "mcp": "node --env-file-if-exists=.env server/mcp/stdio.js",
+    "pay": "node --env-file-if-exists=.env scripts/pay-and-audit.mjs",
+    "ui:check": "node scripts/ui-check.cjs"
   },
   "license": "MIT",
   "dependencies": {
@@ -26,7 +28,9 @@
     "@fastify/rate-limit": "^11.3.0",
     "@fastify/static": "^11.0.0",
     "@hiero-ledger/sdk": "^2.91.0",
-    "fastify": "^5.12.8"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "fastify": "^5.12.8",
+    "zod": "^4.6.7"
   },
   "overrides": {
     "ws": "^8.23.1"

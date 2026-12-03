@@ -17,6 +17,7 @@ import { readTopicMessage, readTopicInfo } from './hcs/hedera.js';
 import { parseCertMessage, verifyReportAgainstMessage } from './hcs/certificate.js';
 import { shouldPay } from './should-pay.js';
 import { verdictBadge } from '../brand/components/badge.js';
+import { registerMcp } from './mcp/http.js';
 
 const PUBLIC = path.join(ROOT, 'public');
 const PAGES = { '/': 'index.html', '/verificar': 'verify.html', '/salon': 'hall.html', '/metodologia': 'methodology.html' };
@@ -248,6 +249,8 @@ export async function buildApp(svc, { logger = true } = {}) {
       return auditFailure(req, reply, e);
     }
   });
+
+  if (cfg.mcp.enabled) await registerMcp(app, svc);
 
   app.get('/badge/:file', async (req, reply) => {
     const m = /^(0\.0\.\d{1,12})\.svg$/.exec(req.params.file);
