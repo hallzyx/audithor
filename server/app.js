@@ -8,7 +8,8 @@ import cors from '@fastify/cors';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { ROOT, publicConfig, formatPrice } from './config.js';
-import { normalizeAccountId, isSha256Hex } from './lib/ids.js';
+import { normalizeAccountId, isSha256Hex, normalizeEnsName } from './lib/ids.js';
+import { accountFromLabel } from './ens/ens.js';
 import { AuditError } from './audit/engine.js';
 import { MirrorError } from './audit/mirror.js';
 import { safeError } from './services.js';
@@ -110,7 +111,7 @@ export async function buildApp(svc, { logger = true } = {}) {
       },
     },
     async (req, reply) => {
-      const account = normalizeAccountId(req.body.account);
+      const account = normalizeAccountId(req.body.account) || accountFromEns(req.body.account);
       if (!account) return reply.code(400).send(err('bad_account', 'Eso no es una cuenta Hedera. Usa el formato 0.0.12345.'));
       const owners = [];
       for (const o of req.body.owners || []) {
@@ -293,3 +294,13 @@ export async function buildApp(svc, { logger = true } = {}) {
 }
 
 const err = (code, message) => ({ error: { code, message } });
+
+/** RF-01 (P1): acepta un nombre rúnico de Audithor (0-0-N.<padre>.eth) y lo traduce a 0.0.N sin red. */
+function accountFromEns(input) {
+  const name = normalizeEnsName(input);
+  if (!name) return null;
+  const parent = (process.env.ENS_PARENT_NAME || '').toLowerCase();
+  const [label, ...rest] = name.split('.');
+  if (parent && rest.join('.') !== parent) return null;
+  return normalizeAccountId(accountFromLabel(label) || '');
+}

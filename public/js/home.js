@@ -3,6 +3,7 @@ import { hallCard, emptyHall } from './hall-card.js';
 import { mountVerdictScene, playVerdict } from '/brand/motion/bonk.js';
 
 const ID_RE = /^0\.0\.\d{1,12}(?:-[a-z]{5})?$/i;
+const ENS_RE = /^0-0-\d{1,12}(\.[a-z0-9-]+)+\.eth$/i;
 const form = $('#audit-form');
 const input = $('#account');
 const err = $('#account-error');
@@ -20,7 +21,7 @@ function clearError() {
 }
 input.addEventListener('input', () => {
   const v = input.value.trim();
-  if (!v || ID_RE.test(v) || /^[\d.]*$/.test(v)) clearError();
+  if (!v || ID_RE.test(v) || ENS_RE.test(v) || /^[\d.]*$/.test(v) || /^[0-9a-z.-]*$/i.test(v)) clearError();
   else showError('Eso no es una cuenta Hedera. Usa el formato 0.0.12345.');
 });
 
@@ -53,7 +54,7 @@ function busy(on) {
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const account = input.value.trim().toLowerCase();
-  if (!ID_RE.test(account)) {
+  if (!ID_RE.test(account) && !ENS_RE.test(account)) {
     showError('Eso no es una cuenta Hedera. Usa el formato 0.0.12345.');
     input.focus();
     return;

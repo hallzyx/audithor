@@ -6,12 +6,14 @@ import { Store } from './store.js';
 import { HederaPublisher } from './hcs/hedera.js';
 import { buildCertMessage } from './hcs/certificate.js';
 import { HttpFacilitator } from './x402/facilitator.js';
+import { EnsRegistrar } from './ens/ens.js';
 
 export async function createServices(cfg, overrides = {}) {
   const mirror = overrides.mirror || new MirrorClient({ baseUrl: cfg.mirrorUrl });
   const store = overrides.store || (await new Store(cfg.dataDir).init());
   const publisher = overrides.publisher || new HederaPublisher(cfg);
   const facilitator = overrides.facilitator || new HttpFacilitator({ baseUrl: cfg.x402.facilitatorUrl });
+  const ens = overrides.ens || new EnsRegistrar(cfg);
   const inflight = new Map();
   let running = 0;
   const MAX_CONCURRENT = 3;
@@ -75,6 +77,13 @@ export async function createServices(cfg, overrides = {}) {
       const r = await publisher.publish(t, message);
       const cert = { status: 'published', topicId: t, sequence: r.sequence, transactionId: r.transactionId, topicUrl: `${cfg.hashscanBase}/topic/${t}`, message };
       await store.updateEntry(hash, { cert: { status: 'published', topicId: t, sequence: r.sequence, transactionId: r.transactionId } });
+      if (ens.configured) {
+        // P1: nombre rúnico ENS en segundo plano (no bloquea la respuesta)
+        ens
+          .register(report, cert)
+          .then((e) => store.updateEntry(hash, { ens: { name: e.name, txs: e.txs } }))
+          .catch((e) => store.updateEntry(hash, { ens: { error: safeError(e) } }));
+      }
       return cert;
     } catch (e) {
       const cert = { status: 'failed', error: safeError(e), message };
@@ -83,7 +92,7 @@ export async function createServices(cfg, overrides = {}) {
     }
   }
 
-  return { cfg, mirror, store, publisher, facilitator, audit, certify, reportUrl, topicId };
+  return { cfg, mirror, store, publisher, facilitator, ens, audit, certify, reportUrl, topicId };
 }
 
 /** Mensaje de error sin secretos ni trazas. */

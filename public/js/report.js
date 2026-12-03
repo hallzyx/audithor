@@ -255,7 +255,7 @@ function stone(r, meta, cfg) {
     { class: 'aud-stone', ...(r.verdict.code !== 'none' ? { 'data-verdict': r.verdict.code } : {}), 'aria-labelledby': 'stone-name' },
     el('p', { class: 'aud-stone__eyebrow' }, published ? `Piedra rúnica · N.º ${String(cert.sequence).padStart(4, '0')}` : 'Piedra rúnica · sin grabar'),
     rune,
-    el('h2', { class: 'aud-stone__name is-id', id: 'stone-name' }, r.subject.account),
+    meta.ens?.name ? el('h2', { class: 'aud-stone__name', id: 'stone-name' }, meta.ens.name) : el('h2', { class: 'aud-stone__name is-id', id: 'stone-name' }, r.subject.account),
     el('p', { class: 'aud-stone__verdict' }, icon(v.icon), v.label),
     el('p', { class: 'aud-stone__text' }, text),
     r.verdict.code !== 'none' ? splitBar(m) : null,
@@ -267,6 +267,7 @@ function stone(r, meta, cfg) {
       fact('Hash', copyable(r.integrity.hash, shortHash(r.integrity.hash))),
       fact('Ventana', `${r.window.effectiveDays} días · ${fmtDate(r.window.from)} → ${fmtDate(r.window.to)}`),
       fact('Fecha', fmtDateTime(r.generatedAt)),
+      meta.ens?.name ? fact('ENS', extLink(`https://sepolia.app.ens.domains/${meta.ens.name}`, meta.ens.name)) : null,
       meta.payment?.status === 'settled' && meta.payment.hashscanUrl ? fact('Pago x402', extLink(meta.payment.hashscanUrl, 'ver transacción')) : null,
     ),
     el(
