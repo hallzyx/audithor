@@ -9,7 +9,7 @@ export function normalizeAccountId(input) {
   const m = input.trim().toLowerCase().match(ACCOUNT_RE);
   if (!m) return null;
   const n = BigInt(m[1]);
-  if (n === 0n) return null;
+  if (n === 0n || n >= 2n ** 38n) return null; // límite de num de entidad que acepta Mirror Node
   return `0.0.${n}`;
 }
 export const isAccountId = (s) => normalizeAccountId(s) !== null;
