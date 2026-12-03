@@ -173,7 +173,7 @@ export function buildReport(x) {
         amount: unit(e.amount, a),
         asset: a.symbol,
         class: c?.class || 'unanalyzed',
-        signal: e.viaFacilitator ? `Pago x402 de servicio (facilitador ${e.viaFacilitator}) · ${c?.signals[0]?.text || ''}`.replace(/ · $/, '') : c?.signals[0]?.text || '',
+        signal: [e.viaFacilitator ? `Pago x402 vía facilitador ${e.viaFacilitator}` : null, c?.signals[0]?.text].filter(Boolean).join(' · '),
       };
     });
 

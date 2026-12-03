@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<!--#include head-->
+<title>Verificar una piedra · Audithor</title>
+</head>
+<body class="aud-body" data-page="/verificar">
+<!--#include header-->
+<main id="main">
+  <section class="section" style="border-top:0" aria-labelledby="v-title">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <p class="aud-eyebrow">Dagaz · verificación independiente</p>
+        <h1 class="aud-h2" id="v-title">Verificar una piedra rúnica</h1>
+        <p class="aud-muted">Tu navegador lee el mensaje directamente de Mirror Node de Hedera (<span class="aud-mono" data-mirror></span>), sin pasar por el servidor de Audithor, y recalcula el SHA-256 del informe canónico con WebCrypto. Para no depender ni de esta página, usa <code>node scripts/verify-certificate.mjs</code>.</p>
+      </div>
+
+      <form class="verify-form" id="vform" novalidate>
+        <div class="aud-field"><label class="aud-label" for="topic">Tema HCS</label><div class="aud-input-wrap"><input class="aud-input" id="topic" inputmode="decimal" placeholder="0.0.5521" autocomplete="off" spellcheck="false" maxlength="30"></div></div>
+        <div class="aud-field"><label class="aud-label" for="seq">Secuencia</label><div class="aud-input-wrap"><input class="aud-input" id="seq" inputmode="numeric" placeholder="118" autocomplete="off" maxlength="12"></div></div>
+        <button class="aud-btn aud-btn--primary" type="submit"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-dagaz"/></svg><span>Verificar</span></button>
+      </form>
+
+      <div class="block">
+        <h2><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-ansuz"/></svg>Informe a comparar</h2>
+        <p class="lead">Por defecto se descarga desde la URL grabada en la piedra. Para una verificación totalmente independiente, sube el JSON del informe que tengas guardado.</p>
+        <label class="drop" for="file">Subir informe JSON <input type="file" id="file" accept="application/json,.json"></label>
+      </div>
+
+      <section class="block" aria-labelledby="res-title" id="result" hidden>
+        <h2 id="res-title"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-sello"/></svg><span id="res-head">Resultado</span></h2>
+        <ul class="checklist" id="checks" aria-live="polite"></ul>
+        <details class="method" style="margin-top:1rem"><summary>Mensaje grabado en HCS</summary><pre class="code" id="raw"></pre></details>
+      </section>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script type="module" src="/js/verify.js"></script>
+</body>
+</html>

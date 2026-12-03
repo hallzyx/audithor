@@ -1,1 +1,122 @@
-<!doctype html><title>x</title>
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<!--#include head-->
+<title>Audithor · Juicio del Thing para agentes de IA en Hedera</title>
+</head>
+<body class="aud-body" data-page="/">
+<!--#include header-->
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="aud-eyebrow">Juicio del Thing · Hedera testnet</p>
+        <h1 class="hero__title" id="hero-title">Los hechos se graban <em>en piedra.</em></h1>
+        <p class="hero__lead">Audithor audita a agentes de IA en Hedera: separa los ingresos de terceros de los flujos circulares y graba el dictamen en una piedra rúnica verificable.</p>
+
+        <form class="aud-field audit-form" id="audit-form" novalidate>
+          <label class="aud-label" for="account">Cuenta Hedera del agente</label>
+          <div class="aud-input-group">
+            <div class="aud-input-wrap">
+              <svg class="aud-icon" aria-hidden="true"><use href="#aud-i-cuervo"/></svg>
+              <input class="aud-input" id="account" name="account" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.0.4519027" aria-describedby="account-hint account-error" required maxlength="40">
+            </div>
+            <button class="aud-btn aud-btn--primary" type="submit" id="audit-btn"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-martillo"/></svg><span>Auditar</span></button>
+          </div>
+          <p class="aud-hint" id="account-hint">Pega una cuenta. Que hablen las piedras.</p>
+          <p class="aud-error" id="account-error" hidden><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-isa"/></svg><span id="account-error-text">Eso no es una cuenta Hedera. Usa el formato 0.0.12345.</span></p>
+
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="consent" required aria-describedby="consent-note"> <span>La cuenta es mía o tengo permiso de su dueño para auditarla.</span></label>
+            <label class="check"><input type="checkbox" id="listed"> <span>Mostrar la piedra en el Salón de Piedras (ranking público, opcional).</span></label>
+          </div>
+          <p class="form-note" id="consent-note">La auditoría usa solo información pública en cadena (Mirror Node). Los hallazgos se presentan como evidencia, no como acusación.</p>
+          <details class="adv">
+            <summary>Declarar cuentas del dueño (opcional)</summary>
+            <label class="aud-label" for="owners">Cuentas que controla el dueño, separadas por comas</label>
+            <div class="aud-input-wrap"><input class="aud-input" id="owners" name="owners" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.0.1234, 0.0.5678" maxlength="220"></div>
+            <p class="aud-hint">Sus transferencias directas al agente cuentan como aportes de capital, no como ingresos; los clientes que ellas fondean se marcan como vinculados.</p>
+          </details>
+        </form>
+
+        <div class="progress" id="progress" hidden>
+          <div class="aud-ravens" role="status" aria-live="polite">
+            <div class="aud-ravens__stage" aria-hidden="true">
+              <svg class="aud-ravens__bird aud-ravens__bird--huginn"><use href="#aud-i-cuervo"/></svg>
+              <svg class="aud-ravens__bird aud-ravens__bird--muninn"><use href="#aud-i-cuervo"/></svg>
+              <div class="aud-ravens__ledger"><i></i><i></i><i></i></div>
+            </div>
+            <p class="aud-ravens__text" id="progress-text">Huginn y Muninn están leyendo…</p>
+          </div>
+          <ol id="steps">
+            <li data-step="read">Leyendo el historial en Mirror Node.</li>
+            <li data-step="classify">Clasificando transacciones: terceros, vinculadas y circulares.</li>
+            <li data-step="verdict">Calculando el dictamen.</li>
+            <li data-step="stone">Grabando la piedra en HCS.</li>
+          </ol>
+        </div>
+
+        <section class="card paywall" id="paywall" hidden aria-labelledby="paywall-title" tabindex="-1">
+          <h2 id="paywall-title">Pago requerido por x402</h2>
+          <p id="paywall-text"></p>
+          <p class="aud-muted" style="font-size:var(--aud-text-sm)">La primera auditoría de cada cuenta es gratuita. Las siguientes se cobran con x402 y se liquidan en Hedera a través del facilitador. Paga desde un agente o cliente x402 (cabecera <code>PAYMENT-SIGNATURE</code>) o con el script del repositorio:</p>
+          <pre class="code" id="paywall-cmd"></pre>
+        </section>
+      </div>
+      <div class="hero__art" aria-hidden="true"><div id="hero-scene"></div></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="aud-eyebrow">Cómo juzga el Thing</p>
+        <h2 class="aud-h2" id="how-title">Del historial a la piedra</h2>
+        <p class="aud-muted">Pregunta central: ¿qué parte de los ingresos de un agente procede de contrapartes independientes de su dueño? Todo con datos públicos de la cadena.</p>
+      </div>
+      <ol class="steps">
+        <li class="card"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-cuervo"/></svg><h3>Leer</h3><p>Pagos recibidos y enviados en los últimos 90 días: montos, fechas y contrapartes, desde Mirror Node.</p></li>
+        <li class="card"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-hilo"/></svg><h3>Rastrear</h3><p>Origen de fondos de cada cliente hasta 2 saltos atrás, flujos circulares, llaves compartidas y cuentas sin historial propio.</p></li>
+        <li class="card"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-balanza"/></svg><h3>Dictar</h3><p>Verificado, Parcial o Sospechoso con reglas abiertas y umbrales publicados. Cada hallazgo enlaza a HashScan.</p></li>
+        <li class="card"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-sello"/></svg><h3>Grabar</h3><p>El hash SHA-256 del informe se graba en Hedera Consensus Service. Cualquiera lo verifica sin confiar en Audithor.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="mcp-title">
+    <div class="wrap split-2">
+      <div class="section__head">
+        <p class="aud-eyebrow">MCP · consulta antes de pagar</p>
+        <h2 class="aud-h2" id="mcp-title">Consulta antes de cruzar el puente</h2>
+        <p class="aud-muted">Los agentes compradores pueden consultar el dictamen de cualquier cuenta auditada antes de pagar. La respuesta incluye dictamen, porcentaje de terceros, ventana y enlace a la piedra en HCS.</p>
+        <p><a class="aud-link" href="/metodologia#mcp">Cómo conectar la herramienta MCP <code>should_pay</code></a></p>
+      </div>
+      <pre class="code" aria-label="Ejemplo de consulta">GET /api/should-pay?account=0.0.4519027
+
+{
+  "recommend": true,
+  "score": 87,
+  "verdict": "verified",
+  "third_party_pct": 87.5,
+  "window_days": 90,
+  "evidence_url": "…/informe/3f9a…",
+  "hcs_topic": "0.0.5521",
+  "hcs_sequence": 118
+}</pre>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="recent-title">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="aud-eyebrow">Salón de Piedras</p>
+        <h2 class="aud-h2" id="recent-title">Últimas piedras públicas</h2>
+      </div>
+      <div id="recent"></div>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>

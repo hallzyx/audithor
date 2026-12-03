@@ -106,7 +106,7 @@ test('misma llave pública → vinculado; pago x402 vía facilitador atribuido a
   assert.ok(k, 'el cliente x402 es la contraparte, no el facilitador');
   assert.ok(!r.clients.some((c) => c.account === facilitator));
   const row = r.incomeTransactions.find((x) => x.counterparty === client);
-  assert.match(row.signal, /Pago x402 de servicio/);
+  assert.match(row.signal, /Pago x402 vía facilitador/);
 });
 
 test('el informe es determinista y su hash se puede recalcular', async () => {

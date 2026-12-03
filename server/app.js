@@ -61,13 +61,23 @@ export async function buildApp(svc, { logger = true } = {}) {
   }
   await app.register(rateLimit, { global: true, max: cfg.rateLimitPerMin * 4, timeWindow: '1 minute', allowList: (req) => !req.url.startsWith('/api/') && !req.url.startsWith('/mcp') });
 
-  await app.register(fastifyStatic, { root: PUBLIC, prefix: '/', index: false, wildcard: false, serve: true, cacheControl: true, maxAge: cfg.env === 'production' ? '1h' : 0 });
+  // Solo /css, /js e /img como estáticos; las páginas pasan por sendPage (includes) y las rutas declaradas.
+  for (const sub of ['css', 'js', 'img']) {
+    await app.register(fastifyStatic, { root: path.join(PUBLIC, sub), prefix: `/${sub}/`, decorateReply: sub === 'css', index: false, maxAge: cfg.env === 'production' ? '1h' : 0 });
+  }
   for (const sub of ['tokens', 'components', 'motion', 'bindrune', 'logo', 'runes']) {
     await app.register(fastifyStatic, { root: path.join(ROOT, 'brand', sub), prefix: `/brand/${sub}/`, decorateReply: false, index: false, maxAge: cfg.env === 'production' ? '1d' : 0 });
   }
 
+  const partials = {};
+  for (const name of ['head', 'header', 'footer']) partials[name] = await readFile(path.join(PUBLIC, 'partials', `${name}.html`), 'utf8');
+  const pageCache = new Map();
   const sendPage = async (reply, file, status = 200) => {
-    const html = await readFile(path.join(PUBLIC, file), 'utf8');
+    let html = cfg.env === 'production' ? pageCache.get(file) : null;
+    if (!html) {
+      html = (await readFile(path.join(PUBLIC, file), 'utf8')).replace(/<!--#include (head|header|footer)-->/g, (_, n) => partials[n]);
+      pageCache.set(file, html);
+    }
     return reply.code(status).type('text/html; charset=utf-8').header('cache-control', 'no-cache').send(html);
   };
   for (const [route, file] of Object.entries(PAGES)) app.get(route, (req, reply) => sendPage(reply, file));
