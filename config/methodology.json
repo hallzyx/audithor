@@ -1,0 +1,38 @@
+{
+  "$comment": "Umbrales del método de Audithor. Scoring por reglas (no ML). Cada informe declara los valores usados. Cambia este archivo o apunta AUDIT_RULES_PATH a otro.",
+  "version": "2026-12-03",
+  "windowDays": 90,
+  "maxHops": 2,
+  "verdict": {
+    "verifiedMinThirdPct": 80,
+    "verifiedMinThirdPartyClients": 3,
+    "verifiedMaxTopClientPct": 60,
+    "suspectMinLinkedPct": 50,
+    "suspectMinCircularPct": 30,
+    "minIncomeTx": 3
+  },
+  "signals": {
+    "noHistoryMaxCounterparties": 2,
+    "noHistoryMaxAgeDaysBeforeFirstPayment": 7,
+    "recurringMinPayments": 2,
+    "hubMinDistinctRecipients": 40,
+    "funderSampleCredits": 25,
+    "clientSampleTx": 100
+  },
+  "limits": {
+    "maxAgentPages": 20,
+    "maxClientsTraced": 40,
+    "maxMirrorRequests": 450,
+    "auditTimeoutMs": 45000
+  },
+  "score": {
+    "concentrationPenaltyFrom": 50,
+    "concentrationPenaltyMax": 20,
+    "noHistoryWeight": 0.5
+  },
+  "knownHubs": {
+    "$comment": "Cuentas que fondean a muchísimas cuentas (facilitadores x402, faucets, sistema). Se ignoran al trazar el origen de fondos para no vincular a todo el mundo entre sí.",
+    "testnet": ["0.0.7162784", "0.0.9185802", "0.0.9839454"],
+    "mainnet": ["0.0.10571514", "0.0.10789914"]
+  }
+}

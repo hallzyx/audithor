@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+!data/.gitkeep
+*.log
+.qa/
+screenshots-tmp/
+coverage/
+.DS_Store
