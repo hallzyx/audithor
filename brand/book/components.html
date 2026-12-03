@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audithor · Componentes de referencia</title>
+<!-- GENERADO por brand/scripts/build.mjs desde brand/book/components.html + book/fragments/components-demo.html -->
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="@@FONTS_URL@@">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="../motion/bonk.css">
+<link rel="stylesheet" href="../book/book.css">
+</head>
+<body class="aud-body" id="top">
+<!-- @sprite -->
+<main class="bb-wrap" style="padding-block:2rem">
+  <p class="aud-eyebrow">Audithor · referencia de marcado</p>
+  <h1 class="aud-h1" style="margin:.5rem 0 1rem">Componentes</h1>
+  <p class="bb-small">Inspecciona el código fuente: cada bloque es HTML + clases <code>.aud-*</code>. Estilos de la librería: <code>tokens.css</code> + <code>components.css</code> (+ <code>bonk.css</code> para escenas). <code>book.css</code> solo maqueta esta página.
+  <button class="aud-btn aud-btn--sm aud-btn--ghost" type="button" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.dispatchEvent(new CustomEvent('aud:themechange'))">Cambiar tema</button></p>
+<!-- @include book/fragments/components-demo.html -->
+</main>
+<!-- @inline-classic bindrune/bindrune.js AudBindrune -->
+<!-- @inline-script book/demo.js -->
+</body>
+</html>

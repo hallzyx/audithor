@@ -1,0 +1,200 @@
+/* Audithor · Saga Rúnica — tokens CSS
+ * GENERADO por brand/scripts/build.mjs desde tokens.json. No editar a mano.
+ * Tema oscuro (granito) por defecto. Tema claro opcional: <html data-theme="light"> (pergamino/escarcha).
+ * Fuentes: <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+ */
+:root {
+  color-scheme: dark;
+  /* ---- paleta cruda */
+  --aud-granite-200: #CDD6D9;
+  --aud-granite-300: #B3BDC1;
+  --aud-granite-400: #8E999F;
+  --aud-granite-500: #707C84;
+  --aud-granite-600: #4A5358;
+  --aud-granite-700: #3A4247;
+  --aud-granite-750: #2E3439;
+  --aud-granite-800: #262B2F;
+  --aud-granite-850: #22272B;
+  --aud-granite-900: #1C2023;
+  --aud-granite-950: #111416;
+  --aud-frost-50: #F3F7F8;
+  --aud-frost-100: #E4ECEE;
+  --aud-parchment-50: #FBF8F1;
+  --aud-parchment-100: #F4EFE4;
+  --aud-parchment-200: #ECE5D6;
+  --aud-parchment-300: #CFC6B4;
+  --aud-parchment-500: #857D6C;
+  --aud-copper-300: #EBA67C;
+  --aud-copper-400: #E08A55;
+  --aud-copper-500: #D0743C;
+  --aud-copper-600: #A4501F;
+  --aud-copper-700: #94471B;
+  --aud-copper-800: #5E2D10;
+  --aud-ice-300: #7CC6DE;
+  --aud-ice-700: #2A6C83;
+  --aud-verified-base: #6E9E6A;
+  --aud-verified-on-dark: #88B484;
+  --aud-verified-on-light: #3F6B3C;
+  --aud-verified-ink: #1C2023;
+  --aud-verified-tint-dark: #24322A;
+  --aud-verified-tint-light: #E3EBDD;
+  --aud-partial-base: #D9A441;
+  --aud-partial-on-dark: #D9A441;
+  --aud-partial-on-light: #7A5610;
+  --aud-partial-ink: #1C2023;
+  --aud-partial-tint-dark: #352E1F;
+  --aud-partial-tint-light: #F3E7C8;
+  --aud-suspect-base: #B5453A;
+  --aud-suspect-on-dark: #E3806F;
+  --aud-suspect-on-light: #9C352B;
+  --aud-suspect-ink: #E4ECEE;
+  --aud-suspect-tint-dark: #3A2422;
+  --aud-suspect-tint-light: #F3DCD6;
+
+  /* ---- semántica (tema oscuro) */
+  --aud-bg: #1C2023;
+  --aud-bg-sunken: #111416;
+  --aud-surface-1: #22272B;
+  --aud-surface-2: #262B2F;
+  --aud-surface-3: #2E3439;
+  --aud-border: #3A4247;
+  --aud-border-strong: #707C84;
+  --aud-text: #E4ECEE;
+  --aud-text-2: #B3BDC1;
+  --aud-text-muted: #8E999F;
+  --aud-text-inverse: #1C2023;
+  --aud-accent: #D0743C;
+  --aud-accent-hover: #E08A55;
+  --aud-accent-text: #E08A55;
+  --aud-on-accent: #1C2023;
+  --aud-focus: #7CC6DE;
+  --aud-link: #7CC6DE;
+  --aud-verified: #88B484;
+  --aud-partial: #D9A441;
+  --aud-suspect: #E3806F;
+  --aud-verified-tint: #24322A;
+  --aud-partial-tint: #352E1F;
+  --aud-suspect-tint: #3A2422;
+  --aud-info: #7CC6DE;
+
+  /* ---- tipografía */
+  --aud-font-display: 'Cinzel', 'Trajan Pro', 'Cormorant SC', Georgia, 'Times New Roman', serif;
+  --aud-font-text: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --aud-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --aud-weight-regular: 400;
+  --aud-weight-medium: 500;
+  --aud-weight-semibold: 600;
+  --aud-weight-bold: 700;
+  --aud-weight-black: 800;
+  --aud-text-xs: 0.75rem;
+  --aud-text-sm: 0.875rem;
+  --aud-text-md: 1rem;
+  --aud-text-lg: 1.125rem;
+  --aud-text-xl: 1.375rem;
+  --aud-text-2xl: 1.75rem;
+  --aud-text-3xl: 2.25rem;
+  --aud-text-4xl: 3rem;
+  --aud-text-5xl: clamp(2.5rem, 6vw, 4.5rem);
+  --aud-leading-tight: 1.1;
+  --aud-leading-snug: 1.3;
+  --aud-leading-normal: 1.55;
+  --aud-leading-relaxed: 1.7;
+  --aud-tracking-display: 0.06em;
+  --aud-tracking-eyebrow: 0.18em;
+  --aud-tracking-normal: 0;
+  --aud-tracking-mono: 0;
+
+  /* ---- espaciado, radios, sombras */
+  --aud-space-0: 0;
+  --aud-space-1: 0.25rem;
+  --aud-space-2: 0.5rem;
+  --aud-space-3: 0.75rem;
+  --aud-space-4: 1rem;
+  --aud-space-5: 1.25rem;
+  --aud-space-6: 1.5rem;
+  --aud-space-8: 2rem;
+  --aud-space-10: 2.5rem;
+  --aud-space-12: 3rem;
+  --aud-space-16: 4rem;
+  --aud-space-20: 5rem;
+  --aud-radius-none: 0;
+  --aud-radius-xs: 2px;
+  --aud-radius-sm: 4px;
+  --aud-radius-md: 6px;
+  --aud-radius-lg: 10px;
+  --aud-radius-pill: 999px;
+  --aud-radius-chamfer: 10px;
+  --aud-radius-chamfer-sm: 6px;
+  --aud-shadow-1: 0 1px 0 rgba(255,255,255,0.04) inset, 0 1px 2px rgba(0,0,0,0.35);
+  --aud-shadow-2: 0 1px 0 rgba(255,255,255,0.05) inset, 0 6px 18px rgba(0,0,0,0.35);
+  --aud-shadow-3: 0 1px 0 rgba(255,255,255,0.06) inset, 0 18px 40px rgba(0,0,0,0.45);
+  --aud-shadow-carve: inset 0 2px 0 rgba(0,0,0,0.45), inset 0 -1px 0 rgba(255,255,255,0.06);
+  --aud-shadow-glow-copper: 0 0 0 1px rgba(208,116,60,0.6), 0 0 24px rgba(208,116,60,0.35);
+  --aud-shadow-glow-frost: 0 0 0 1px rgba(124,198,222,0.6), 0 0 28px rgba(124,198,222,0.35);
+
+  /* ---- motion */
+  --aud-duration-instant: 80ms;
+  --aud-duration-fast: 140ms;
+  --aud-duration-base: 220ms;
+  --aud-duration-slow: 400ms;
+  --aud-duration-verdict: 1000ms;
+  --aud-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --aud-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --aud-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --aud-ease-hammer: cubic-bezier(0.55, 0, 1, 0.45);
+  --aud-ease-settle: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- z-index y layout */
+  --aud-z-base: 0;
+  --aud-z-raised: 10;
+  --aud-z-sticky: 100;
+  --aud-z-overlay: 900;
+  --aud-z-modal: 1000;
+  --aud-z-toast: 1100;
+  --aud-z-verdict: 1200;
+  --aud-max-width: 1200px;
+  --aud-max-width-prose: 68ch;
+  --aud-focus-ring-width: 3px;
+  --aud-focus-ring-offset: 2px;
+  --aud-focus-ring: 0 0 0 var(--aud-focus-ring-offset) var(--aud-bg), 0 0 0 calc(var(--aud-focus-ring-offset) + var(--aud-focus-ring-width)) var(--aud-focus);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --aud-bg: #F4EFE4;
+  --aud-bg-sunken: #ECE5D6;
+  --aud-surface-1: #FBF8F1;
+  --aud-surface-2: #FFFFFF;
+  --aud-surface-3: #ECE5D6;
+  --aud-border: #CFC6B4;
+  --aud-border-strong: #857D6C;
+  --aud-text: #1C2023;
+  --aud-text-2: #3A4247;
+  --aud-text-muted: #525B60;
+  --aud-text-inverse: #E4ECEE;
+  --aud-accent: #A4501F;
+  --aud-accent-hover: #94471B;
+  --aud-accent-text: #94471B;
+  --aud-on-accent: #FBF8F1;
+  --aud-focus: #2A6C83;
+  --aud-link: #2A6C83;
+  --aud-verified: #3F6B3C;
+  --aud-partial: #7A5610;
+  --aud-suspect: #9C352B;
+  --aud-verified-tint: #E3EBDD;
+  --aud-partial-tint: #F3E7C8;
+  --aud-suspect-tint: #F3DCD6;
+  --aud-info: #2A6C83;
+  --aud-shadow-1: 0 1px 2px rgba(28,32,35,0.12);
+  --aud-shadow-2: 0 6px 18px rgba(28,32,35,0.12);
+  --aud-shadow-3: 0 18px 40px rgba(28,32,35,0.18);
+  --aud-shadow-carve: inset 0 2px 0 rgba(28,32,35,0.12), inset 0 -1px 0 rgba(255,255,255,0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --aud-duration-fast: 0.01ms;
+    --aud-duration-base: 0.01ms;
+    --aud-duration-slow: 0.01ms;
+  }
+}

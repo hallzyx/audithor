@@ -1,0 +1,353 @@
+[
+  {
+    "theme": "oscuro",
+    "label": "Texto principal / fondo",
+    "fg": "#E4ECEE",
+    "bg": "#1C2023",
+    "ratio": 13.69,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Texto principal / superficie",
+    "fg": "#E4ECEE",
+    "bg": "#262B2F",
+    "ratio": 11.93,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Texto secundario / superficie",
+    "fg": "#B3BDC1",
+    "bg": "#262B2F",
+    "ratio": 7.46,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Texto atenuado / fondo",
+    "fg": "#8E999F",
+    "bg": "#1C2023",
+    "ratio": 5.63,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Texto atenuado / superficie",
+    "fg": "#8E999F",
+    "bg": "#262B2F",
+    "ratio": 4.91,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Acento (texto) / superficie",
+    "fg": "#E08A55",
+    "bg": "#262B2F",
+    "ratio": 5.4,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Botón primario: texto / acento",
+    "fg": "#1C2023",
+    "bg": "#D0743C",
+    "ratio": 4.88,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Botón primario hover",
+    "fg": "#1C2023",
+    "bg": "#E08A55",
+    "ratio": 6.2,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Enlace / fondo",
+    "fg": "#7CC6DE",
+    "bg": "#1C2023",
+    "ratio": 8.58,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Verificado (texto) / superficie",
+    "fg": "#88B484",
+    "bg": "#262B2F",
+    "ratio": 6.06,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Parcial (texto) / superficie",
+    "fg": "#D9A441",
+    "bg": "#262B2F",
+    "ratio": 6.36,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Sospechoso (texto) / superficie",
+    "fg": "#E3806F",
+    "bg": "#262B2F",
+    "ratio": 5.16,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Verificado / tinte verificado",
+    "fg": "#88B484",
+    "bg": "#24322A",
+    "ratio": 5.69,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Parcial / tinte parcial",
+    "fg": "#D9A441",
+    "bg": "#352E1F",
+    "ratio": 5.98,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Sospechoso / tinte sospechoso",
+    "fg": "#E3806F",
+    "bg": "#3A2422",
+    "ratio": 5.21,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Anillo de foco / fondo (no texto)",
+    "fg": "#7CC6DE",
+    "bg": "#1C2023",
+    "ratio": 8.58,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "oscuro",
+    "label": "Borde fuerte (input) / fondo (no texto)",
+    "fg": "#707C84",
+    "bg": "#1C2023",
+    "ratio": 3.83,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Texto principal / fondo",
+    "fg": "#1C2023",
+    "bg": "#F4EFE4",
+    "ratio": 14.3,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Texto principal / superficie",
+    "fg": "#1C2023",
+    "bg": "#FFFFFF",
+    "ratio": 16.4,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Texto secundario / superficie",
+    "fg": "#3A4247",
+    "bg": "#FFFFFF",
+    "ratio": 10.24,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Texto atenuado / fondo",
+    "fg": "#525B60",
+    "bg": "#F4EFE4",
+    "ratio": 6.06,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Texto atenuado / superficie",
+    "fg": "#525B60",
+    "bg": "#FFFFFF",
+    "ratio": 6.94,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Acento (texto) / superficie",
+    "fg": "#94471B",
+    "bg": "#FFFFFF",
+    "ratio": 6.61,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Botón primario: texto / acento",
+    "fg": "#FBF8F1",
+    "bg": "#A4501F",
+    "ratio": 5.29,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Botón primario hover",
+    "fg": "#FBF8F1",
+    "bg": "#94471B",
+    "ratio": 6.23,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Enlace / fondo",
+    "fg": "#2A6C83",
+    "bg": "#F4EFE4",
+    "ratio": 5.13,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Verificado (texto) / superficie",
+    "fg": "#3F6B3C",
+    "bg": "#FFFFFF",
+    "ratio": 6.21,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Parcial (texto) / superficie",
+    "fg": "#7A5610",
+    "bg": "#FFFFFF",
+    "ratio": 6.63,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Sospechoso (texto) / superficie",
+    "fg": "#9C352B",
+    "bg": "#FFFFFF",
+    "ratio": 7.1,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Verificado / tinte verificado",
+    "fg": "#3F6B3C",
+    "bg": "#E3EBDD",
+    "ratio": 5.09,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Parcial / tinte parcial",
+    "fg": "#7A5610",
+    "bg": "#F3E7C8",
+    "ratio": 5.39,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Sospechoso / tinte sospechoso",
+    "fg": "#9C352B",
+    "bg": "#F3DCD6",
+    "ratio": 5.42,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Anillo de foco / fondo (no texto)",
+    "fg": "#2A6C83",
+    "bg": "#F4EFE4",
+    "ratio": 5.13,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "claro",
+    "label": "Borde fuerte (input) / fondo (no texto)",
+    "fg": "#857D6C",
+    "bg": "#F4EFE4",
+    "ratio": 3.56,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "relleno",
+    "label": "Insignia Verificado (texto sobre relleno)",
+    "fg": "#1C2023",
+    "bg": "#6E9E6A",
+    "ratio": 5.28,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "relleno",
+    "label": "Insignia Parcial (texto sobre relleno)",
+    "fg": "#1C2023",
+    "bg": "#D9A441",
+    "ratio": 7.29,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "relleno",
+    "label": "Insignia Sospechoso (texto sobre relleno)",
+    "fg": "#E4ECEE",
+    "bg": "#B5453A",
+    "ratio": 4.52,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "relleno",
+    "label": "Cobre base sobre granito (gráfico)",
+    "fg": "#D0743C",
+    "bg": "#1C2023",
+    "ratio": 4.88,
+    "min": 3,
+    "pass": true
+  },
+  {
+    "theme": "relleno",
+    "label": "Sospechoso base sobre granito (gráfico)",
+    "fg": "#B5453A",
+    "bg": "#1C2023",
+    "ratio": 3.03,
+    "min": 3,
+    "pass": true
+  }
+]

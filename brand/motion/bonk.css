@@ -1,0 +1,142 @@
+/* =====================================================================
+ * Audithor · Escenas de dictamen (~1 s): Grabado · Grieta · Bonk
+ * Requiere tokens.css. Marcado: generado por bonk.js (verdictSceneSVG) o copiado
+ * de components.html. Reproducir: añadir .is-played (bonk.js → playVerdict()).
+ *   data-verdict="verified" | "partial" | "suspect"
+ *   (alias de escena: grabado | grieta | bonk)
+ * prefers-reduced-motion: sin desplazamientos; se muestra el estado final.
+ * ===================================================================== */
+
+.aud-scene {
+  --scene-dur: var(--aud-duration-verdict, 1000ms);
+  --v: var(--aud-text-2);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 240 / 230;
+  overflow: hidden;
+  border-radius: var(--aud-radius-md);
+  background: radial-gradient(70% 60% at 50% 70%, var(--aud-surface-2), var(--aud-bg-sunken));
+  border: 1px solid var(--aud-border);
+}
+.aud-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.aud-scene[data-verdict="verified"], .aud-scene[data-verdict="grabado"] { --v: var(--aud-verified); }
+.aud-scene[data-verdict="partial"],  .aud-scene[data-verdict="grieta"]  { --v: var(--aud-partial); }
+.aud-scene[data-verdict="suspect"],  .aud-scene[data-verdict="bonk"]    { --v: var(--aud-suspect); }
+
+/* piezas */
+.sc-stone-shape { fill: var(--aud-surface-3); stroke: var(--aud-accent); stroke-width: 3; }
+.sc-rune { fill: none; stroke: var(--aud-text); stroke-width: 7; stroke-linecap: square; stroke-linejoin: miter; stroke-dasharray: 200; stroke-dashoffset: 200; }
+.sc-crack { fill: none; stroke: var(--aud-accent); stroke-width: 3.5; stroke-linejoin: bevel; stroke-dasharray: 200; stroke-dashoffset: 200; }
+.sc-hammer { transform-box: view-box; transform-origin: 120px 27px; transform: translateY(-170px); }
+.sc-hammer-head { fill: var(--aud-text); }
+.sc-hammer-handle { fill: var(--aud-text-2); }
+.sc-hammer-pommel { fill: var(--aud-accent); }
+.sc-glint { fill: url(#sc-glint-grad); opacity: 0; transform-box: view-box; transform: translateX(-160px); }
+.sc-spark { fill: var(--aud-frost-100); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.sc-bolt { fill: var(--aud-partial); stroke: var(--aud-frost-100); stroke-width: 2; stroke-linejoin: round; opacity: 0; }
+.sc-flash { fill: var(--aud-frost-100); opacity: 0; }
+.sc-chip { fill: var(--aud-text-muted); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.sc-half { transform-box: view-box; transform-origin: 120px 190px; }
+.sc-shadow { fill: rgba(0,0,0,.35); }
+
+/* ---------- estado final (se ve tal cual con movimiento reducido) */
+.aud-scene.is-played .sc-rune { stroke-dashoffset: 0; }
+.aud-scene.is-played .sc-stone-shape { stroke: var(--v); }
+
+/* GRABADO: runa limpia, el martillo apoya suave como sello, destello de escarcha */
+.aud-scene.is-played:is([data-verdict="verified"], [data-verdict="grabado"]) .sc-hammer { transform: translateY(-14px); }
+.aud-scene.is-played:is([data-verdict="verified"], [data-verdict="grabado"]) .sc-rune { stroke: var(--aud-text); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--aud-ice-300) 60%, transparent)); }
+
+/* GRIETA: runa a medias, fisura de cobre, martillo detenido en el aire */
+.aud-scene.is-played:is([data-verdict="partial"], [data-verdict="grieta"]) .sc-rune { stroke-dashoffset: 92; }
+.aud-scene.is-played:is([data-verdict="partial"], [data-verdict="grieta"]) .sc-crack { stroke-dashoffset: 90; }
+.aud-scene.is-played:is([data-verdict="partial"], [data-verdict="grieta"]) .sc-hammer { transform: translateY(-40px); }
+
+/* BONK: cae el martillo con rayo, la piedra se parte */
+.aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-hammer { transform: translateY(-6px) rotate(0deg); }
+.aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-rune { stroke: var(--aud-suspect); }
+.aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-half--l { transform: translate(-9px, 3px) rotate(-5deg); }
+.aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-half--r { transform: translate(9px, 3px) rotate(5deg); }
+.aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-crack { stroke-dashoffset: 0; stroke: var(--aud-suspect); }
+
+/* ---------- animaciones (solo si el usuario no pidió menos movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  /* Grabado */
+  .aud-scene.is-played:is([data-verdict="verified"], [data-verdict="grabado"]) .sc-rune { animation: sc-draw calc(var(--scene-dur) * .45) var(--aud-ease-standard) both; }
+  .aud-scene.is-played:is([data-verdict="verified"], [data-verdict="grabado"]) .sc-hammer { animation: sc-seal calc(var(--scene-dur) * .8) var(--aud-ease-out) both; }
+  .aud-scene.is-played:is([data-verdict="verified"], [data-verdict="grabado"]) .sc-glint { animation: sc-glint calc(var(--scene-dur) * .45) var(--aud-ease-standard) calc(var(--scene-dur) * .55) both; }
+  .aud-scene.is-played:is([data-verdict="verified"], [data-verdict="grabado"]) .sc-spark { animation: sc-spark calc(var(--scene-dur) * .4) var(--aud-ease-out) calc(var(--scene-dur) * .6) both; }
+  .aud-scene.is-played:is([data-verdict="verified"], [data-verdict="grabado"]) .sc-spark--2 { animation-delay: calc(var(--scene-dur) * .7); }
+  .aud-scene.is-played:is([data-verdict="verified"], [data-verdict="grabado"]) .sc-spark--3 { animation-delay: calc(var(--scene-dur) * .78); }
+
+  /* Grieta */
+  .aud-scene.is-played:is([data-verdict="partial"], [data-verdict="grieta"]) .sc-rune { animation: sc-draw-half calc(var(--scene-dur) * .5) var(--aud-ease-standard) both; }
+  .aud-scene.is-played:is([data-verdict="partial"], [data-verdict="grieta"]) .sc-crack { animation: sc-crack-part calc(var(--scene-dur) * .4) var(--aud-ease-in) calc(var(--scene-dur) * .5) both; }
+  .aud-scene.is-played:is([data-verdict="partial"], [data-verdict="grieta"]) .sc-hammer { animation: sc-hover var(--scene-dur) var(--aud-ease-out) both; }
+
+  /* Bonk */
+  .aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-hammer { animation: sc-bonk calc(var(--scene-dur) * .7) var(--aud-ease-hammer) both; }
+  .aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-rune { animation: sc-rune-hit var(--scene-dur) linear both; }
+  .aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-bolt { animation: sc-bolt calc(var(--scene-dur) * .35) linear calc(var(--scene-dur) * .26) both; }
+  .aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-flash { animation: sc-flash calc(var(--scene-dur) * .25) linear calc(var(--scene-dur) * .3) both; }
+  .aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-crack { animation: sc-crack calc(var(--scene-dur) * .12) linear calc(var(--scene-dur) * .3) both; }
+  .aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-half--l { animation: sc-split-l calc(var(--scene-dur) * .55) var(--aud-ease-settle) calc(var(--scene-dur) * .33) both; }
+  .aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-half--r { animation: sc-split-r calc(var(--scene-dur) * .55) var(--aud-ease-settle) calc(var(--scene-dur) * .33) both; }
+  .aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-chip { animation: sc-chip calc(var(--scene-dur) * .5) var(--aud-ease-out) calc(var(--scene-dur) * .32) both; }
+  .aud-scene.is-played:is([data-verdict="suspect"], [data-verdict="bonk"]) .sc-world { animation: sc-shake calc(var(--scene-dur) * .3) linear calc(var(--scene-dur) * .3) both; }
+}
+.sc-world { transform-box: view-box; transform-origin: center; }
+
+@keyframes sc-draw { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+@keyframes sc-draw-half { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 92; } }
+@keyframes sc-crack { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+@keyframes sc-crack-part { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 90; } }
+@keyframes sc-seal {
+  0% { transform: translateY(-170px); }
+  45% { transform: translateY(2px); }
+  55% { transform: translateY(0) scaleY(.97); }
+  75%, 100% { transform: translateY(-14px); }
+}
+@keyframes sc-hover {
+  0% { transform: translateY(-170px); }
+  50% { transform: translateY(-36px); }
+  62% { transform: translateY(-44px); }
+  74% { transform: translateY(-38px); }
+  86% { transform: translateY(-41px); }
+  100% { transform: translateY(-40px); }
+}
+@keyframes sc-bonk {
+  0% { transform: translateY(-190px) rotate(-14deg); }
+  42% { transform: translateY(6px) rotate(0deg); }
+  55% { transform: translateY(-16px) rotate(2deg); }
+  72% { transform: translateY(-4px) rotate(0deg); }
+  100% { transform: translateY(-6px) rotate(0deg); }
+}
+@keyframes sc-rune-hit {
+  0%, 30% { stroke-dashoffset: 0; stroke: var(--aud-text); }
+  34% { stroke: var(--aud-frost-50); }
+  60%, 100% { stroke-dashoffset: 0; stroke: var(--aud-suspect); }
+}
+@keyframes sc-bolt { 0% { opacity: 0; } 8% { opacity: 1; } 30% { opacity: .2; } 42% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sc-flash { 0% { opacity: 0; } 10% { opacity: .55; } 100% { opacity: 0; } }
+@keyframes sc-split-l { from { transform: none; } to { transform: translate(-9px, 3px) rotate(-5deg); } }
+@keyframes sc-split-r { from { transform: none; } to { transform: translate(9px, 3px) rotate(5deg); } }
+@keyframes sc-chip {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  100% { opacity: 0; transform: translate(var(--cx, 20px), var(--cy, -30px)) rotate(120deg); }
+}
+@keyframes sc-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, 1px); }
+  80% { transform: translate(2px, 0); }
+}
+@keyframes sc-glint { 0% { opacity: 0; transform: translateX(-160px); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateX(160px); } }
+@keyframes sc-spark { 0% { opacity: 0; transform: scale(.2) rotate(0); } 40% { opacity: 1; transform: scale(1.1) rotate(30deg); } 100% { opacity: 0; transform: scale(.6) rotate(45deg); } }
+
+/* Pie de escena opcional */
+.aud-scene-caption { margin: var(--aud-space-2) 0 0; text-align: center; font: var(--aud-weight-bold) var(--aud-text-lg)/1.2 var(--aud-font-display); letter-spacing: .06em; color: var(--v, var(--aud-text)); }

@@ -1,0 +1,23 @@
+{
+  "name": "@audithor/brand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brand kit de Audithor · Saga Rúnica (tokens, logos, runas, bindrune, componentes, motion).",
+  "type": "module",
+  "exports": {
+    "./bindrune": "./bindrune/bindrune.js",
+    "./badge": "./components/badge.js",
+    "./bonk": "./motion/bonk.js",
+    "./tokens.json": "./tokens/tokens.json",
+    "./tokens.css": "./tokens/tokens.css",
+    "./components.css": "./components/components.css",
+    "./bonk.css": "./motion/bonk.css",
+    "./tailwind-preset": "./tokens/tailwind.preset.cjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test bindrune/bindrune.test.mjs",
+    "png": "node scripts/render-png.cjs",
+    "check": "node scripts/check-book.cjs"
+  }
+}
