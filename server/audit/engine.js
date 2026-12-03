@@ -254,7 +254,8 @@ export async function runAudit(o) {
       c.signals.push({ code: 'no_history', text: `Cuenta creada ${fmtAge(c.payments[0].tsNum - created)} antes de pagar, sin historial propio (${cps.size} contraparte(s) aparte del agente)` });
       return;
     }
-    c.signals.push({ code: 'own_history', text: `Contraparte con historial propio (${cps.size}${recent.length >= sig.clientSampleTx ? '+' : ''} contrapartes)` });
+    if (cps.size <= sig.noHistoryMaxCounterparties) c.signals.push({ code: 'few_counterparties', text: `Cuenta antigua con pocas contrapartes propias en la muestra (${cps.size})` });
+    else c.signals.push({ code: 'own_history', text: `Contraparte con historial propio (${cps.size}${recent.length >= sig.clientSampleTx ? '+' : ''} contrapartes)` });
     c.signals.push({ code: 'no_common_funding', text: hubOnly ? 'Sin fondeo común (solo cuentas concentradoras)' : 'Sin fondeo común' });
   }
 

@@ -251,7 +251,10 @@ function verdictSummary(code, m, rules, clients) {
   const flagged = clients.filter((c) => c.class !== 'third').length;
   if (code === 'none') return `La cuenta no tiene ingresos en los últimos ${days} días. No hay nada que juzgar todavía.`;
   if (code === 'verified') return `Dictamen: Verificado. El ${fmt(m.pct.third)} % de los ingresos de los últimos ${days} días procede de terceros sin vínculo detectable con el dueño.`;
-  if (code === 'partial') return `Dictamen: Parcial. El ${fmt(m.pct.third)} % de los ingresos procede de terceros; el resto pasa por cuentas vinculadas al dueño o con evidencia insuficiente. Revisa las ${flagged} contrapartes marcadas.`;
+  if (code === 'partial') {
+    if (flagged) return `Dictamen: Parcial. El ${fmt(m.pct.third)} % de los ingresos procede de terceros; el resto pasa por cuentas vinculadas al dueño o con evidencia insuficiente. Revisa las ${flagged} contrapartes marcadas.`;
+    return `Dictamen: Parcial. El ${fmt(m.pct.third)} % de los ingresos procede de terceros, pero la base es estrecha: ${m.thirdPartyClients} cliente(s) tercero(s) y el mayor aporta el ${fmt(m.topClient?.pct ?? 0)} %.`;
+  }
   const circ = clients.filter((c) => c.class === 'circular');
   const maxHops = Math.max(2, ...circ.map((c) => c.hops || 2));
   if (m.pct.circular >= rules.verdict.suspectMinCircularPct)
