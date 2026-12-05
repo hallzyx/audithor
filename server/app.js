@@ -21,7 +21,8 @@ import { verdictBadge } from '../brand/components/badge.js';
 import { registerMcp } from './mcp/http.js';
 
 const PUBLIC = path.join(ROOT, 'public');
-const PAGES = { '/': 'index.html', '/verificar': 'verify.html', '/salon': 'hall.html', '/metodologia': 'methodology.html' };
+const PAGES = { '/': 'index.html', '/verificar': 'verify.html', '/salon': 'hall.html', '/metodologia': 'methodology.html', '/verify': 'verify.html', '/hall': 'hall.html', '/methodology': 'methodology.html' };
+const REPORT_VIEWS = new Set(['graph', 'evidence', 'method']);
 
 export async function buildApp(svc, { logger = true } = {}) {
   const { cfg, store } = svc;
@@ -64,7 +65,7 @@ export async function buildApp(svc, { logger = true } = {}) {
   await app.register(rateLimit, { global: true, max: cfg.rateLimitPerMin * 4, timeWindow: '1 minute', allowList: (req) => !req.url.startsWith('/api/') && !req.url.startsWith('/mcp') });
 
   // Solo /css, /js e /img como estáticos; las páginas pasan por sendPage (includes) y las rutas declaradas.
-  for (const sub of ['css', 'js', 'img']) {
+  for (const sub of ['css', 'js', 'img', 'locales']) {
     await app.register(fastifyStatic, { root: path.join(PUBLIC, sub), prefix: `/${sub}/`, decorateReply: sub === 'css', index: false, maxAge: cfg.env === 'production' ? '1h' : 0 });
   }
   for (const sub of ['tokens', 'components', 'motion', 'bindrune', 'logo', 'runes']) {
@@ -72,12 +73,12 @@ export async function buildApp(svc, { logger = true } = {}) {
   }
 
   const partials = {};
-  for (const name of ['head', 'header', 'footer']) partials[name] = await readFile(path.join(PUBLIC, 'partials', `${name}.html`), 'utf8');
+  for (const name of ['head', 'header', 'footer', 'app-header', 'app-footer']) partials[name] = await readFile(path.join(PUBLIC, 'partials', `${name}.html`), 'utf8');
   const pageCache = new Map();
   const sendPage = async (reply, file, status = 200) => {
     let html = cfg.env === 'production' ? pageCache.get(file) : null;
     if (!html) {
-      html = (await readFile(path.join(PUBLIC, file), 'utf8')).replace(/<!--#include (head|header|footer)-->/g, (_, n) => partials[n]);
+      html = (await readFile(path.join(PUBLIC, file), 'utf8')).replace(/<!--#include (head|header|footer|app-header|app-footer)-->/g, (_, n) => partials[n]);
       pageCache.set(file, html);
     }
     return reply.code(status).type('text/html; charset=utf-8').header('cache-control', 'no-cache').send(html);
@@ -85,6 +86,9 @@ export async function buildApp(svc, { logger = true } = {}) {
   for (const [route, file] of Object.entries(PAGES)) app.get(route, (req, reply) => sendPage(reply, file));
   app.get('/informe/:hash', (req, reply) => (isSha256Hex(req.params.hash) ? sendPage(reply, 'report.html') : sendPage(reply, '404.html', 404)));
   app.get('/piedra/:hash', (req, reply) => (isSha256Hex(req.params.hash) ? sendPage(reply, 'report.html') : sendPage(reply, '404.html', 404)));
+  // Rutas del informe en inglés con subvistas enlazables (deep-links): resumen, grafo, evidencias y método.
+  app.get('/report/:hash', (req, reply) => (isSha256Hex(req.params.hash) ? sendPage(reply, 'report.html') : sendPage(reply, '404.html', 404)));
+  app.get('/report/:hash/:view', (req, reply) => (isSha256Hex(req.params.hash) && REPORT_VIEWS.has(req.params.view) ? sendPage(reply, 'report.html') : sendPage(reply, '404.html', 404)));
 
   // ---------------------------------------------------------------- API
   app.get('/api/health', async () => ({ ok: true, network: cfg.network, engine: publicConfig(cfg).engineVersion, hcs: cfg.hedera.configured ? 'configured' : 'pending_config', x402: cfg.x402.enabled }));
