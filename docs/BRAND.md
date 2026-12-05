@@ -93,3 +93,11 @@ Texto oficial de dictamen = PRD: **Verificado / Parcial / Sospechoso**. Grabado 
 - Escenas animadas `aria-hidden`; el dictamen se anuncia con `role="status"` (lo hace `playVerdict`).
 - `prefers-reduced-motion` respetado en tokens, componentes y escenas.
 - IDs y hashes en mono, con botón «Copiar» y `title` con el valor completo.
+
+## 8. Pantallas de producto (rediseño UX, ver `docs/UX-REVIEW.md`)
+- **Idioma:** inglés por defecto, español como alternativa (selector EN | ES). Textos en `public/locales/{en,es}.json`; catálogo bilingüe en [`COPY.md`](COPY.md). Dictámenes en inglés: **Verified / Partial / Suspicious**.
+- **Títulos funcionales primero:** «Audit report», «Certificate», «Verify a certificate», «Hall of Stones» (+ «Public audited agents»), «Methodology». Lo temático («Trial of the Thing», «rune stone», Grabado/Grieta/Bonk) va como eyebrow o subtítulo, nunca solo.
+- **Respuesta primero:** dictamen + una frase (≤ 15 palabras) + máx. 4 cifras. El resto en vistas enlazables, drawers, modales y `<details>`.
+- **Color de dictamen solo con significado:** el dictamen, la clase de cada flujo (tercero/vinculado/circular) y pass/fail de reglas. Rellenos de gráficos con contraste ≥ 3:1 (circular usa `--aud-suspect`, «sin historial» `--aud-granite-400`).
+- **Momentos de marca:** escena del dictamen (solo en auditoría recién hecha o con «Replay»), circuito de retorno discontinuo y animado en el grafo («el martillo siempre vuelve»), cuervos en cargas, piedra agrietada en 404. Todo lo demás, sobrio.
+- **Componentes de producto** (`public/css/product.css`, `public/js/ui.js`): cabecera con menú móvil, pestañas-ruta, KPI, checklist de reglas, barra apilada, medidor, gauge, tabla→tarjetas, chips de filtro, drawer/modal sobre `<dialog>` (bottom sheet en móvil), barra de acción fija, estados vacío/error/skeleton.

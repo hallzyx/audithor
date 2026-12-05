@@ -1,118 +1,86 @@
-# Audithor · Catálogo de microcopy (español)
+# Audithor · Microcopy catalog (EN primary · ES)
 
-Dos voces: **Skald** (formal, nunca bromea) y **Bonk** (guiño de una línea). Variables entre llaves: `{cuenta}`, `{pct}`, `{n}`, `{tema}`, `{seq}`, `{fecha_ini}`, `{fecha_fin}`, `{dias}`, `{ens}`, `{precio}`.
+**Source of truth for product screens:** `public/locales/en.json` and `public/locales/es.json` (stable keys, plural forms `{one, other}`). This file explains the rules and lists the key strings; when they differ, the locale files win. The landing page (`public/index.html`) still carries its own Spanish copy until it is redesigned.
 
-Regla rápida: si hay dinero, certificado, evidencia o una cuenta de terceros de por medio → **Skald**.
+Two voices: **Skald** (formal, never jokes) and **Bonk** (one-line wink). If money, a certificate, evidence or a third-party account is involved → **Skald**.
 
-## 1. Marca
-| Uso | Texto |
-|---|---|
-| Lema | Los hechos se graban en piedra. A los que fingen, les cae el martillo. |
-| Lema corto | Los hechos se graban en piedra. |
-| Descripción (Skald) | Audithor audita a agentes de IA en Hedera: separa los ingresos de terceros de los flujos circulares y graba el dictamen en una piedra rúnica verificable. |
-| Bio redes (Bonk) | El Thing de los agentes de IA. ¿Wash trading? Bonk. |
+Writing rules: sentences ≤ 15 words · one idea per sentence · numbers over adjectives · a theme word always travels with a plain one ("Certificate — the rune stone", "Trial of the Thing" only as an eyebrow next to "Audit report") · never `cuenta(s)`-style plurals: use real plural keys.
 
-## 2. Navegación y botones
-| Clave | Texto |
-|---|---|
-| `cta.audit` | Auditar |
-| `cta.audit_agent` | Auditar un agente |
-| `cta.auditing` | Juzgando… |
-| `cta.view_evidence` | Ver evidencias |
-| `cta.view_stone` | Ver piedra rúnica |
-| `cta.verify_hashscan` | Verificar en HashScan |
-| `cta.copy` / `cta.copied` | Copiar / Copiado |
-| `cta.share_stone` | Compartir piedra |
-| `cta.download_cert` | Descargar certificado |
-| `cta.claim_name` | Reclamar nombre rúnico |
-| `cta.pay` | Pagar {precio} y auditar |
-| `cta.retry` | Reintentar |
-| `cta.back_home` | Volver al Thing |
-| `nav.hall` | Salón de Piedras |
-| `nav.mcp` | Consulta MCP |
-| `toggle.sound` | Sonido de dictamen |
-
-## 3. Formulario de cuenta
-| Clave | Texto |
-|---|---|
-| `input.label` | Cuenta Hedera del agente |
-| `input.placeholder` | 0.0.4519027 |
-| `input.hint` (Bonk) | Pega una cuenta. Que hablen las piedras. |
-| `input.hint_skald` | Formato shard.realm.num, p. ej. 0.0.4519027. |
-| `err.format` | Eso no es una cuenta Hedera. Usa el formato 0.0.12345. |
-| `err.not_found` | La cuenta {cuenta} no existe en {red}. Revisa el número y la red. |
-| `err.no_history` | La cuenta {cuenta} no tiene ingresos en los últimos {dias} días. No hay nada que juzgar todavía. |
-
-## 4. Proceso (loaders y pasos)
-| Paso | Skald | Bonk |
+## 1. Brand
+| Use | EN | ES |
 |---|---|---|
-| Leer Mirror Node | Leyendo el historial en Mirror Node. | Huginn y Muninn están leyendo… |
-| Clasificar | Clasificando {n} transacciones: terceros, vinculadas y circulares. | Separando el trigo de Loki. |
-| Dictar | Calculando el dictamen. | El Thing delibera. |
-| Pago x402 | Esperando confirmación del pago ({precio}). | — (siempre Skald) |
-| Grabar HCS | Grabando la piedra en HCS (tema {tema}). | Cincel en mano. |
-| ENS | Registrando el nombre rúnico {ens}. | Tallando tu nombre. |
+| Motto | Facts are carved in stone. | Los hechos se graban en piedra. |
+| Long motto (social) | Facts are carved in stone. Fakers get the hammer. | Los hechos se graban en piedra. A los que fingen, les cae el martillo. |
+| Description (Skald) | Audithor audits AI agents on Hedera: it separates third-party income from circular flows and carves the verdict on a verifiable rune stone. | Audithor audita a agentes de IA en Hedera: separa los ingresos de terceros de los flujos circulares y graba el dictamen en una piedra rúnica verificable. |
+| Social bio (Bonk) | The Thing for AI agents. Wash trading? Bonk. | El Thing de los agentes de IA. ¿Wash trading? Bonk. |
 
-## 5. Dictámenes
-| Dictamen (texto oficial) | Escena | Skald (UI, certificado, API) | Bonk (animación, redes, toast) |
-|---|---|---|---|
-| **Verificado** | Grabado | Dictamen: Verificado. El {pct} % de los ingresos de los últimos {dias} días procede de terceros sin vínculo detectable con el dueño. | Grabado en piedra. |
-| **Parcial** | Grieta | Dictamen: Parcial. El {pct} % de los ingresos procede de terceros; el resto pasa por cuentas vinculadas al dueño. Revisa las {n} contrapartes marcadas. | La piedra aguanta, pero tiene grieta. |
-| **Sospechoso** | Bonk | Dictamen: Sospechoso. El {pct_circ} % de los ingresos retorna al origen en {saltos} saltos o menos (flujo circular). Solo el {pct} % procede de terceros independientes. | ¿Wash trading? Bonk. |
+## 2. Functional titles (always plain; theme as secondary flavor)
+| Screen | EN title | EN flavor (eyebrow) | ES title | ES flavor |
+|---|---|---|---|---|
+| Report | Audit report | Trial of the Thing | Informe de auditoría | Juicio del Thing |
+| Certificate block | Certificate | The rune stone: this report's fingerprint, carved on Hedera. | Certificado | La piedra rúnica: la huella de este informe, grabada en Hedera. |
+| Verifier | Verify a certificate | Dagaz rune | Verificar un certificado | Runa Dagaz |
+| Ranking | Hall of Stones | Public audited agents | Salón de Piedras | Agentes auditados públicos |
+| Methodology | Methodology | Law of the Thing | Metodología | Ley del Thing |
 
-Alternativas Bonk (redes, sin nombrar cuentas de terceros): «El martillo siempre vuelve. Tu dinero también.» · «Loki firmó desde cinco wallets. Las cinco eran Loki.» · «Si el dinero da la vuelta al mundo y vuelve a casa, no es comercio: es Mjölnir.»
+## 3. Verdicts
+| Code | EN label | ES label | Scene (flavor) EN / ES | One-line "why" (Skald, EN) |
+|---|---|---|---|---|
+| `verified` | **Verified** | **Verificado** | Carved / Grabado | {third} of income comes from independent third parties. |
+| `partial` | **Partial** | **Parcial** | Crack / Grieta | {third} third-party income, but one client brings {value}. (variant per failed rule) |
+| `suspect` | **Suspicious** | **Sospechoso** | Bonk / Bonk | {pct} of income loops back from the agent itself. |
+| `none` | No verdict | Sin dictamen | — | No income in the last {days} days. Nothing to judge yet. |
 
-Etiquetas de clasificación (chips): **Tercero** · **Vinculado** · **Circular** · **Congelada**.
-Señales (tabla de evidencias, Skald): «Sin fondeo común» · «Retorna al origen en {saltos} saltos ({min} min)» · «Fondeada por el dueño el {fecha}» · «Contraparte con historial propio» · «Pago x402 de servicio».
+The "why" sentence is derived in the browser from the report's metrics and thresholds (`public/js/report-text.js`), never from the Spanish `verdict.summary` string, so the signed JSON and its hash are untouched.
 
-## 6. Piedra-certificado (Skald, texto completo)
-```
-PIEDRA RÚNICA · N.º {seq}
-{ens}
-Dictamen: {dictamen}
+Class chips: Third party / Tercero · Owner-linked / Vinculado · Circular / Circular · No history / Sin historial · Not traced / No rastreada.
 
-Se examinaron {n} transacciones de la cuenta {cuenta} entre el {fecha_ini} y el {fecha_fin}.
-El {pct} % de los ingresos procede de terceros sin vínculo detectable con el dueño;
-el {pct_vinc} % procede de cuentas vinculadas o de flujos circulares.
-
-Grabada en Hedera Consensus Service · tema {tema} · secuencia #{seq}
-Hash del informe: {hash}
-Verificable en: https://hashscan.io/{red}/topic/{tema}
-Emitida el {fecha_emision} (UTC) por Audithor. Este dictamen describe flujos de fondos observables
-en la cadena durante la ventana indicada; no es una afirmación sobre la intención de ninguna persona.
-```
-Etiquetas de campos: Cuenta · Grabada en HCS · Hash · Ventana · Fecha · Terceros · Vinculados.
-
-## 7. Toasts
-| Tipo | Título | Mensaje |
+## 4. Actions
+| Key | EN | ES |
 |---|---|---|
-| éxito | Piedra grabada en HCS | Tema {tema} · secuencia #{seq}. |
-| éxito | Nombre rúnico registrado | {ens} ya apunta a tu piedra. |
-| éxito | Copiado | El hash está en tu portapapeles. |
-| aviso | Historial incompleto | Mirror Node devolvió {dias_ok} de {dias} días. El dictamen indica la ventana real. |
-| error | Pago x402 no confirmado | No se cobró nada. Vuelve a intentarlo. |
-| error | Mirror Node no respondió | No se cobró nada. Reintenta en unos segundos. |
-| error | No se pudo grabar en HCS | El pago quedó registrado; reintentaremos la grabación automáticamente. |
-| info (Bonk) | ¿Wash trading? Bonk. | El martillo siempre vuelve. Tu dinero también. |
+| `actions.verify` | Verify certificate | Verificar certificado |
+| `actions.share` | Share | Compartir |
+| `actions.download` | Download JSON | Descargar JSON |
+| `actions.reaudit` | Re-audit | Re-auditar |
+| `common.retry` | Try again | Reintentar |
+| `common.auditAgent` | Audit an agent | Auditar un agente |
 
-## 8. Estados vacíos y 404 (Bonk)
-| Pantalla | Título | Texto | CTA |
-|---|---|---|---|
-| Inicio sin auditorías | Aún no hay juicios | Pega una cuenta. Que hablen las piedras. | Auditar un agente |
-| Salón de Piedras vacío | El Salón de Piedras está vacío | Aún no hay piedras grabadas. La primera puede ser la tuya. | Auditar un agente |
-| Sin evidencias sospechosas | Nada que martillar | Ninguna transacción vuelve al origen. Los cuervos están aburridos. | Ver piedra rúnica |
-| Búsqueda sin resultados | Ni rastro | Ninguna piedra lleva ese nombre rúnico. | Auditar esa cuenta |
-| 404 | Bonk. Esta piedra no existe. | Ni Huginn ni Muninn encontraron esta página. Puede que la ruta nunca se grabara. | Volver al Thing |
-| 500 | El martillo se resbaló | Algo falló de nuestro lado. No se cobró nada. | Reintentar |
+## 5. Audit stages (honest progress)
+| Key | EN | ES |
+|---|---|---|
+| `stages.read` | Reading the history (Mirror Node) | Leyendo el historial (Mirror Node) |
+| `stages.trace` | Tracing where the money comes from | Rastreando de dónde viene el dinero |
+| `stages.verdict` | Deciding the verdict | Decidiendo el dictamen |
+| `stages.stone` | Carving the stone | Grabando la piedra |
+| `stages.note` | Usually under a minute. Stages are approximate; results are real. | Suele tardar menos de un minuto. Las etapas son aproximadas; el resultado es real. |
 
-## 9. MCP (Heimdall / Bifröst)
-| Uso | Texto |
-|---|---|
-| Badge | MCP · consulta antes de pagar |
-| Título sección | Consulta antes de cruzar el puente |
-| Descripción (Skald) | Los agentes compradores pueden consultar el dictamen de cualquier cuenta auditada por MCP antes de pagar. La respuesta incluye dictamen, porcentaje de terceros, ventana y enlace a la piedra en HCS. |
-| Bonk | Heimdall mira antes de abrir el puente. |
-| Descripción de la tool | Devuelve el dictamen de Audithor para una cuenta Hedera: verdict (verified/partial/suspect), third_party_pct, window_days, hcs_topic, hcs_sequence, hashscan_url. |
+## 6. Plurals (examples of the fixed bug)
+| Key | count = 1 | count = n |
+|---|---|---|
+| `report.counterparties.lead` EN | 1 account paid the agent in the window. | 4 accounts paid the agent in the window. |
+| `report.counterparties.lead` ES | 1 cuenta pagó al agente en la ventana. | 4 cuentas pagaron al agente en la ventana. |
+| `findings.circular_flows.text` EN | 1 account paid the agent with money that came from the agent… | 3 accounts paid… |
 
-## 10. Nunca escribir
-«estafador», «fraude», «scam», «tramposo», «pillado», «culpable», nombres o handles de personas junto a «Sospechoso», ni Bonk en certificados, informes, emails transaccionales o errores de pago.
+## 7. API errors (code → message; codes never change)
+| Code | EN title · message | ES title · message |
+|---|---|---|
+| `bad_account` | Invalid account · That is not a Hedera account. Use the format 0.0.12345. | Cuenta inválida · Eso no es una cuenta Hedera. Usa el formato 0.0.12345. |
+| `consent_required` | Permission needed · Confirm the account is yours or that you may audit it. | Falta tu permiso · Confirma que la cuenta es tuya o que puedes auditarla. |
+| `not_found` | Not found · That account or report does not exist on this network. | No encontrado · Esa cuenta o informe no existe en esta red. |
+| `mirror_unavailable` | Hedera is not responding · Mirror Node did not answer. Nothing was charged. | Hedera no responde · Mirror Node no respondió. No se cobró nada. |
+| `payment_not_settled` | Payment not settled · The x402 payment did not settle. Nothing was charged. | Pago no liquidado · El pago x402 no se liquidó. No se cobró nada. |
+| `internal` | The hammer slipped · Something failed on our side. Nothing was charged. | El martillo se resbaló · Algo falló de nuestro lado. No se cobró nada. |
+
+Full list: `errors.*` in the locale files (also `busy`, `timeout`, `rate_limited`, `too_large`, `bad_request`, `bad_query`, `bad_owner`, `facilitator_unavailable`, `bad_payment_header`, `payment_required`, `network`).
+
+## 8. Empty states, 404 and loaders (Bonk allowed)
+| Screen | EN | ES |
+|---|---|---|
+| No findings | Nothing to hammer. No payment loops back to the agent. The ravens are bored. | Nada que martillar. Ningún pago vuelve al agente. Los cuervos están aburridos. |
+| No income | The ravens came back empty-handed. | Los cuervos volvieron con las manos vacías. |
+| Empty Hall | The Hall is empty. No public stones yet. The first one could be yours. | El Salón está vacío. Aún no hay piedras públicas. La primera puede ser la tuya. |
+| 404 | Bonk. This stone doesn't exist. | Bonk. Esta piedra no existe. |
+| Loader | The ravens are fetching the stone… | Los cuervos van por la piedra… |
+
+## 9. Never write
+"scammer", "fraud", "scam", "cheater", "caught", "guilty" (ES: «estafador», «fraude», «scam», «tramposo», «pillado», «culpable»), people's names or handles next to "Suspicious", nor Bonk voice in certificates, reports, transactional emails or payment errors.
