@@ -1,65 +1,20 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <!--#include head-->
-<title>Metodología · Audithor</title>
+<link rel="stylesheet" href="/css/product.css">
+<title data-i18n-title="titles.method">Methodology · Audithor</title>
 </head>
-<body class="aud-body" data-page="/metodologia">
-<!--#include header-->
+<body class="aud-body app" data-page="/metodologia">
+<!--#include app-header-->
 <main id="main">
-  <section class="section" style="border-top:0" aria-labelledby="m-title">
-    <div class="wrap wrap--narrow prose">
-      <p class="aud-eyebrow">Ley del Thing · metodología abierta</p>
-      <h1 class="aud-h2" id="m-title" style="color:var(--aud-text)">Cómo se dicta un juicio</h1>
-      <p>Audithor responde una pregunta: <strong>¿qué porcentaje de los ingresos de un agente procede de contrapartes independientes de su dueño?</strong> Solo usa datos públicos de Hedera (Mirror Node). El scoring es por reglas, sin aprendizaje automático, y puede producir falsos positivos y falsos negativos. Cada informe declara los umbrales con los que se calculó.</p>
-
-      <h2>Señales que se miden</h2>
-      <table>
-        <thead><tr><th scope="col">Señal</th><th scope="col">Qué revela</th><th scope="col">Cómo se calcula</th></tr></thead>
-        <tbody>
-          <tr><td>Origen de fondos de cada cliente</td><td>Si el cliente fue fondeado por el dueño o por una cuenta que controla</td><td>Primeros créditos del cliente, hacia atrás hasta <span data-t="maxHops"></span> saltos. Si aparece el agente: flujo circular. Si aparece una cuenta del dueño: vinculado.</td></tr>
-          <tr><td>Flujos circulares</td><td>Dinero que sale del agente y vuelve como “ingreso”</td><td>El agente pagó al cliente antes de que el cliente le pagara, o el agente está en la cadena de fondeo del cliente.</td></tr>
-          <tr><td>Cuentas del dueño</td><td>Quién controla al agente</td><td>Cuenta que creó o fondeó al agente (si no es concentradora), cuentas con la misma llave pública y cuentas declaradas por el solicitante. Sus transferencias directas son aportes de capital, no ingresos.</td></tr>
-          <tr><td>Clientes sin historial propio</td><td>Cuentas creadas solo para pagar</td><td>Creadas ≤ <span data-t="signals.noHistoryMaxAgeDaysBeforeFirstPayment"></span> días antes del primer pago y con ≤ <span data-t="signals.noHistoryMaxCounterparties"></span> contrapartes propias. Cuentan como evidencia insuficiente, no como vinculadas.</td></tr>
-          <tr><td>Clientes recurrentes</td><td>Demanda recurrente frente a pagos únicos</td><td>Clientes con ≥ <span data-t="signals.recurringMinPayments"></span> pagos en la ventana.</td></tr>
-          <tr><td>Concentración</td><td>Dependencia de un solo pagador</td><td>Porcentaje de ingresos del mayor cliente.</td></tr>
-          <tr><td>Margen</td><td>Si el negocio se sostiene solo</td><td>Ingresos − costos (pagos a cuentas no vinculadas) − comisiones de red. También se informa el margen solo con ingresos de terceros.</td></tr>
-        </tbody>
-      </table>
-
-      <h2>Dictamen</h2>
-      <table>
-        <thead><tr><th scope="col">Dictamen</th><th scope="col">Regla</th></tr></thead>
-        <tbody>
-          <tr><td><span class="aud-chip aud-chip--suspect">Sospechoso</span></td><td>Ingresos vinculados o circulares ≥ <span data-t="verdict.suspectMinLinkedPct"></span> %, o circulares ≥ <span data-t="verdict.suspectMinCircularPct"></span> %.</td></tr>
-          <tr><td><span class="aud-chip aud-chip--verified">Verificado</span></td><td>Terceros ≥ <span data-t="verdict.verifiedMinThirdPct"></span> %, al menos <span data-t="verdict.verifiedMinThirdPartyClients"></span> clientes terceros, mayor cliente ≤ <span data-t="verdict.verifiedMaxTopClientPct"></span> % y al menos <span data-t="verdict.minIncomeTx"></span> transacciones de ingreso.</td></tr>
-          <tr><td><span class="aud-chip aud-chip--partial">Parcial</span></td><td>Todo lo demás: una parte relevante vinculada o con evidencia insuficiente, o una base de clientes estrecha.</td></tr>
-          <tr><td><span class="aud-chip">Sin dictamen</span></td><td>Sin ingresos en la ventana de <span data-t="windowDays"></span> días.</td></tr>
-        </tbody>
-      </table>
-      <p>El puntaje (0-100) es el porcentaje de ingresos de terceros con una penalización de hasta <span data-t="score.concentrationPenaltyMax"></span> puntos cuando el mayor cliente supera el <span data-t="score.concentrationPenaltyFrom"></span> %. Un dictamen Sospechoso nunca puntúa más de 30.</p>
-
-      <h2>Límites declarados</h2>
-      <ul>
-        <li>Un dueño que opera con cuentas sin relación visible en cadena (exchange, otra llave, otro faucet) no se detecta.</li>
-        <li>Las cuentas que fondean a <span data-t="signals.hubMinDistinctRecipients"></span> o más cuentas distintas (faucets, facilitadores x402, exchanges) se tratan como concentradoras y no generan vínculo.</li>
-        <li>Se leen como máximo <span data-t="limits.maxAgentPages"></span> páginas de 100 transacciones del agente y se rastrean hasta <span data-t="limits.maxClientsTraced"></span> clientes. Si la cuenta es más grande, el informe se marca como parcial y declara la ventana real.</li>
-        <li>Los porcentajes se calculan sobre el activo principal (el de más transacciones de ingreso); los demás activos se listan aparte.</li>
-        <li>Los hallazgos son evidencia enlazada, no acusaciones. La auditoría de cuentas de terceros requiere confirmar permiso.</li>
-      </ul>
-
-      <h2>Piedra rúnica (certificado)</h2>
-      <p>El informe se serializa en JSON canónico (claves ordenadas, sin espacios) y se calcula su SHA-256. En un tema de Hedera Consensus Service con llave de envío se graba un mensaje <code>audithor.cert/v1</code> con cuenta, dictamen, porcentajes, ventana, hash y URL del informe. Cualquiera puede leer el mensaje en Mirror Node y recalcular el hash del informe: <a class="aud-link" href="/verificar">verificador</a> o <code>npm run verify -- --topic 0.0.x --seq N</code>.</p>
-
-      <h2 id="mcp">Consulta MCP: <code>should_pay</code></h2>
-      <p>Servidor MCP en <code>POST /mcp</code> (Streamable HTTP) y por stdio (<code>npm run mcp</code>). La herramienta <code>should_pay(account)</code> devuelve <code>recommend</code>, <code>score</code>, <code>verdict</code>, <code>third_party_pct</code>, <code>window_days</code>, <code>evidence_url</code>, <code>hcs_topic</code> y <code>hcs_sequence</code>. Recomienda pagar si el dictamen es Verificado, o Parcial con puntaje ≥ 60 y vinculados &lt; 20 %. También en HTTP: <code>GET /api/should-pay?account=0.0.x</code>.</p>
-
-      <h2>Cobro x402</h2>
-      <p>La primera auditoría de cada cuenta es gratuita. Las siguientes responden <code>402 Payment Required</code> con la cabecera <code>PAYMENT-REQUIRED</code> (x402 v2, esquema <code>exact</code>, red <code>hedera:testnet</code>). El cliente firma una <code>TransferTransaction</code> hacia la cuenta del agente auditor y la envía en <code>PAYMENT-SIGNATURE</code>; el facilitador verifica, paga la comisión y liquida en Hedera. Si la liquidación falla, no se entrega el informe y no se cobra nada.</p>
-    </div>
-  </section>
+  <div class="page method-page" style="--page: 880px">
+    <p class="eyebrow"><span data-i18n="method.eyebrow">Open methodology</span><span class="eyebrow__flavor" data-i18n="method.flavor">Law of the Thing</span></p>
+    <h1 class="page-title" data-i18n="method.title">Methodology</h1>
+    <div id="method-root"><div class="skel" aria-hidden="true"><div class="skel__block"></div></div></div>
+  </div>
 </main>
-<!--#include footer-->
+<!--#include app-footer-->
 <script type="module" src="/js/methodology.js"></script>
 </body>
 </html>

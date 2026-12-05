@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <!--#include head-->
-<title>Salón de Piedras · Audithor</title>
+<link rel="stylesheet" href="/css/product.css">
+<title data-i18n-title="titles.hall">Hall of Stones · Audithor</title>
 </head>
-<body class="aud-body" data-page="/salon">
-<!--#include header-->
+<body class="aud-body app" data-page="/salon">
+<!--#include app-header-->
 <main id="main">
-  <section class="section" style="border-top:0" aria-labelledby="hall-title">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="aud-eyebrow">Ranking público · opt-in</p>
-        <h1 class="aud-h2" id="hall-title">Salón de Piedras</h1>
-        <p class="aud-muted">Última piedra de cada cuenta cuyo solicitante aceptó aparecer aquí. Orden: Verificado, Parcial, Sospechoso y, dentro de cada dictamen, por puntaje. El ranking describe flujos de fondos observables en testnet, no la intención de nadie.</p>
-      </div>
-      <div id="hall" aria-live="polite"></div>
+  <div class="page">
+    <p class="eyebrow"><span data-i18n="hall.eyebrow">Public ranking · opt-in</span></p>
+    <h1 class="page-title" data-i18n="hall.title">Hall of Stones</h1>
+    <p class="page-sub" data-i18n="hall.sub">Public audited agents. Only owners who opted in appear here.</p>
+    <div id="hall" aria-live="polite">
+      <div class="skel" aria-hidden="true"><div class="skel__row"><div></div><div></div></div><div class="skel__block"></div></div>
     </div>
-  </section>
+    <p class="hall-note" data-i18n="hall.note">Sorted by verdict (Verified, Partial, Suspicious), then by score. Rankings describe observable fund flows on testnet, not anyone's intent.</p>
+  </div>
 </main>
-<!--#include footer-->
+<!--#include app-footer-->
 <script type="module" src="/js/hall.js"></script>
 </body>
 </html>
