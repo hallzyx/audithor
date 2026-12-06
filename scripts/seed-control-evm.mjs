@@ -54,24 +54,26 @@ async function resolveId(w) {
 
 async function honest() {
   console.log('\nEscenario HONESTO (ingresos de terceros)…');
-  const agent = mk('agente-honesto');
-  const clients = [1, 2, 3, 4].map((i) => mk(`cliente-indep-${i}`));
-  await send(operator, agent, 1, 'fondeo agente');
-  for (const c of clients) await send(operator, c, 3, 'fondeo cliente');
-  for (let round = 0; round < 2; round++) for (const c of clients) await send(c, agent, 0.5, 'pago por servicio');
+  const agent = mk('honest-agent');
+  const clients = [1, 2, 3, 4].map((i) => mk(`independent-client-${i}`));
+  await send(operator, agent, 1, 'agent funding');
+  for (const c of clients) await send(operator, c, 8, 'client funding');
+  // Independent clients have their own activity (3 counterparties each besides the agent): they are real, established users.
+  for (const c of clients) for (let k = 1; k <= 3; k++) await send(c, mk(`${c.label}-peer-${k}`), 0.1, 'client own activity');
+  for (let round = 0; round < 2; round++) for (const c of clients) await send(c, agent, 0.5, 'service payment');
   for (const w of [agent, ...clients]) await resolveId(w);
   return { agent, clients };
 }
 async function wash() {
   console.log('\nEscenario WASH TRADING / circular…');
   const owner = mk('owner-wash'), agent = mk('agent-wash');
-  const clients = [1, 2, 3].map((i) => mk(`cliente-vinculado-${i}`));
+  const clients = [1, 2, 3].map((i) => mk(`linked-client-${i}`));
   await send(operator, owner, 30, 'owner funding');
-  await send(owner, agent, 2, 'fondeo agente');
-  for (const c of clients) await send(owner, c, 3, 'fondeo cliente vinculado');
-  for (let round = 0; round < 3; round++) for (const c of clients) await send(c, agent, 0.5, 'pago por servicio (control)');
-  await send(agent, clients[0], 1, 'retiro (control)');
-  await send(clients[0], agent, 0.9, 'pago por servicio (control)');
+  await send(owner, agent, 2, 'agent funding');
+  for (const c of clients) await send(owner, c, 3, 'linked client funding');
+  for (let round = 0; round < 3; round++) for (const c of clients) await send(c, agent, 0.5, 'service payment (control)');
+  await send(agent, clients[0], 1, 'withdrawal (control)');
+  await send(clients[0], agent, 0.9, 'service payment (control)');
   for (const w of [owner, agent, ...clients]) await resolveId(w);
   return { owner, agent, clients };
 }
@@ -87,6 +89,6 @@ try {
   console.error('ERROR:', e.shortMessage || e.message.split('\n')[0]);
   process.exit(1);
 }
-console.log('\nListo (llaves en el archivo local ignorado por git).');
-if (out.honest) console.log(`Agente HONESTO: ${out.honest.agent.id} · https://hashscan.io/testnet/account/${out.honest.agent.id}`);
-if (out.wash) console.log(`Agente WASH:    ${out.wash.agent.id} · https://hashscan.io/testnet/account/${out.wash.agent.id}`);
+console.log('\nDone (keys saved in the git-ignored local file).');
+if (out.honest) console.log(`HONEST agent: ${out.honest.agent.id} · https://hashscan.io/testnet/account/${out.honest.agent.id}`);
+if (out.wash) console.log(`WASH agent:     ${out.wash.agent.id} · https://hashscan.io/testnet/account/${out.wash.agent.id}`);
