@@ -9,6 +9,9 @@ export default defineConfig({
   root: 'web',
   publicDir: 'public',
   plugins: [react()],
+  // The wallet libs expect Node's Buffer and `global` in the browser.
+  define: { global: 'globalThis' },
+  resolve: { alias: { buffer: 'buffer/' } },
   build: { outDir: '../dist/web', emptyOutDir: true },
   server: {
     port: 5173,

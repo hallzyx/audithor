@@ -96,6 +96,8 @@ export function loadConfig(env = process.env) {
       parentName: env.ENS_PARENT_NAME || '',
     },
     mcp: { enabled: bool(env.MCP_ENABLED, true) },
+    // WalletConnect project ID (public by design): lets the browser pay x402 with HashPack.
+    walletConnectProjectId: env.WALLETCONNECT_PROJECT_ID || '',
   };
 }
 
@@ -114,6 +116,7 @@ export function publicConfig(cfg) {
       freeFirstAudit: cfg.x402.freeFirstAudit,
     },
     ens: { enabled: cfg.ens.enabled, parentName: cfg.ens.parentName || null },
+    wallet: { walletConnectProjectId: cfg.walletConnectProjectId || null },
     windowDays: cfg.rules.windowDays,
   };
 }

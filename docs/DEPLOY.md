@@ -118,3 +118,7 @@ docker compose logs -f audithor
 - The container runs as the non-root `node` user. Optional hardening: add `read_only: true`, `tmpfs: [/tmp]`
   and `cap_drop: [ALL]` to the service (the app only writes to `/data`).
 - Rebuild periodically to pick up base-image and dependency security updates.
+
+## Pay with HashPack (web UI)
+
+Set `WALLETCONNECT_PROJECT_ID` (free at https://cloud.reown.com; add your domain to its allowed origins). When an audit returns `402`, the paywall then shows **Pay with HashPack**: the wallet signs the x402 transfer and the UI retries the audit with the `PAYMENT-SIGNATURE` header. Without the variable the button is hidden and the CLI script remains.

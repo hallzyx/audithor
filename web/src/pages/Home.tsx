@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { toast } from '../components/Toasts';
 import { api } from '../lib/api';
+import { connectHashPack, signX402Payment } from '../lib/hashpack';
 import { bindrune } from '../../../brand/bindrune/bindrune.js';
 import { mountVerdictScene, playVerdict } from '../../../brand/motion/bonk.js';
 
@@ -61,7 +62,12 @@ export function Home() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState(0);
-  const [paywall, setPaywall] = useState<{ text: string; cmd: string } | null>(null);
+  const [paywall, setPaywall] = useState<{ text: string; cmd: string; pr: any; acc: string; list: string[] } | null>(null);
+  const [wcId, setWcId] = useState<string | null>(null);
+  const [network, setNetwork] = useState('testnet');
+  const [payBusy, setPayBusy] = useState(false);
+  const [payMsg, setPayMsg] = useState<string | null>(null);
+  const [wallet, setWallet] = useState<string | null>(null);
   const [stones, setStones] = useState<Stone[] | null>(null);
   const hero = useRef<HTMLDivElement>(null);
   const accountRef = useRef<HTMLInputElement>(null);
@@ -85,6 +91,10 @@ export function Home() {
   // Latest stones
   useEffect(() => {
     api<{ stones: Stone[] }>('/api/hall').then((r) => setStones(r.ok ? r.data?.stones || [] : []));
+  }, []);
+
+  useEffect(() => {
+    fetch('/api/config').then((r) => r.json()).then((c) => { setWcId(c?.wallet?.walletConnectProjectId || null); setNetwork(c?.network || 'testnet'); }).catch(() => {});
   }, []);
 
   // Step progress while judging
@@ -141,13 +151,45 @@ export function Home() {
       setPaywall({
         text: `${res.data?.message || 'Payment required.'} Pay to: ${a?.payTo} · network ${a?.network}.`,
         cmd: `PAYER_ACCOUNT_ID=0.0.x PAYER_PRIVATE_KEY=… \\\n  node scripts/pay-and-audit.mjs ${acc} --api ${location.origin}`,
+        pr: res.data,
+        acc,
+        list,
       });
+      setPayMsg(null);
       setTimeout(() => paywallRef.current?.focus(), 0);
       return;
     }
     const msg = res.data?.error?.message || (res.status === 0 ? 'Mirror Node did not answer. Nothing was charged. Try again in a few seconds.' : 'The hammer slipped. Something failed on our side. Nothing was charged.');
     if (res.data?.error?.code === 'not_found' || res.data?.error?.code === 'bad_account') setError(msg);
     toast('error', res.status === 404 ? 'Account not found' : res.status === 429 ? 'Too many requests' : 'The trial could not be completed', msg);
+  }
+
+  async function payWithHashPack() {
+    if (!paywall || !wcId) return;
+    const req = paywall.pr?.accepts?.[0];
+    setPayBusy(true);
+    setPayMsg(null);
+    try {
+      const accountId = wallet || (await connectHashPack(wcId, network));
+      setWallet(accountId);
+      setPayMsg('Approve the payment in HashPack…');
+      const { header } = await signX402Payment(wcId, paywall.pr, req, network);
+      setPayMsg('Payment signed. Settling on Hedera and judging…');
+      setBusy(true);
+      const res = await api('/api/audits', { method: 'POST', headers: { 'content-type': 'application/json', 'PAYMENT-SIGNATURE': header }, body: JSON.stringify({ account: paywall.acc, owners: paywall.list, consent: true, listed }) });
+      setBusy(false);
+      if (res.status === 201) {
+        sessionStorage.setItem('aud-play', res.data.hash);
+        location.assign(`/report/${res.data.hash}`);
+        return;
+      }
+      setPayMsg(res.data?.message || res.data?.error?.message || 'The payment was not accepted. Nothing was charged.');
+    } catch (e: any) {
+      setPayMsg(e?.message || 'The wallet request was cancelled.');
+    } finally {
+      setPayBusy(false);
+      setBusy(false);
+    }
   }
 
   return (
@@ -210,6 +252,17 @@ export function Home() {
             <section className="card paywall" id="paywall" hidden={!paywall} aria-labelledby="paywall-title" tabIndex={-1} ref={paywallRef}>
               <h2 id="paywall-title">Payment required by x402</h2>
               <p id="paywall-text">{paywall?.text}</p>
+              {wcId ? (
+                <div style={{ margin: '12px 0' }}>
+                  <button className="aud-btn aud-btn--primary" type="button" onClick={payWithHashPack} disabled={payBusy} aria-busy={payBusy || undefined}>
+                    {payBusy ? <span className="aud-btn__spinner" aria-hidden="true" /> : null}
+                    <span>{wallet ? `Pay ${paywall?.pr?.accepts?.[0] ? '' : ''}with HashPack (${wallet})` : 'Pay with HashPack'}</span>
+                  </button>
+                  {payMsg ? <p className="aud-hint" role="status" style={{ marginTop: 8 }}>{payMsg}</p> : null}
+                </div>
+              ) : (
+                <p className="aud-hint">Wallet payment is disabled: set <code>WALLETCONNECT_PROJECT_ID</code> on the server to enable "Pay with HashPack".</p>
+              )}
               <p className="aud-muted" style={{ fontSize: 'var(--aud-text-sm)' }}>
                 Each account's first audit is free. Later ones are charged via x402 and settled on Hedera through the facilitator. Pay from an x402 agent or client (<code>PAYMENT-SIGNATURE</code> header) or with the repository script:
               </p>

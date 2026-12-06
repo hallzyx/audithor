@@ -145,7 +145,7 @@ export async function buildApp(svc: Services, { logger = true }: { logger?: bool
         const description = `Audithor audit of ${account} (${formatPrice(cfg.x402)})`;
         if (!header) {
           const pr = buildPaymentRequired({ requirements, resourceUrl, description, error: 'PAYMENT-SIGNATURE header is required' });
-          return reply.code(402).header(H_REQUIRED, b64json(pr)).header('cache-control', 'no-store').send({ ...pr, message: `Pago requerido: ${formatPrice(cfg.x402)} por x402 (Hedera ${cfg.network}).` });
+          return reply.code(402).header(H_REQUIRED, b64json(pr)).header('cache-control', 'no-store').send({ ...pr, message: `Payment required: ${formatPrice(cfg.x402)} via x402 (Hedera ${cfg.network}).` });
         }
         try {
           paymentPayload = fromB64json(String(header));
