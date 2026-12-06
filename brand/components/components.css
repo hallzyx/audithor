@@ -1,8 +1,8 @@
 /* =====================================================================
- * Audithor · Saga Rúnica — componentes (vanilla CSS, framework-agnóstico)
- * Requiere: ../tokens/tokens.css
- * Convención: .aud-<componente>, modificadores .aud-<componente>--<variante>,
- * estados vía atributos ARIA/data (aria-invalid, aria-busy, data-verdict).
+ * Audithor · Runic Saga — components (vanilla CSS, framework-agnostic)
+ * Requires: ../tokens/tokens.css
+ * Convention: .aud-<component>, modifiers .aud-<component>--<variant>,
+ * states via ARIA/data attributes (aria-invalid, aria-busy, data-verdict).
  * ===================================================================== */
 
 /* ---------------------------------------------------------------- base */
@@ -99,7 +99,7 @@
 .aud-btn:active { transform: translateY(1px); }
 .aud-btn:focus-visible { outline: var(--aud-focus-ring-width) solid var(--aud-focus); outline-offset: 3px; }
 
-/* Primario: la acción "Auditar" — cobre forjado, Cinzel */
+/* Primary: the "Audit" action — forged copper, Cinzel */
 .aud-btn--primary {
   --btn-bg: var(--aud-accent);
   --btn-edge: var(--aud-accent);
@@ -364,7 +364,7 @@
 .aud-toast--error   { --t: var(--aud-suspect); }
 @keyframes aud-toast-in { from { opacity: 0; transform: translateY(8px); } }
 
-/* ------------------------------------------------- estados vacíos / 404 */
+/* ------------------------------------------------- empty states / 404 */
 .aud-empty {
   display: grid; justify-items: center; text-align: center; gap: var(--aud-space-3);
   padding: var(--aud-space-10) var(--aud-space-6);

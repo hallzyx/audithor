@@ -1,9 +1,9 @@
-// DATOS SINTÉTICOS SOLO PARA PRUEBAS UNITARIAS.
-// Construye transacciones con la misma forma que /api/v1/transactions de Mirror Node
-// (incluidas comisiones a nodo 0.0.3 y a 0.0.98) para ejercitar el motor sin red.
-// Ninguno de estos datos aparece en informes reales ni en el demo.
+// SYNTHETIC DATA FOR UNIT TESTS ONLY.
+// Builds transactions with the same shape as Mirror Node /api/v1/transactions
+// (including fees to node 0.0.3 and to 0.0.98) to exercise the engine without network.
+// None of this data appears in real reports or in the demo.
 
-export const NOW_SEC = 1796000000; // fijo para que los tests sean deterministas
+export const NOW_SEC = 1796000000; // fixed so tests are deterministic
 export const NOW_MS = NOW_SEC * 1000;
 const FEE = 100000; // 0,001 HBAR
 const DAY = 86400;
@@ -22,7 +22,7 @@ export class SyntheticLedger {
   addToken(id, symbol, decimals) {
     this.tokens.set(id, { id, symbol, decimals });
   }
-  /** Transferencia simple from->to. `payer` paga la comisión (por defecto from). */
+  /** Simple transfer from->to. `payer` pays the fee (defaults to from). */
   transfer({ from, to, amount, daysAgo = 1, payer = from, token = null, sec }) {
     const t = sec ?? NOW_SEC - daysAgo * DAY + this.seq++;
     const nanos = String(this.seq).padStart(9, '0');
@@ -98,7 +98,7 @@ function keyHex(seed) {
 
 const H = (n) => n * 1e8; // HBAR -> tinybars
 
-/** Un faucet (cuenta concentradora) que fondea a muchas cuentas. */
+/** A faucet (hub account) that funds many accounts. */
 function withFaucet(L, faucet = '0.0.5000') {
   L.addAccount(faucet, { createdDaysAgo: 900 });
   for (let i = 0; i < 45; i++) {
@@ -109,7 +109,7 @@ function withFaucet(L, faucet = '0.0.5000') {
   return faucet;
 }
 
-/** Cliente independiente: creado por el faucet, con actividad propia con varias cuentas. */
+/** Independent client: created by the faucet, with its own activity with several accounts. */
 function independentClient(L, id, faucet, i) {
   L.addAccount(id, { createdDaysAgo: 300 });
   L.transfer({ from: faucet, to: id, amount: H(500), daysAgo: 300 });
@@ -139,7 +139,7 @@ export const SCENARIOS = {
     L.transfer({ from: agent, to: '0.0.70001', amount: H(5), daysAgo: 5 }); // costo (insumo)
     return { L, agent };
   },
-  /** Wash trading simple: el dueño crea al agente y fondea a los "clientes". */
+  /** Simple wash trading: the owner creates the agent and funds the "clients". */
   wash() {
     const L = new SyntheticLedger();
     const F = withFaucet(L);
@@ -154,7 +154,7 @@ export const SCENARIOS = {
     });
     return { L, agent, owner };
   },
-  /** Flujo circular: el agente paga a C y C le vuelve a pagar (2 saltos) + ciclo de 3 saltos vía intermediario. */
+  /** Circular flow: the agent pays C and C pays it back (2 hops) + a 3-hop cycle via an intermediary. */
   circular() {
     const L = new SyntheticLedger();
     const F = withFaucet(L);
@@ -165,19 +165,19 @@ export const SCENARIOS = {
     L.transfer({ from: F, to: c1, amount: H(5), daysAgo: 110 });
     L.transfer({ from: agent, to: c1, amount: H(100), daysAgo: 20 });
     L.transfer({ from: c1, to: agent, amount: H(99), daysAgo: 19.99 });
-    // ciclo de 3 saltos: agente -> M -> C2 -> agente (fuera de la ventana el primer salto)
+    // 3-hop cycle: agent -> M -> C2 -> agent (first hop outside the window)
     const m = L.addAccount('0.0.4200', { createdDaysAgo: 115 });
     L.transfer({ from: agent, to: m, amount: H(200), daysAgo: 100 });
     const c2 = L.addAccount('0.0.4102', { createdDaysAgo: 99 });
     L.transfer({ from: m, to: c2, amount: H(190), daysAgo: 99 });
     L.transfer({ from: c2, to: agent, amount: H(60), daysAgo: 15 });
     L.transfer({ from: c2, to: agent, amount: H(60), daysAgo: 14 });
-    // un tercero pequeño
+    // a small third party
     const t = independentClient(L, '0.0.4300', F, 1);
     L.transfer({ from: t, to: agent, amount: H(10), daysAgo: 12 });
     return { L, agent, c1, c2 };
   },
-  /** Parcial: terceros reales + un cliente fondeado por el dueño (~40 %). */
+  /** Partial: real third parties + one client funded by the owner (~40 %). */
   ownerFunded() {
     const L = new SyntheticLedger();
     const F = withFaucet(L);
@@ -194,7 +194,7 @@ export const SCENARIOS = {
     L.transfer({ from: k, to: agent, amount: H(40), daysAgo: 10 });
     return { L, agent, owner, linkedClient: k };
   },
-  /** Clientes recién creados sin historial propio (fondeados por un faucet). */
+  /** Newly created clients with no history of their own (funded by a faucet). */
   noHistory() {
     const L = new SyntheticLedger();
     const F = withFaucet(L);
@@ -209,16 +209,16 @@ export const SCENARIOS = {
     L.transfer({ from: t, to: agent, amount: H(15), daysAgo: 3 });
     return { L, agent };
   },
-  /** Cuenta sin ingresos: solo gasta. */
+  /** Account with no income: it only spends. */
   noIncome() {
     const L = new SyntheticLedger();
     const F = withFaucet(L);
     const agent = L.addAccount('0.0.7001', { createdDaysAgo: 30 });
-    L.transfer({ from: F, to: agent, amount: H(100), daysAgo: 200 }); // fuera de la ventana (90 d)
+    L.transfer({ from: F, to: agent, amount: H(100), daysAgo: 200 }); // outside the window (90 d)
     L.transfer({ from: agent, to: '0.0.90001', amount: H(1), daysAgo: 5 });
     return { L, agent };
   },
-  /** Concentración alta: un cliente aporta ~90 %. */
+  /** High concentration: one client contributes ~90 %. */
   concentration() {
     const L = new SyntheticLedger();
     const F = withFaucet(L);
@@ -231,7 +231,7 @@ export const SCENARIOS = {
     L.transfer({ from: '0.0.8104', to: agent, amount: H(10), daysAgo: 17 });
     return { L, agent };
   },
-  /** Cliente con la misma llave pública que el agente + pago x402 vía facilitador. */
+  /** Client with the same public key as the agent + x402 payment via facilitator. */
   sameKeyAndX402() {
     const L = new SyntheticLedger();
     const F = withFaucet(L);

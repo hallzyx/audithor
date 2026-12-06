@@ -1,5 +1,5 @@
-/* Interacciones de demostración compartidas por index.html y components.html.
- * Usa los globales inyectados por el build: window.AudBindrune y window.AudBonk. */
+/* Demo interactions shared by index.html and components.html.
+ * Uses the globals injected by the build: window.AudBindrune y window.AudBonk. */
 (function () {
   const B = window.AudBindrune;
 
@@ -13,7 +13,7 @@
   renderBindrunes(document);
   document.addEventListener('aud:themechange', () => renderBindrunes(document));
 
-  // Formulario de cuenta: validación en vivo
+  // Account form: live validation
   document.querySelectorAll('[data-demo="audit-form"]').forEach((form) => {
     const input = form.querySelector('input');
     const err = form.querySelector('.aud-error');
@@ -36,7 +36,7 @@
       setTimeout(() => {
         btn.removeAttribute('aria-busy');
         btn.querySelector('span:last-child').textContent = 'Auditar';
-        toast('success', 'Juicio del Thing iniciado', `Huginn y Muninn leen ${B.normalizeHederaId(input.value)}.`);
+        toast('success', 'Trial of the Thing started', `Huginn and Muninn are reading ${B.normalizeHederaId(input.value)}.`);
       }, 1200);
     });
   });
@@ -46,7 +46,7 @@
     const b = e.target.closest('[data-copy]');
     if (!b) return;
     try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copiado'; }
-    catch { b.textContent = 'Selecciona y copia'; }
+    catch { b.textContent = 'Select and copy'; }
     setTimeout(() => (b.textContent = 'Copiar'), 1600);
   });
 
@@ -67,6 +67,6 @@
   window.audToast = toast;
   document.addEventListener('click', (e) => {
     if (e.target.closest('.aud-toast__close')) e.target.closest('.aud-toast').remove();
-    if (e.target.closest('[data-demo="toast"]')) toast('info', '¿Wash trading? Bonk.', 'El martillo siempre vuelve. Tu dinero también.');
+    if (e.target.closest('[data-demo="toast"]')) toast('info', 'Wash trading? Bonk.', 'The hammer always returns. So does your money.');
   });
 })();

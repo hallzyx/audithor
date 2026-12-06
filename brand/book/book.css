@@ -1,4 +1,4 @@
-/* Estilos propios del brand book (layout). No forman parte de la librería de componentes. */
+/* Brand book styles (layout). Not part of the component library. */
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 * { box-sizing: border-box; }
@@ -100,7 +100,7 @@ p { margin: 0 0 var(--aud-space-3); }
 .sw-mini { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--aud-border-strong); margin-right: 6px; vertical-align: -1px; }
 .bb-contrast { min-width: 760px; }
 
-/* tipografía */
+/* typography */
 .bb-type { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--aud-space-4); margin-bottom: var(--aud-space-4); }
 .bb-spec { margin: var(--aud-space-3) 0 var(--aud-space-4); color: var(--aud-text); }
 .bb-spec--display { font: 700 2rem/1.15 var(--aud-font-display); letter-spacing: .04em; }
@@ -128,7 +128,7 @@ p { margin: 0 0 var(--aud-space-3); }
 .br-tile { margin: 0; display: grid; justify-items: center; gap: 6px; padding: var(--aud-space-3); background: #1C2023; border: 1px solid #3A4247; border-radius: var(--aud-radius-sm); }
 .br-tile code { background: none; color: #B3BDC1; font-size: 11px; }
 
-/* demo de componentes */
+/* component demo */
 .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--aud-space-5); }
 .demo { background: var(--aud-surface-1); border: 1px solid var(--aud-border); border-radius: var(--aud-radius-md); padding: var(--aud-space-6); min-width: 0; }
 .demo--wide { grid-column: 1 / -1; }
@@ -144,7 +144,7 @@ p { margin: 0 0 var(--aud-space-3); }
 .is-demo-focus { outline: var(--aud-focus-ring-width) solid var(--aud-focus); outline-offset: 3px; }
 @media (max-width: 860px) { .demo-grid { grid-template-columns: minmax(0, 1fr); } .demo { padding: var(--aud-space-4); } }
 
-/* dictámenes */
+/* verdicts */
 .bb-scenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--aud-space-5); }
 .bb-scene-card { margin: 0; display: grid; justify-items: center; gap: var(--aud-space-3); background: var(--aud-surface-1); border: 1px solid var(--aud-border); border-radius: var(--aud-radius-md); padding: var(--aud-space-5); text-align: center; }
 .bb-scene-card figcaption { display: grid; justify-items: center; gap: var(--aud-space-2); }

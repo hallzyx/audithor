@@ -1,4 +1,4 @@
-// QA visual con Playwright: capturas escritorio/móvil, errores de consola y desbordes horizontales.
+// Visual QA with Playwright: desktop/mobile screenshots, console errors and horizontal overflows.
 // Uso: BASE=http://localhost:3000 OUT=./.qa node scripts/ui-check.cjs /ruta1 /ruta2 ...
 const { chromium } = require('playwright');
 const fs = require('node:fs');

@@ -1,21 +1,21 @@
 /**
- * Audithor · Insignias tipo "shield" para README, ENS y perfiles.
- * ES module sin dependencias (navegador y Node).
+ * Audithor · "shield"-style badges for README, ENS and profiles.
+ * Dependency-free ES module (browser and Node).
  *
  *   import { verdictBadge, mcpBadge, renderBadge } from './badge.js';
  *   verdictBadge({ verdict: 'verified', pct: 87, name: 'tradebot.audithor.eth' })
  */
 
 const TONES = {
-  verified: { bg: '#6E9E6A', fg: '#1C2023', label: 'Verificado' },
-  partial:  { bg: '#D9A441', fg: '#1C2023', label: 'Parcial' },
-  suspect:  { bg: '#B5453A', fg: '#FFFFFF', label: 'Sospechoso' },
-  pending:  { bg: '#4A5358', fg: '#E4ECEE', label: 'Sin dictamen' },
+  verified: { bg: '#6E9E6A', fg: '#1C2023', label: 'Verified' },
+  partial:  { bg: '#D9A441', fg: '#1C2023', label: 'Partial' },
+  suspect:  { bg: '#B5453A', fg: '#FFFFFF', label: 'Suspicious' },
+  pending:  { bg: '#4A5358', fg: '#E4ECEE', label: 'No verdict' },
   mcp:      { bg: '#7CC6DE', fg: '#1C2023', label: 'MCP' },
   copper:   { bg: '#D0743C', fg: '#1C2023', label: '' },
 };
 
-// Ancho aproximado de Verdana 11px (estándar de shields.io) para calcular cajas.
+// Approximate width of Verdana 11px (shields.io standard) to compute boxes.
 const W = { narrow: 4, normal: 7.7, wide: 11.2, space: 4.2, upper: 8.8 };
 function textWidth(str) {
   let w = 0;
@@ -30,13 +30,13 @@ function textWidth(str) {
 }
 const esc = (s) => String(s).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[c]);
 
-// Martillo mínimo (12x14) para el lado izquierdo de la insignia.
+// Minimal hammer (12x14) for the left side of the badge.
 const HAMMER = (x, y, ink, acc) =>
   `<g transform="translate(${x} ${y})"><path d="M1.5 0h9l1.5 1.5v4L10.5 7h-9L0 5.5v-4z" fill="${ink}"/>` +
   `<rect x="4.75" y="7" width="2.5" height="5" fill="${ink}"/><rect x="4" y="12" width="4" height="2.4" fill="${acc}"/></g>`;
 
 /**
- * Insignia genérica de dos segmentos.
+ * Generic two-segment badge.
  * @param {{left?: string, right: string, tone?: keyof TONES, icon?: boolean, title?: string}} o
  */
 export function renderBadge(o) {
@@ -60,14 +60,14 @@ export function renderBadge(o) {
   );
 }
 
-/** Insignia de dictamen para README/ENS. verdict: 'verified' | 'partial' | 'suspect' | 'pending'. */
+/** Verdict badge for README/ENS. verdict: 'verified' | 'partial' | 'suspect' | 'pending'. */
 export function verdictBadge({ verdict = 'verified', pct, name } = {}) {
   const tone = TONES[verdict] ? verdict : 'pending';
-  const right = TONES[tone].label + (typeof pct === 'number' ? ` · ${Math.round(pct)} % terceros` : '');
-  return renderBadge({ left: name || 'audithor', right, tone, title: `Dictamen Audithor${name ? ' de ' + name : ''}: ${right}` });
+  const right = TONES[tone].label + (typeof pct === 'number' ? ` · ${Math.round(pct)} % third parties` : '');
+  return renderBadge({ left: name || 'audithor', right, tone, title: `Audithor verdict${name ? ' for ' + name : ''}: ${right}` });
 }
 
-/** Insignia de consulta MCP (para agentes compradores). */
-export function mcpBadge({ text = 'consulta antes de pagar' } = {}) {
+/** MCP query badge (for buyer agents). */
+export function mcpBadge({ text = 'check before you pay' } = {}) {
   return renderBadge({ left: 'audithor', right: `MCP · ${text}`, tone: 'mcp', title: `Audithor: ${text}` });
 }

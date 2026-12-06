@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Cliente x402 de ejemplo (agente comprador): pide una auditoría, recibe 402, firma el pago
-// (TransferTransaction parcialmente firmada con el feePayer del facilitador como pagador de la tx)
-// y reintenta con PAYMENT-SIGNATURE. Mismo formato que @x402/hedera (cliente oficial).
+// Example x402 client (buyer agent): requests an audit, receives 402, signs the payment
+// (TransferTransaction partially signed with the facilitator's feePayer as the tx payer)
+// and retries with PAYMENT-SIGNATURE. Same format as @x402/hedera (official client).
 //
 // Uso: PAYER_ACCOUNT_ID=0.0.x PAYER_PRIVATE_KEY=302e… node scripts/pay-and-audit.mjs 0.0.AGENTE [--api http://localhost:3000] [--dry-run]
-//   --dry-run: construye y muestra el pago sin enviarlo.
+//   --dry-run: builds and shows the payment without sending it.
 import { Client, PrivateKey, AccountId, TransferTransaction, TransactionId, Hbar, TokenId } from '@hiero-ledger/sdk';
 import { parsePrivateKey } from '../server/hcs/hedera.js';
 
@@ -23,14 +23,14 @@ const body = JSON.stringify({ account, consent: true, listed: args.includes('--l
 const first = await fetch(`${api}/api/audits`, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
 if (first.status !== 402) {
   const j = await first.json().catch(() => ({}));
-  console.log(`Respuesta ${first.status} (sin pago):`, j.hash ? `informe ${j.hash} · dictamen ${j.report?.verdict?.code} · pago ${j.payment?.status}` : j);
+  console.log(`Response ${first.status} (no payment):`, j.hash ? `report ${j.hash} · verdict ${j.report?.verdict?.code} · payment ${j.payment?.status}` : j);
   process.exit(first.ok ? 0 : 1);
 }
 const pr = JSON.parse(Buffer.from(first.headers.get('payment-required'), 'base64').toString('utf8'));
 const req = pr.accepts.find((a) => a.scheme === 'exact' && a.network.startsWith('hedera:'));
 console.log('402 Payment Required →', JSON.stringify(req));
 if (!payerId || !payerKeyRaw) {
-  console.error('Define PAYER_ACCOUNT_ID y PAYER_PRIVATE_KEY (cuenta de testnet con HBAR) para pagar.');
+  console.error('Set PAYER_ACCOUNT_ID and PAYER_PRIVATE_KEY (a testnet account with HBAR) to pay.');
   process.exit(2);
 }
 const payerKey = parsePrivateKey(PrivateKey, payerKeyRaw, (process.env.PAYER_KEY_TYPE || 'auto').toLowerCase());
@@ -59,5 +59,5 @@ const j = await paid.json().catch(() => ({}));
 const pres = paid.headers.get('payment-response');
 console.log(`Respuesta ${paid.status}`);
 if (pres) console.log('PAYMENT-RESPONSE:', Buffer.from(pres, 'base64').toString('utf8'));
-console.log(j.hash ? `Informe ${j.hash} · dictamen ${j.report.verdict.code} · pago ${j.payment.status} ${j.payment.hashscanUrl || ''}` : JSON.stringify(j));
+console.log(j.hash ? `Report ${j.hash} · verdict ${j.report.verdict.code} · payment ${j.payment.status} ${j.payment.hashscanUrl || ''}` : JSON.stringify(j));
 process.exit(paid.ok ? 0 : 1);

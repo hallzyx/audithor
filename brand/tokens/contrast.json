@@ -1,7 +1,7 @@
 [
   {
-    "theme": "oscuro",
-    "label": "Texto principal / fondo",
+    "theme": "dark",
+    "label": "Primary text / background",
     "fg": "#E4ECEE",
     "bg": "#1C2023",
     "ratio": 13.69,
@@ -9,8 +9,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Texto principal / superficie",
+    "theme": "dark",
+    "label": "Primary text / surface",
     "fg": "#E4ECEE",
     "bg": "#262B2F",
     "ratio": 11.93,
@@ -18,8 +18,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Texto secundario / superficie",
+    "theme": "dark",
+    "label": "Secondary text / surface",
     "fg": "#B3BDC1",
     "bg": "#262B2F",
     "ratio": 7.46,
@@ -27,8 +27,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Texto atenuado / fondo",
+    "theme": "dark",
+    "label": "Muted text / background",
     "fg": "#8E999F",
     "bg": "#1C2023",
     "ratio": 5.63,
@@ -36,8 +36,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Texto atenuado / superficie",
+    "theme": "dark",
+    "label": "Muted text / surface",
     "fg": "#8E999F",
     "bg": "#262B2F",
     "ratio": 4.91,
@@ -45,8 +45,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Acento (texto) / superficie",
+    "theme": "dark",
+    "label": "Accent (text) / surface",
     "fg": "#E08A55",
     "bg": "#262B2F",
     "ratio": 5.4,
@@ -54,8 +54,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Botón primario: texto / acento",
+    "theme": "dark",
+    "label": "Primary button: text / accent",
     "fg": "#1C2023",
     "bg": "#D0743C",
     "ratio": 4.88,
@@ -63,8 +63,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Botón primario hover",
+    "theme": "dark",
+    "label": "Primary button hover",
     "fg": "#1C2023",
     "bg": "#E08A55",
     "ratio": 6.2,
@@ -72,8 +72,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Enlace / fondo",
+    "theme": "dark",
+    "label": "Link / background",
     "fg": "#7CC6DE",
     "bg": "#1C2023",
     "ratio": 8.58,
@@ -81,8 +81,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Verificado (texto) / superficie",
+    "theme": "dark",
+    "label": "Verified (text) / surface",
     "fg": "#88B484",
     "bg": "#262B2F",
     "ratio": 6.06,
@@ -90,8 +90,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Parcial (texto) / superficie",
+    "theme": "dark",
+    "label": "Partial (text) / surface",
     "fg": "#D9A441",
     "bg": "#262B2F",
     "ratio": 6.36,
@@ -99,8 +99,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Sospechoso (texto) / superficie",
+    "theme": "dark",
+    "label": "Suspicious (text) / surface",
     "fg": "#E3806F",
     "bg": "#262B2F",
     "ratio": 5.16,
@@ -108,8 +108,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Verificado / tinte verificado",
+    "theme": "dark",
+    "label": "Verified / verified tint",
     "fg": "#88B484",
     "bg": "#24322A",
     "ratio": 5.69,
@@ -117,8 +117,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Parcial / tinte parcial",
+    "theme": "dark",
+    "label": "Partial / partial tint",
     "fg": "#D9A441",
     "bg": "#352E1F",
     "ratio": 5.98,
@@ -126,8 +126,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Sospechoso / tinte sospechoso",
+    "theme": "dark",
+    "label": "Suspicious / suspect tint",
     "fg": "#E3806F",
     "bg": "#3A2422",
     "ratio": 5.21,
@@ -135,8 +135,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Anillo de foco / fondo (no texto)",
+    "theme": "dark",
+    "label": "Focus ring / background (non-text)",
     "fg": "#7CC6DE",
     "bg": "#1C2023",
     "ratio": 8.58,
@@ -144,8 +144,8 @@
     "pass": true
   },
   {
-    "theme": "oscuro",
-    "label": "Borde fuerte (input) / fondo (no texto)",
+    "theme": "dark",
+    "label": "Strong border (input) / background (non-text)",
     "fg": "#707C84",
     "bg": "#1C2023",
     "ratio": 3.83,
@@ -153,8 +153,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Texto principal / fondo",
+    "theme": "light",
+    "label": "Primary text / background",
     "fg": "#1C2023",
     "bg": "#F4EFE4",
     "ratio": 14.3,
@@ -162,8 +162,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Texto principal / superficie",
+    "theme": "light",
+    "label": "Primary text / surface",
     "fg": "#1C2023",
     "bg": "#FFFFFF",
     "ratio": 16.4,
@@ -171,8 +171,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Texto secundario / superficie",
+    "theme": "light",
+    "label": "Secondary text / surface",
     "fg": "#3A4247",
     "bg": "#FFFFFF",
     "ratio": 10.24,
@@ -180,8 +180,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Texto atenuado / fondo",
+    "theme": "light",
+    "label": "Muted text / background",
     "fg": "#525B60",
     "bg": "#F4EFE4",
     "ratio": 6.06,
@@ -189,8 +189,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Texto atenuado / superficie",
+    "theme": "light",
+    "label": "Muted text / surface",
     "fg": "#525B60",
     "bg": "#FFFFFF",
     "ratio": 6.94,
@@ -198,8 +198,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Acento (texto) / superficie",
+    "theme": "light",
+    "label": "Accent (text) / surface",
     "fg": "#94471B",
     "bg": "#FFFFFF",
     "ratio": 6.61,
@@ -207,8 +207,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Botón primario: texto / acento",
+    "theme": "light",
+    "label": "Primary button: text / accent",
     "fg": "#FBF8F1",
     "bg": "#A4501F",
     "ratio": 5.29,
@@ -216,8 +216,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Botón primario hover",
+    "theme": "light",
+    "label": "Primary button hover",
     "fg": "#FBF8F1",
     "bg": "#94471B",
     "ratio": 6.23,
@@ -225,8 +225,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Enlace / fondo",
+    "theme": "light",
+    "label": "Link / background",
     "fg": "#2A6C83",
     "bg": "#F4EFE4",
     "ratio": 5.13,
@@ -234,8 +234,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Verificado (texto) / superficie",
+    "theme": "light",
+    "label": "Verified (text) / surface",
     "fg": "#3F6B3C",
     "bg": "#FFFFFF",
     "ratio": 6.21,
@@ -243,8 +243,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Parcial (texto) / superficie",
+    "theme": "light",
+    "label": "Partial (text) / surface",
     "fg": "#7A5610",
     "bg": "#FFFFFF",
     "ratio": 6.63,
@@ -252,8 +252,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Sospechoso (texto) / superficie",
+    "theme": "light",
+    "label": "Suspicious (text) / surface",
     "fg": "#9C352B",
     "bg": "#FFFFFF",
     "ratio": 7.1,
@@ -261,8 +261,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Verificado / tinte verificado",
+    "theme": "light",
+    "label": "Verified / verified tint",
     "fg": "#3F6B3C",
     "bg": "#E3EBDD",
     "ratio": 5.09,
@@ -270,8 +270,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Parcial / tinte parcial",
+    "theme": "light",
+    "label": "Partial / partial tint",
     "fg": "#7A5610",
     "bg": "#F3E7C8",
     "ratio": 5.39,
@@ -279,8 +279,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Sospechoso / tinte sospechoso",
+    "theme": "light",
+    "label": "Suspicious / suspect tint",
     "fg": "#9C352B",
     "bg": "#F3DCD6",
     "ratio": 5.42,
@@ -288,8 +288,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Anillo de foco / fondo (no texto)",
+    "theme": "light",
+    "label": "Focus ring / background (non-text)",
     "fg": "#2A6C83",
     "bg": "#F4EFE4",
     "ratio": 5.13,
@@ -297,8 +297,8 @@
     "pass": true
   },
   {
-    "theme": "claro",
-    "label": "Borde fuerte (input) / fondo (no texto)",
+    "theme": "light",
+    "label": "Strong border (input) / background (non-text)",
     "fg": "#857D6C",
     "bg": "#F4EFE4",
     "ratio": 3.56,
@@ -306,8 +306,8 @@
     "pass": true
   },
   {
-    "theme": "relleno",
-    "label": "Insignia Verificado (texto sobre relleno)",
+    "theme": "fill",
+    "label": "Verified badge (text on fill)",
     "fg": "#1C2023",
     "bg": "#6E9E6A",
     "ratio": 5.28,
@@ -315,8 +315,8 @@
     "pass": true
   },
   {
-    "theme": "relleno",
-    "label": "Insignia Parcial (texto sobre relleno)",
+    "theme": "fill",
+    "label": "Partial badge (text on fill)",
     "fg": "#1C2023",
     "bg": "#D9A441",
     "ratio": 7.29,
@@ -324,8 +324,8 @@
     "pass": true
   },
   {
-    "theme": "relleno",
-    "label": "Insignia Sospechoso (texto sobre relleno)",
+    "theme": "fill",
+    "label": "Suspicious badge (text on fill)",
     "fg": "#E4ECEE",
     "bg": "#B5453A",
     "ratio": 4.52,
@@ -333,8 +333,8 @@
     "pass": true
   },
   {
-    "theme": "relleno",
-    "label": "Cobre base sobre granito (gráfico)",
+    "theme": "fill",
+    "label": "Base copper on granite (graphic)",
     "fg": "#D0743C",
     "bg": "#1C2023",
     "ratio": 4.88,
@@ -342,8 +342,8 @@
     "pass": true
   },
   {
-    "theme": "relleno",
-    "label": "Sospechoso base sobre granito (gráfico)",
+    "theme": "fill",
+    "label": "Base suspicious on granite (graphic)",
     "fg": "#B5453A",
     "bg": "#1C2023",
     "ratio": 3.03,

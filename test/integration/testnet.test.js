@@ -1,5 +1,5 @@
-// Pruebas de integración contra Hedera TESTNET real (Mirror Node y facilitador Blocky402).
-// Si la red no responde, se omiten con un mensaje en lugar de fallar.
+// Integration tests against REAL Hedera TESTNET (Mirror Node and the Blocky402 facilitator).
+// If the network does not respond, they are skipped with a message instead of failing.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MirrorClient } from '../../server/audit/mirror.js';
@@ -21,10 +21,10 @@ async function reachable(url) {
 const mirrorUp = await reachable(`${MIRROR}/api/v1/network/nodes?limit=1`);
 const facUp = await reachable('https://api.testnet.blocky402.com/supported');
 
-// Cuenta pública de testnet observada el 2026-12-03 con pagos x402 vía Blocky402 que vuelven al origen.
+// Public testnet account observed on 2026-12-03 with x402 payments via Blocky402 that loop back to the origin.
 const REAL = process.env.AUDITHOR_IT_ACCOUNT || '0.0.11553311';
 
-test(`auditoría real de ${REAL} en testnet`, { skip: !mirrorUp && 'Mirror Node de testnet no responde: se omite', timeout: 60000 }, async () => {
+test(`real audit of ${REAL} on testnet`, { skip: !mirrorUp && 'testnet Mirror Node is not responding: skipped', timeout: 60000 }, async () => {
   const rules = loadRules();
   const budget = { used: 0, max: rules.limits.maxMirrorRequests };
   const ledger = new MirrorLedger(new MirrorClient({ baseUrl: MIRROR }), { budget });
@@ -33,10 +33,10 @@ test(`auditoría real de ${REAL} en testnet`, { skip: !mirrorUp && 'Mirror Node 
   assert.equal(reportHash(r), r.integrity.hash);
   assert.ok(budget.used > 0 && budget.used <= budget.max);
   for (const f of r.findings) for (const e of f.evidence) assert.match(e.url, /^https:\/\/hashscan\.io\/testnet\/transaction\//);
-  console.log(`  ${REAL}: ${r.verdict.label} · terceros ${r.metrics.pct.third} % · ${r.metrics.incomeTxCount} ingresos · ${budget.used} peticiones`);
+  console.log(`  ${REAL}: ${r.verdict.label} · third parties ${r.metrics.pct.third} % · ${r.metrics.incomeTxCount} income txs · ${budget.used} requests`);
 });
 
-test('cuenta inexistente en testnet → not_found', { skip: !mirrorUp && 'Mirror Node no responde', timeout: 30000 }, async () => {
+test('nonexistent account on testnet → not_found', { skip: !mirrorUp && 'Mirror Node is not responding', timeout: 30000 }, async () => {
   const ledger = new MirrorLedger(new MirrorClient({ baseUrl: MIRROR }));
   await assert.rejects(runAudit({ ledger, account: '0.0.99999999', rules: loadRules(), network: 'testnet', hashscanBase: 'x' }), (e) => e.code === 'not_found');
 });

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Crea en Hedera TESTNET el "agente de control" del demo: un ejemplo negativo SIMULADO a propósito
-// (wash trading + flujo circular) para comparar con una cuenta honesta real. Se declara como tal.
+// Creates the demo "control agent" on Hedera TESTNET: a deliberately SIMULATED negative example
+// (wash trading + circular flow) to compare with a real honest account. It is declared as such.
 //
-//   dueño (fondeado por tu operador) ──crea──▶ agente de control
-//   dueño ──fondea──▶ cliente1..3 ──pagan──▶ agente           (ingresos vinculados)
+//   owner (funded by your operator) ──creates──▶ control agent
+//   owner ──funds──▶ client1..3 ──pay──▶ agent           (linked income)
 //   agente ──paga──▶ cliente1 ──devuelve──▶ agente            (flujo circular, 2 saltos)
 //
-// Requiere HEDERA_OPERATOR_ID / HEDERA_OPERATOR_KEY con ~40 HBAR de testnet (faucet: https://portal.hedera.com).
-// Las llaves de las cuentas creadas (solo testnet) se guardan en data/control-accounts.json (ignorado por git).
+// Requires HEDERA_OPERATOR_ID / HEDERA_OPERATOR_KEY with ~40 testnet HBAR (faucet: https://portal.hedera.com).
+// The keys of the created accounts (testnet only) are saved in data/control-accounts.json (git-ignored).
 // Uso: node scripts/seed-control-accounts.mjs [--clients 3] [--payments 3]
 import { Client, PrivateKey, AccountId, AccountCreateTransaction, TransferTransaction, Hbar } from '@hiero-ledger/sdk';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -21,7 +21,7 @@ if (cfg.network !== 'testnet') {
   process.exit(2);
 }
 if (!cfg.hedera.configured) {
-  console.error('Faltan HEDERA_OPERATOR_ID y HEDERA_OPERATOR_KEY.');
+  console.error('HEDERA_OPERATOR_ID and HEDERA_OPERATOR_KEY are missing.');
   process.exit(2);
 }
 const opt = (k, d) => {
@@ -42,7 +42,7 @@ async function create(payerId, payerKey, hbar, label) {
   const res = await tx.execute(c);
   const r = await res.getReceipt(c);
   c.close();
-  console.log(`  + ${label}: ${r.accountId} (fondeada con ${hbar} HBAR por ${payerId})`);
+  console.log(`  + ${label}: ${r.accountId} (funded with ${hbar} HBAR by ${payerId})`);
   return { id: r.accountId.toString(), key };
 }
 async function pay(from, to, hbar, note) {
@@ -55,7 +55,7 @@ async function pay(from, to, hbar, note) {
 
 console.log('Creando agente de control (SIMULADO, solo testnet)…');
 const operator = { id: cfg.hedera.operatorId, key: opKey };
-const owner = await create(operator.id, opKey, 12 + N_CLIENTS * 3, 'dueño');
+const owner = await create(operator.id, opKey, 12 + N_CLIENTS * 3, 'owner');
 const agent = await create(owner.id, owner.key, 2, 'agente de control');
 const clients = [];
 for (let i = 0; i < N_CLIENTS; i++) clients.push(await create(owner.id, owner.key, 3, `cliente vinculado ${i + 1}`));
@@ -77,8 +77,8 @@ const out = {
 const file = path.join(cfg.dataDir, 'control-accounts.json');
 await mkdir(cfg.dataDir, { recursive: true });
 await writeFile(file, JSON.stringify(out, null, 2), { mode: 0o600 });
-console.log(`\nListo. Agente de control: ${agent.id} · https://hashscan.io/testnet/account/${agent.id}`);
-console.log(`Espera ~10 s a que Mirror Node indexe y audítalo en la UI o con:\n  curl -XPOST localhost:${cfg.port}/api/audits -H 'content-type: application/json' -d '{"account":"${agent.id}","consent":true}'`);
-console.log(`Llaves (solo testnet) guardadas en ${file}`);
+console.log(`\nDone. Control agent: ${agent.id} · https://hashscan.io/testnet/account/${agent.id}`);
+console.log(`Wait ~10 s for Mirror Node to index, then audit it in the UI or with:\n  curl -XPOST localhost:${cfg.port}/api/audits -H 'content-type: application/json' -d '{"account":"${agent.id}","consent":true}'`);
+console.log(`Keys (testnet only) saved in ${file}`);
 client.close();
 process.exit(0);

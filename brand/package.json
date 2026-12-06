@@ -2,7 +2,7 @@
   "name": "@audithor/brand",
   "version": "1.0.0",
   "private": true,
-  "description": "Brand kit de Audithor · Saga Rúnica (tokens, logos, runas, bindrune, componentes, motion).",
+  "description": "Audithor brand kit · Runic Saga (tokens, logos, runas, bindrune, componentes, motion).",
   "type": "module",
   "exports": {
     "./bindrune": "./bindrune/bindrune.js",

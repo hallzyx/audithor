@@ -1,7 +1,7 @@
 /**
- * Audithor · preset de Tailwind (v3 y v4 con @config). Consume tokens.json.
- * Los colores semánticos apuntan a variables CSS → importa también tokens.css
- * para que el tema claro ([data-theme="light"]) funcione sin recompilar.
+ * Audithor · Tailwind preset (v3 and v4 with @config). Consumes tokens.json.
+ * Semantic colors point to CSS variables → also import tokens.css
+ * so the light theme ([data-theme="light"]) works without recompiling.
  *
  *   // tailwind.config.cjs
  *   module.exports = { presets: [require('./brand/tokens/tailwind.preset.cjs')], content: ['./src/**\/*.{html,js,ts,tsx}'] };

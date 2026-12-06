@@ -1,5 +1,5 @@
 /**
- * Audithor · Bindrune por agente
+ * Audithor · Bindrune per agent
  * ------------------------------------------------------------------
  * Genera un avatar SVG determinista a partir de un ID de cuenta Hedera
  * (shard.realm.num, p. ej. "0.0.12345"). Sin dependencias; funciona en
@@ -9,41 +9,41 @@
  *   const svg = bindrune('0.0.12345');               // string SVG
  *   const svgLight = bindrune('0.0.12345', { theme: 'light', size: 64 });
  *
- * Reglas de seguridad simbólica (verificadas por los tests):
- *  - Solo se usan runas de ALLOWED_RUNES. Nunca Othala, Tiwaz, Sowilo ni Algiz.
- *  - Los trazos del lado izquierdo y derecho del pentagrama (stave) se anclan
- *    en rejillas desfasadas 8 unidades, así nunca se forman pares espejo que
+ * Symbolic-safety rules (verified by the tests):
+ *  - Only ALLOWED_RUNES are used. Never Othala, Tiwaz, Sowilo or Algiz.
+ *  - Strokes on the left and right of the pentagram (stave) are anchored
+ *    on grids offset by 8 units, so mirror pairs that
  *    lean como Tiwaz (↑), Algiz o Algiz invertida.
- *  - No se dibujan rombos (evita Othala/Ingwaz) ni zigzags dobles.
+ *  - No diamonds (avoids Othala/Ingwaz) or double zigzags are drawn.
  */
 
-/** Runas permitidas en la marca (Elder Futhark) y su significado en Audithor. */
+/** Runes allowed in the brand (Elder Futhark) and their meaning in Audithor. */
 export const ALLOWED_RUNES = Object.freeze({
-  fehu:     { char: 'ᚠ', meaning: 'Ingresos' },
-  thurisaz: { char: 'ᚦ', meaning: 'Dictamen / Thor' },
-  ansuz:    { char: 'ᚨ', meaning: 'Certificado / mensaje' },
-  raido:    { char: 'ᚱ', meaning: 'Camino / historial de transacciones' },
-  dagaz:    { char: 'ᛞ', meaning: 'Verificación' },
-  isa:      { char: 'ᛁ', meaning: 'Cuenta marcada / congelada (y pentagrama base)' },
-  laguz:    { char: 'ᛚ', meaning: 'Flujo' },
-  eihwaz:   { char: 'ᛇ', meaning: 'Resistencia' },
+  fehu:     { char: 'ᚠ', meaning: 'Income' },
+  thurisaz: { char: 'ᚦ', meaning: 'Verdict / Thor' },
+  ansuz:    { char: 'ᚨ', meaning: 'Certificate / message' },
+  raido:    { char: 'ᚱ', meaning: 'Path / transaction history' },
+  dagaz:    { char: 'ᛞ', meaning: 'Verification' },
+  isa:      { char: 'ᛁ', meaning: 'Flagged / frozen account (and base pentagram)' },
+  laguz:    { char: 'ᛚ', meaning: 'Flow' },
+  eihwaz:   { char: 'ᛇ', meaning: 'Resilience' },
 });
 
-/** Runas y símbolos prohibidos (apropiación extremista). Nunca deben aparecer.
- *  Se guardan como escapes \u para que el glifo no exista en ningún archivo del repo. */
+/** Forbidden runes and symbols (extremist appropriation). They must never appear.
+ *  Stored as \u escapes so the glyph does not exist in any file of the repo. */
 export const FORBIDDEN_RUNES = Object.freeze({
-  othala:        { char: '\u16DF', reason: 'Prohibida: usada por grupos extremistas.' },
-  tiwaz:         { char: '\u16CF', reason: 'Prohibida: usada por grupos extremistas.' },
-  sowilo:        { char: '\u16CB', reason: 'Evitar: la doble Sowilo es símbolo extremista.' },
+  othala:        { char: '\u16DF', reason: 'Forbidden: used by extremist groups.' },
+  tiwaz:         { char: '\u16CF', reason: 'Forbidden: used by extremist groups.' },
+  sowilo:        { char: '\u16CB', reason: 'Avoid: the double Sowilo is an extremist symbol.' },
   sowiloAlt:     { char: '\u16CA', reason: 'Evitar: variante de Sowilo.' },
   algiz:         { char: '\u16C9', reason: 'Evitar: apropiada como "runa de vida".' },
   algizInverted: { char: '\u16E6', reason: 'Evitar: apropiada como "runa de muerte".' },
-  valknut:       { char: '', reason: 'Prohibido: símbolo apropiado por extremistas.' },
+  valknut:       { char: '', reason: 'Forbidden: symbol appropriated by extremists.' },
 });
 
 const ID_RE = /^(\d{1,10})\.(\d{1,10})\.(\d{1,19})(?:-[a-z]{5})?$/i;
 
-/** Normaliza un ID Hedera ("0.0.123", "0.0.123-abcde", con espacios) o devuelve null. */
+/** Normalizes a Hedera ID ("0.0.123", "0.0.123-abcde", with spaces) or returns null. */
 export function normalizeHederaId(input) {
   if (typeof input !== 'string') return null;
   const m = input.trim().match(ID_RE);
@@ -82,20 +82,20 @@ const STAVE_TOP = 32;
 const STAVE_BOTTOM = 108;
 const RIGHT_SLOTS = [40, 56, 72, 88];   // anclajes lado derecho
 const LEFT_SLOTS = [48, 64, 80];        // anclajes lado izquierdo (desfasados +8)
-const ARM = 22;                         // largo horizontal de las ramas
-const RISE = 14;                        // caída/subida vertical de las ramas
+const ARM = 22;                         // horizontal length of the branches
+const RISE = 14;                        // vertical drop/rise of the branches
 
 /**
  * Cada componente devuelve segmentos [x1,y1,x2,y2] relativos al lado (dx = ±1)
- * y al anclaje y. Todos los segmentos que tocan el pentagrama empiezan en x = SX.
+ * and the anchor y. All segments touching the pentagram start at x = SX.
  */
 const COMPONENTS = {
-  // ᚠ dos ramas que suben hacia fuera
+  // ᚠ two branches rising outward
   fehu: (dx, y) => [
     [SX, y, SX + dx * ARM, y - RISE],
     [SX, y + 16, SX + dx * ARM, y + 16 - RISE],
   ],
-  // ᚨ dos ramas que bajan hacia fuera
+  // ᚨ two branches dropping outward
   ansuz: (dx, y) => [
     [SX, y, SX + dx * ARM, y + RISE],
     [SX, y + 16, SX + dx * ARM, y + 16 + RISE],
@@ -112,8 +112,8 @@ const COMPONENTS = {
     [SX, y + 16, SX + dx * ARM, y + 16 + RISE],
   ],
 };
-// Lado derecho admite todo; el izquierdo solo componentes sin ramas descendentes
-// largas, para que nunca se forme una flecha (Tiwaz) ni una Algiz invertida.
+// The right side admits everything; the left only components without long
+// descending branches, so an arrow (Tiwaz) or an inverted Algiz never forms.
 const RIGHT_SET = ['fehu', 'ansuz', 'thurisaz', 'raido'];
 const LEFT_SET = ['fehu', 'thurisaz'];
 const CAPS = ['none', 'laguz', 'eihwaz'];
@@ -133,12 +133,12 @@ function pick(rand, arr) {
 }
 
 /**
- * Devuelve la especificación determinista (sin SVG): runas, posiciones,
- * segmentos y muescas de la banda. Útil para tests y para otras salidas.
+ * Returns the deterministic specification (no SVG): runes, positions,
+ * segments and band notches. Useful for tests and other outputs.
  */
 export function bindruneSpec(input) {
   const id = normalizeHederaId(input);
-  if (!id) throw new TypeError(`ID Hedera inválido: ${JSON.stringify(input)} (formato esperado 0.0.12345)`);
+  if (!id) throw new TypeError(`Invalid Hedera ID: ${JSON.stringify(input)} (expected format 0.0.12345)`);
   const rand = mulberry32(fnv1a('audithor:bindrune:' + id));
 
   const parts = [];
@@ -151,7 +151,7 @@ export function bindruneSpec(input) {
   } else {
     parts.push({ rune: pick(rand, RIGHT_SET), side: 'right', slot: Math.floor(rand() * 3) });
   }
-  // Lado izquierdo: 0 o 1 componente, de un tipo no usado a la derecha
+  // Left side: 0 or 1 component, of a type not used on the right
   const used = new Set(parts.map((p) => p.rune));
   const leftOptions = LEFT_SET.filter((r) => !used.has(r));
   if (leftOptions.length && rand() < 0.7) {
@@ -167,7 +167,7 @@ export function bindruneSpec(input) {
   }
   segments.push(...CAP_SEGMENTS[cap]());
 
-  // Banda de inscripción: 18 muescas (corta/larga) derivadas de un segundo hash
+  // Inscription band: 18 notches (short/long) derived from a second hash
   const bandHash = fnv1a('audithor:band:' + id);
   const band2 = fnv1a(id + ':band2');
   const notches = [];
@@ -190,7 +190,7 @@ const THEMES = {
 const r1 = (n) => Math.round(n * 10) / 10;
 
 /**
- * Renderiza el bindrune como string SVG.
+ * Renders the bindrune as an SVG string.
  * @param {string} input ID Hedera "0.0.x"
  * @param {{size?: number, theme?: 'dark'|'light'|'mono', caption?: boolean, title?: string}} [opts]
  */
@@ -199,7 +199,7 @@ export function bindrune(input, opts = {}) {
   const { size = 120, theme = 'dark', caption = true } = opts;
   const t = THEMES[theme] || THEMES.dark;
   const h = Math.round((size * 150) / 120);
-  const title = escapeXml(opts.title || `Bindrune de la cuenta ${spec.id}`);
+  const title = escapeXml(opts.title || `Bindrune of account ${spec.id}`);
 
   const lines = spec.segments
     .map(([x1, y1, x2, y2]) => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}"/>`)
@@ -227,7 +227,7 @@ export function bindrune(input, opts = {}) {
   );
 }
 
-/** Data URI listo para <img src> o para el avatar ENS. */
+/** Data URI ready for <img src> or the ENS avatar. */
 export function bindruneDataUri(input, opts) {
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(bindrune(input, opts));
 }
@@ -236,5 +236,5 @@ function escapeXml(s) {
   return String(s).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[c]);
 }
 
-/* Constantes geométricas expuestas para los tests. */
+/* Geometric constants exposed for the tests. */
 export const GEOMETRY = Object.freeze({ SX, STAVE_TOP, STAVE_BOTTOM, RIGHT_SLOTS, LEFT_SLOTS });

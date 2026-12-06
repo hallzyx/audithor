@@ -1,26 +1,26 @@
-# Logo de Audithor — reglas de uso
+# Audithor logo — usage rules
 
-Isotipo: piedra rúnica + Mjölnir geométrico con la runa **ᚦ Thurisaz** tallada en la cabeza y pomo de cobre. Wordmark `AUDITHOR` dibujado solo con trazos rectos. Las incisiones son máscaras SVG, así que el logo funciona sobre cualquier fondo.
+Isotype: rune stone + geometric Mjölnir with the **ᚦ Thurisaz** rune carved in the head and a copper pommel. The `AUDITHOR` wordmark is drawn with straight strokes only. The incisions are SVG masks, so the logo works on any background.
 
-| Archivo | Uso |
+| File | Use |
 |---|---|
-| `audithor-lockup-h-*.svg` | Cabecera de la app, README, slides (por defecto) |
-| `audithor-lockup-v-*.svg` | Portadas, certificados impresos, espacios cuadrados |
-| `audithor-isotipo-*.svg` | Avatar, app icon, sellos |
-| `audithor-wordmark-*.svg` | Cuando el isotipo ya está presente cerca |
-| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Pestaña, PWA, iOS |
+| `audithor-lockup-h-*.svg` | App header, README, slides (default) |
+| `audithor-lockup-v-*.svg` | Covers, printed certificates, square spaces |
+| `audithor-isotipo-*.svg` | Avatar, app icon, seals |
+| `audithor-wordmark-*.svg` | When the isotype is already present nearby |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Tab, PWA, iOS |
 | `og-image.svg/png` | Open Graph / Twitter card (1200×630) |
 
-Variantes: `on-dark` (escarcha + cobre, sobre granito), `on-light` (granito + cobre #A4501F, sobre pergamino/blanco), `mono-on-dark` (blanco), `mono-on-light` (granito #1C2023).
+Variants: `on-dark` (frost + copper, on granite), `on-light` (granite + copper #A4501F, on parchment/white), `mono-on-dark` (white), `mono-on-light` (granite #1C2023).
 
-## Área de respeto
-**X = altura de la cabeza del martillo** (≈ 26 % de la altura del isotipo). Deja al menos X libre alrededor de todo el logo: sin texto, bordes ni otros logos.
+## Clear space
+**X = height of the hammer head** (≈ 26 % of the isotype height). Leave at least X free around the whole logo: no text, borders or other logos.
 
-## Tamaño mínimo
-- Isotipo: 24 px de alto (8 mm impreso). Por debajo, usa `favicon.svg`.
-- Lockup horizontal: 120 px de ancho. Wordmark solo: 96 px. Lockup vertical: 80 px de ancho.
+## Minimum size
+- Isotype: 24 px tall (8 mm in print). Below that, use `favicon.svg`.
+- Horizontal lockup: 120 px wide. Wordmark alone: 96 px. Vertical lockup: 80 px wide.
 
-## No hacer
-Deformar, rotar, añadir sombras o degradados, recolorear fuera de la paleta, cambiar la runa del martillo, poner el logo de color sobre fondos de bajo contraste (usa la versión mono), ni añadir rayos dobles.
+## Don't
+Distort, rotate, add shadows or gradients, recolor outside the palette, change the hammer's rune, put the colored logo on low-contrast backgrounds (use the mono version), or add double bolts.
 
-Los SVG se regeneran con `node brand/scripts/build.mjs`; los PNG con `node brand/scripts/render-png.cjs`.
+The SVGs are regenerated with `node brand/scripts/build.mjs`; the PNGs with `node brand/scripts/render-png.cjs`.

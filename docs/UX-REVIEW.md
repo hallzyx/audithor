@@ -1,6 +1,6 @@
 # Audithor · UX review and redesign (product screens)
 
-Scope: report, verifier, Hall of Stones, methodology, 404 and error/empty/loading states. The landing (`public/index.html`, `home.js`, `app.css`, `partials/header|footer|head`) is untouched and stays in Spanish; redesigned screens load `css/product.css` and the `app-header`/`app-footer` partials instead.
+Scope: report, verifier, Hall of Stones, methodology, 404 and error/empty/loading states. (Originally written against the vanilla `public/` UI; the app is now a React + Vite SPA in `web/`, with the same design.)
 
 ## 1. Heuristic evaluation (Nielsen) of the previous UI
 
@@ -60,7 +60,7 @@ Dialogs use native `<dialog>` (focus trap, Esc, backdrop click, focus returns to
 - Mobile first, tested at 360 / 390 px: one column, tap targets ≥ 44 px, verdict above the fold, tables → cards, fixed action bar.
 
 ## 5. i18n
-`public/js/i18n.js` (no dependencies) + `public/locales/{en,es}.json`. Order: `?lang=` → `localStorage['aud-lang']` → `navigator.language` (es* → ES) → EN. Updates `<html lang>`, formats numbers/dates with `Intl` per locale, plural keys `{one, other}` via `Intl.PluralRules`. Report prose is derived in `public/js/report-text.js` from codes, metrics and thresholds; engine signals (Spanish strings) are recognized by pattern and re-expressed, falling back to the original text. The signed report JSON is unchanged, so hashes and verification are unaffected.
+`web/src/lib/i18n.ts` (no dependencies) + `web/public/locales/{en,es}.json`. Order: `?lang=` → `localStorage['aud-lang']` → `navigator.language` (es* → ES) → EN. Updates `<html lang>`, formats numbers/dates with `Intl` per locale, plural keys `{one, other}` via `Intl.PluralRules`. Report prose is derived in `web/src/lib/reportText.ts` from codes, metrics and thresholds; engine signals (Spanish strings) are recognized by pattern and re-expressed, falling back to the original text. The signed report JSON is unchanged, so hashes and verification are unaffected.
 
 ## 6. Open decisions for the owner
 - Verified state could not be shown with real testnet data (no Verified account found); it uses the same components as Partial.

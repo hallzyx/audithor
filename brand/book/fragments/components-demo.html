@@ -1,10 +1,10 @@
-<!-- Fragmento de componentes vivos. Fuente única: se incluye en index.html y en components/components.html -->
+<!-- Live components fragment. Single source: included in index.html and components/components.html -->
 <div class="demo-grid">
 
   <!-- BOTONES ------------------------------------------------------- -->
   <section class="demo" aria-labelledby="c-btn">
-    <h3 class="aud-h3" id="c-btn">Botón primario «Auditar» y estados</h3>
-    <p class="demo-note">Cinzel en versalitas sobre cobre; esquinas achaflanadas (piedra cortada). Altura mínima 44 px.</p>
+    <h3 class="aud-h3" id="c-btn">Primary "Audit" button and states</h3>
+    <p class="demo-note">Cinzel small caps on copper; chamfered corners (cut stone). Minimum height 44 px.</p>
     <div class="demo-row">
       <button class="aud-btn aud-btn--primary" type="button"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-martillo"/></svg><span>Auditar</span></button>
       <button class="aud-btn aud-btn--primary is-demo-hover" type="button" tabindex="-1" aria-hidden="true">Hover</button>
@@ -22,10 +22,10 @@
 
   <!-- INPUT --------------------------------------------------------- -->
   <section class="demo" aria-labelledby="c-input">
-    <h3 class="aud-h3" id="c-input">Input de cuenta Hedera</h3>
-    <p class="demo-note">Mono para IDs, validación <code>shard.realm.num</code> en vivo, error con <code>aria-invalid</code> + <code>aria-describedby</code>.</p>
+    <h3 class="aud-h3" id="c-input">Hedera account input</h3>
+    <p class="demo-note">Mono for IDs, live <code>shard.realm.num</code> validation, error with <code>aria-invalid</code> + <code>aria-describedby</code>.</p>
     <form class="aud-field" data-demo="audit-form" novalidate>
-      <label class="aud-label" for="demo-account">Cuenta Hedera del agente</label>
+      <label class="aud-label" for="demo-account">Agent's Hedera account</label>
       <div class="aud-input-group">
         <div class="aud-input-wrap">
           <svg class="aud-icon" aria-hidden="true"><use href="#aud-i-cuervo"/></svg>
@@ -33,32 +33,32 @@
         </div>
         <button class="aud-btn aud-btn--primary" type="submit"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-martillo"/></svg><span>Auditar</span></button>
       </div>
-      <p class="aud-hint" id="demo-account-hint">Pega una cuenta. Que hablen las piedras.</p>
-      <p class="aud-error" id="demo-account-error" hidden><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-isa"/></svg><span>Eso no es una cuenta Hedera. Usa el formato 0.0.12345.</span></p>
+      <p class="aud-hint" id="demo-account-hint">Paste an account. Let the stones speak.</p>
+      <p class="aud-error" id="demo-account-error" hidden><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-isa"/></svg><span>That is not a Hedera account. Use the format 0.0.12345.</span></p>
     </form>
   </section>
 
   <!-- DICTAMEN ------------------------------------------------------- -->
   <section class="demo demo--wide" aria-labelledby="c-verdict">
-    <h3 class="aud-h3" id="c-verdict">Tarjeta de dictamen (3 estados)</h3>
-    <p class="demo-note">Texto oficial del PRD (Verificado / Parcial / Sospechoso) en voz Skald; el nombre de escena (Grabado / Grieta / Bonk) va como subtítulo.</p>
+    <h3 class="aud-h3" id="c-verdict">Verdict card (3 states)</h3>
+    <p class="demo-note">Official PRD text (Verified / Partial / Suspicious) in Skald voice; the scene name (Engraved / Crack / Bonk) goes as a subtitle.</p>
     <div class="demo-stack">
-      <article class="aud-verdict" data-verdict="verified" aria-label="Dictamen: Verificado">
+      <article class="aud-verdict" data-verdict="verified" aria-label="Verdict: Verified">
         <div class="aud-verdict__icon" aria-hidden="true"><svg class="aud-icon"><use href="#aud-i-sello"/></svg></div>
-        <div class="aud-verdict__head"><h4 class="aud-verdict__title">Verificado</h4><span class="aud-verdict__scene">Grabado</span></div>
-        <p class="aud-verdict__body">El 87 % de los ingresos de los últimos 90 días procede de terceros sin vínculo detectable con el dueño. 1 284 transacciones examinadas.</p>
+        <div class="aud-verdict__head"><h4 class="aud-verdict__title">Verified</h4><span class="aud-verdict__scene">Engraved</span></div>
+        <p class="aud-verdict__body">87 % of income over the last 90 days comes from third parties with no detectable link to the owner. 1,284 transactions examined.</p>
         <div class="aud-verdict__foot"><span class="aud-chip aud-chip--verified">87 % terceros</span><a class="aud-link" href="#evidencias">Ver evidencias</a></div>
       </article>
-      <article class="aud-verdict" data-verdict="partial" aria-label="Dictamen: Parcial">
+      <article class="aud-verdict" data-verdict="partial" aria-label="Verdict: Partial">
         <div class="aud-verdict__icon" aria-hidden="true"><svg class="aud-icon"><use href="#aud-i-grieta"/></svg></div>
-        <div class="aud-verdict__head"><h4 class="aud-verdict__title">Parcial</h4><span class="aud-verdict__scene">Grieta</span></div>
-        <p class="aud-verdict__body">El 54 % de los ingresos procede de terceros; el 46 % restante pasa por cuentas fondeadas por el dueño. Revisa las 6 contrapartes marcadas.</p>
+        <div class="aud-verdict__head"><h4 class="aud-verdict__title">Partial</h4><span class="aud-verdict__scene">Crack</span></div>
+        <p class="aud-verdict__body">54 % of income comes from third parties; the remaining 46 % passes through accounts funded by the owner. Review the 6 flagged counterparties.</p>
         <div class="aud-verdict__foot"><span class="aud-chip aud-chip--partial">54 % terceros</span><a class="aud-link" href="#evidencias">Ver evidencias</a></div>
       </article>
-      <article class="aud-verdict" data-verdict="suspect" aria-label="Dictamen: Sospechoso">
+      <article class="aud-verdict" data-verdict="suspect" aria-label="Verdict: Suspicious">
         <div class="aud-verdict__icon" aria-hidden="true"><svg class="aud-icon"><use href="#aud-i-rayo"/></svg></div>
-        <div class="aud-verdict__head"><h4 class="aud-verdict__title">Sospechoso</h4><span class="aud-verdict__scene">Bonk</span></div>
-        <p class="aud-verdict__body">El 88 % de los ingresos vuelve al origen en 3 saltos o menos (flujo circular). Solo el 12 % procede de terceros independientes.</p>
+        <div class="aud-verdict__head"><h4 class="aud-verdict__title">Suspicious</h4><span class="aud-verdict__scene">Bonk</span></div>
+        <p class="aud-verdict__body">88 % of income returns to the origin in 3 hops or fewer (circular flow). Only 12 % comes from independent third parties.</p>
         <div class="aud-verdict__foot"><span class="aud-chip aud-chip--suspect">12 % terceros</span><a class="aud-link" href="#evidencias">Ver evidencias</a></div>
       </article>
     </div>
@@ -67,55 +67,55 @@
   <!-- PIEDRA-CERTIFICADO -------------------------------------------- -->
   <section class="demo" aria-labelledby="c-stone">
     <h3 class="aud-h3" id="c-stone">Piedra-certificado</h3>
-    <p class="demo-note">Arco de piedra rúnica, borde de cobre y filete del color del dictamen. Todo dato verificable lleva enlace.</p>
+    <p class="demo-note">Rune-stone arch, copper border and a rule in the verdict color. Every verifiable datum carries a link.</p>
     <article class="aud-stone" data-verdict="verified" aria-labelledby="stone-name">
-      <p class="aud-stone__eyebrow">Piedra rúnica · N.º 0118</p>
+      <p class="aud-stone__eyebrow">Rune stone · No. 0118</p>
       <div class="aud-stone__rune" data-bindrune="0.0.4519027"></div>
       <h4 class="aud-stone__name" id="stone-name">tradebot.<wbr>audithor.<wbr>eth</h4>
-      <p class="aud-stone__verdict"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-sello"/></svg>Verificado</p>
-      <p class="aud-stone__text">Se examinaron 1 284 transacciones entre el 1 de septiembre y el 30 de noviembre de 2026. El 87 % de los ingresos procede de terceros sin vínculo detectable con el dueño.</p>
+      <p class="aud-stone__verdict"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-sello"/></svg>Verified</p>
+      <p class="aud-stone__text">1,284 transactions were examined between 1 September and 30 November 2026. 87 % of income comes from third parties with no detectable link to the owner.</p>
       <div class="aud-split">
-        <div class="aud-split__bar" role="img" aria-label="87 % de ingresos de terceros, 13 % vinculados al dueño">
+        <div class="aud-split__bar" role="img" aria-label="87 % third-party income, 13 % linked to the owner">
           <span class="aud-split__third" style="width:87%"></span><span class="aud-split__linked" style="width:13%"></span>
         </div>
         <div class="aud-split__legend">
-          <span><span class="aud-split__key aud-split__third" aria-hidden="true"></span>Terceros <strong>87 %</strong></span>
-          <span><span class="aud-split__key aud-split__linked" aria-hidden="true"></span>Vinculados <strong>13 %</strong></span>
+          <span><span class="aud-split__key aud-split__third" aria-hidden="true"></span>Third parties <strong>87 %</strong></span>
+          <span><span class="aud-split__key aud-split__linked" aria-hidden="true"></span>Linked <strong>13 %</strong></span>
         </div>
       </div>
       <dl class="aud-stone__facts">
-        <div><dt>Cuenta</dt><dd><a class="aud-link" href="https://hashscan.io/testnet/account/0.0.4519027" target="_blank" rel="noopener">0.0.4519027</a></dd></div>
-        <div><dt>Grabada en HCS</dt><dd><a class="aud-link" href="https://hashscan.io/testnet/topic/0.0.5521" target="_blank" rel="noopener">tema 0.0.5521 · #118</a></dd></div>
-        <div><dt>Hash</dt><dd><span class="aud-copy"><span title="3f9a7c0e5b21d48e9c6f0a1b2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9cc21e">3f9a7c0e…8b9cc21e</span><button type="button" data-copy="3f9a7c0e5b21d48e9c6f0a1b2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9cc21e" aria-label="Copiar hash completo">Copiar</button></span></dd></div>
-        <div><dt>Ventana</dt><dd>90 días · 2026-09-01 → 2026-11-30</dd></div>
-        <div><dt>Fecha</dt><dd>2026-12-01 18:42 UTC</dd></div>
+        <div><dt>Account</dt><dd><a class="aud-link" href="https://hashscan.io/testnet/account/0.0.4519027" target="_blank" rel="noopener">0.0.4519027</a></dd></div>
+        <div><dt>Engraved on HCS</dt><dd><a class="aud-link" href="https://hashscan.io/testnet/topic/0.0.5521" target="_blank" rel="noopener">topic 0.0.5521 · #118</a></dd></div>
+        <div><dt>Hash</dt><dd><span class="aud-copy"><span title="3f9a7c0e5b21d48e9c6f0a1b2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9cc21e">3f9a7c0e…8b9cc21e</span><button type="button" data-copy="3f9a7c0e5b21d48e9c6f0a1b2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9cc21e" aria-label="Copy full hash">Copy</button></span></dd></div>
+        <div><dt>Window</dt><dd>90 days · 2026-09-01 → 2026-11-30</dd></div>
+        <div><dt>Date</dt><dd>2026-12-01 18:42 UTC</dd></div>
       </dl>
       <div class="aud-stone__foot">
-        <a class="aud-btn aud-btn--sm" href="https://hashscan.io/testnet/topic/0.0.5521" target="_blank" rel="noopener"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-pozo"/></svg>Verificar en HashScan</a>
+        <a class="aud-btn aud-btn--sm" href="https://hashscan.io/testnet/topic/0.0.5521" target="_blank" rel="noopener"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-pozo"/></svg>Verify on HashScan</a>
       </div>
     </article>
   </section>
 
   <!-- INSIGNIAS ------------------------------------------------------ -->
   <section class="demo" aria-labelledby="c-badges">
-    <h3 class="aud-h3" id="c-badges">Insignias, badge MCP y chips</h3>
-    <p class="demo-note">SVG estáticos en <code>components/badges/</code> o dinámicos con <code>components/badge.js</code>. Verdana (como shields.io) para que el ancho sea predecible.</p>
+    <h3 class="aud-h3" id="c-badges">Badges, MCP badge and chips</h3>
+    <p class="demo-note">Static SVGs in <code>components/badges/</code> or dynamic with <code>components/badge.js</code>. Verdana (like shields.io) so the width is predictable.</p>
     <div class="aud-badges">
       <!-- @badge badge-ens -->
-      <!-- @badge badge-verificado -->
-      <!-- @badge badge-parcial -->
-      <!-- @badge badge-sospechoso -->
-      <!-- @badge badge-sin-dictamen -->
+      <!-- @badge badge-verified -->
+      <!-- @badge badge-partial -->
+      <!-- @badge badge-suspicious -->
+      <!-- @badge badge-no-verdict -->
       <!-- @badge badge-mcp -->
     </div>
     <pre class="demo-code"><code>[![Audithor](https://…/badge/0.0.4519027.svg)](https://…/piedra/0.0.4519027)</code></pre>
-    <h4 class="aud-h3 demo-sub" id="c-chips">Chips y etiquetas</h4>
+    <h4 class="aud-h3 demo-sub" id="c-chips">Chips and labels</h4>
     <div class="demo-row">
-      <span class="aud-chip aud-chip--verified aud-chip--dot">Tercero</span>
-      <span class="aud-chip aud-chip--partial aud-chip--dot">Vinculado</span>
+      <span class="aud-chip aud-chip--verified aud-chip--dot">Third party</span>
+      <span class="aud-chip aud-chip--partial aud-chip--dot">Linked</span>
       <span class="aud-chip aud-chip--suspect aud-chip--dot">Circular</span>
-      <span class="aud-chip"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-isa"/></svg>Congelada</span>
-      <span class="aud-chip aud-chip--copper"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-fehu"/></svg>x402 · 0,50 USDC</span>
+      <span class="aud-chip"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-isa"/></svg>Frozen</span>
+      <span class="aud-chip aud-chip--copper"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-fehu"/></svg>x402 · 0.50 USDC</span>
       <span class="aud-chip aud-chip--info"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-puente"/></svg>MCP</span>
       <span class="aud-chip aud-chip--info">testnet</span>
     </div>
@@ -123,18 +123,18 @@
 
   <!-- TABLA ---------------------------------------------------------- -->
   <section class="demo demo--wide" aria-labelledby="c-table" id="evidencias">
-    <h3 class="aud-h3" id="c-table">Tabla de evidencias</h3>
-    <p class="demo-note">Cada fila enlaza a HashScan. Clasificación con chip + filete lateral (no depende solo del color). Scroll horizontal accesible en móvil.</p>
+    <h3 class="aud-h3" id="c-table">Evidence table</h3>
+    <p class="demo-note">Every row links to HashScan. Classification with chip + side rule (does not rely on color alone). Accessible horizontal scroll on mobile.</p>
     <div class="aud-table-wrap" tabindex="0" role="region" aria-labelledby="c-table">
       <table class="aud-table">
-        <caption>Ingresos de 0.0.4519027 · últimos 90 días · 5 de 1 284</caption>
-        <thead><tr><th scope="col">Fecha (UTC)</th><th scope="col">Transacción</th><th scope="col">Contraparte</th><th scope="col" class="num">Monto</th><th scope="col">Clase</th><th scope="col">Señal</th></tr></thead>
+        <caption>Income of 0.0.4519027 · last 90 days · 5 of 1,284</caption>
+        <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Transaction</th><th scope="col">Counterparty</th><th scope="col" class="num">Amount</th><th scope="col">Class</th><th scope="col">Signal</th></tr></thead>
         <tbody>
-          <tr><td>2026-11-28 14:02</td><td class="tx"><a class="aud-link" href="https://hashscan.io/testnet/transaction/1764338520.118204331" target="_blank" rel="noopener">1764338520.118204331</a></td><td class="aud-mono">0.0.7712040</td><td class="num">+412,50 ℏ</td><td><span class="aud-chip aud-chip--verified aud-chip--dot">Tercero</span></td><td>Sin fondeo común</td></tr>
-          <tr data-flag="circular"><td>2026-11-27 09:15</td><td class="tx"><a class="aud-link" href="https://hashscan.io/testnet/transaction/1764234900.004417120" target="_blank" rel="noopener">1764234900.004417120</a></td><td class="aud-mono">0.0.4519031</td><td class="num">+1 200,00 ℏ</td><td><span class="aud-chip aud-chip--suspect aud-chip--dot">Circular</span></td><td>Retorna al origen en 3 saltos (48 min)</td></tr>
-          <tr data-flag="linked"><td>2026-11-25 22:40</td><td class="tx"><a class="aud-link" href="https://hashscan.io/testnet/transaction/1764110400.551902004" target="_blank" rel="noopener">1764110400.551902004</a></td><td class="aud-mono">0.0.4519044</td><td class="num">+300,00 ℏ</td><td><span class="aud-chip aud-chip--partial aud-chip--dot">Vinculado</span></td><td>Fondeada por el dueño el 2026-11-02</td></tr>
-          <tr><td>2026-11-24 11:08</td><td class="tx"><a class="aud-link" href="https://hashscan.io/testnet/transaction/1764002880.907113385" target="_blank" rel="noopener">1764002880.907113385</a></td><td class="aud-mono">0.0.6630918</td><td class="num">+88,20 ℏ</td><td><span class="aud-chip aud-chip--verified aud-chip--dot">Tercero</span></td><td>Pago x402 de servicio</td></tr>
-          <tr><td>2026-11-21 17:51</td><td class="tx"><a class="aud-link" href="https://hashscan.io/testnet/transaction/1763747460.220018876" target="_blank" rel="noopener">1763747460.220018876</a></td><td class="aud-mono">0.0.5129987</td><td class="num">+150,00 ℏ</td><td><span class="aud-chip aud-chip--verified aud-chip--dot">Tercero</span></td><td>Contraparte con historial propio</td></tr>
+          <tr><td>2026-11-28 14:02</td><td class="tx"><a class="aud-link" href="https://hashscan.io/testnet/transaction/1764338520.118204331" target="_blank" rel="noopener">1764338520.118204331</a></td><td class="aud-mono">0.0.7712040</td><td class="num">+412,50 ℏ</td><td><span class="aud-chip aud-chip--verified aud-chip--dot">Third party</span></td><td>No common funding</td></tr>
+          <tr data-flag="circular"><td>2026-11-27 09:15</td><td class="tx"><a class="aud-link" href="https://hashscan.io/testnet/transaction/1764234900.004417120" target="_blank" rel="noopener">1764234900.004417120</a></td><td class="aud-mono">0.0.4519031</td><td class="num">+1 200,00 ℏ</td><td><span class="aud-chip aud-chip--suspect aud-chip--dot">Circular</span></td><td>Returns to origin in 3 hops (48 min)</td></tr>
+          <tr data-flag="linked"><td>2026-11-25 22:40</td><td class="tx"><a class="aud-link" href="https://hashscan.io/testnet/transaction/1764110400.551902004" target="_blank" rel="noopener">1764110400.551902004</a></td><td class="aud-mono">0.0.4519044</td><td class="num">+300,00 ℏ</td><td><span class="aud-chip aud-chip--partial aud-chip--dot">Linked</span></td><td>Funded by the owner on 2026-11-02</td></tr>
+          <tr><td>2026-11-24 11:08</td><td class="tx"><a class="aud-link" href="https://hashscan.io/testnet/transaction/1764002880.907113385" target="_blank" rel="noopener">1764002880.907113385</a></td><td class="aud-mono">0.0.6630918</td><td class="num">+88,20 ℏ</td><td><span class="aud-chip aud-chip--verified aud-chip--dot">Third party</span></td><td>x402 service payment</td></tr>
+          <tr><td>2026-11-21 17:51</td><td class="tx"><a class="aud-link" href="https://hashscan.io/testnet/transaction/1763747460.220018876" target="_blank" rel="noopener">1763747460.220018876</a></td><td class="aud-mono">0.0.5129987</td><td class="num">+150,00 ℏ</td><td><span class="aud-chip aud-chip--verified aud-chip--dot">Third party</span></td><td>Counterparty with its own history</td></tr>
         </tbody>
       </table>
     </div>
@@ -143,48 +143,48 @@
   <!-- TOASTS --------------------------------------------------------- -->
   <section class="demo" aria-labelledby="c-toasts">
     <h3 class="aud-h3" id="c-toasts">Toasts</h3>
-    <p class="demo-note">Éxito/info: <code>role="status"</code>. Error: <code>role="alert"</code>. El título es Skald; el guiño Bonk solo en éxito.</p>
+    <p class="demo-note">Success/info: <code>role="status"</code>. Error: <code>role="alert"</code>. The title is Skald; the Bonk wink only on success.</p>
     <div class="aud-toasts aud-toasts--inline">
-      <div class="aud-toast aud-toast--success" role="status"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-sello"/></svg><div><p class="aud-toast__title">Piedra grabada en HCS</p><p class="aud-toast__msg">Tema 0.0.5521 · secuencia #118.</p></div><button class="aud-toast__close" type="button" aria-label="Cerrar">✕</button></div>
-      <div class="aud-toast aud-toast--warning" role="status"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-grieta"/></svg><div><p class="aud-toast__title">Historial incompleto</p><p class="aud-toast__msg">Mirror Node devolvió 90 de 120 días. El dictamen indica la ventana real.</p></div><button class="aud-toast__close" type="button" aria-label="Cerrar">✕</button></div>
-      <div class="aud-toast aud-toast--error" role="alert"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-isa"/></svg><div><p class="aud-toast__title">Pago x402 no confirmado</p><p class="aud-toast__msg">No se cobró nada. Vuelve a intentarlo.</p></div><button class="aud-toast__close" type="button" aria-label="Cerrar">✕</button></div>
+      <div class="aud-toast aud-toast--success" role="status"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-sello"/></svg><div><p class="aud-toast__title">Stone engraved on HCS</p><p class="aud-toast__msg">Topic 0.0.5521 · sequence #118.</p></div><button class="aud-toast__close" type="button" aria-label="Close">✕</button></div>
+      <div class="aud-toast aud-toast--warning" role="status"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-grieta"/></svg><div><p class="aud-toast__title">Incomplete history</p><p class="aud-toast__msg">Mirror Node returned 90 of 120 days. The verdict states the real window.</p></div><button class="aud-toast__close" type="button" aria-label="Close">✕</button></div>
+      <div class="aud-toast aud-toast--error" role="alert"><svg class="aud-icon" aria-hidden="true"><use href="#aud-i-runa-isa"/></svg><div><p class="aud-toast__title">x402 payment not confirmed</p><p class="aud-toast__msg">Nothing was charged. Try again.</p></div><button class="aud-toast__close" type="button" aria-label="Close">✕</button></div>
     </div>
     <div class="demo-row"><button class="aud-btn aud-btn--sm" type="button" data-demo="toast">Lanzar toast</button></div>
   </section>
 
   <!-- LOADER --------------------------------------------------------- -->
   <section class="demo" aria-labelledby="c-loader">
-    <h3 class="aud-h3" id="c-loader">Loader «cuervos leyendo»</h3>
+    <h3 class="aud-h3" id="c-loader">"Ravens reading" loader</h3>
     <div class="aud-ravens" role="status" aria-live="polite">
       <div class="aud-ravens__stage" aria-hidden="true">
         <svg class="aud-ravens__bird aud-ravens__bird--huginn"><use href="#aud-i-cuervo"/></svg>
         <svg class="aud-ravens__bird aud-ravens__bird--muninn"><use href="#aud-i-cuervo"/></svg>
         <div class="aud-ravens__ledger"><i></i><i></i><i></i></div>
       </div>
-      <p class="aud-ravens__text">Huginn y Muninn leen el historial en Mirror Node…</p>
+      <p class="aud-ravens__text">Huginn and Muninn are reading the history on Mirror Node…</p>
     </div>
   </section>
 
   <!-- VACÍO ---------------------------------------------------------- -->
   <section class="demo" aria-labelledby="c-empty">
-    <h3 class="aud-h3" id="c-empty">Estado vacío (voz Bonk)</h3>
+    <h3 class="aud-h3" id="c-empty">Empty state (Bonk voice)</h3>
     <div class="aud-empty">
       <div class="aud-empty__art" aria-hidden="true"><svg class="aud-icon"><use href="#aud-i-piedra"/></svg></div>
-      <h4 class="aud-empty__title">El Salón de Piedras está vacío</h4>
-      <p class="aud-empty__text">Aún no hay piedras grabadas. Pega una cuenta. Que hablen las piedras.</p>
-      <a class="aud-btn aud-btn--primary aud-btn--sm" href="#c-input">Auditar un agente</a>
+      <h4 class="aud-empty__title">The Hall of Stones is empty</h4>
+      <p class="aud-empty__text">No stones engraved yet. Paste an account. Let the stones speak.</p>
+      <a class="aud-btn aud-btn--primary aud-btn--sm" href="#c-input">Audit an agent</a>
     </div>
   </section>
 
   <!-- 404 ------------------------------------------------------------ -->
   <section class="demo" aria-labelledby="c-404">
-    <h3 class="aud-h3" id="c-404">404 (voz Bonk)</h3>
+    <h3 class="aud-h3" id="c-404">404 (Bonk voice)</h3>
     <div class="aud-404">
       <svg class="aud-404__art" viewBox="0 0 120 150" aria-hidden="true"><path d="M18 146L12 52Q60 -30 108 52L102 146Z" fill="none" stroke="var(--aud-border-strong)" stroke-width="4"/><path d="M60 12L54 50L66 80L56 112L62 146" fill="none" stroke="var(--aud-accent)" stroke-width="3"/></svg>
       <p class="aud-404__code">4<span>0</span>4</p>
-      <h4 class="aud-empty__title">Bonk. Esta piedra no existe.</h4>
-      <p class="aud-empty__text">Ni Huginn ni Muninn encontraron esta página. Puede que la ruta nunca se grabara.</p>
-      <a class="aud-btn" href="#top">Volver al Thing</a>
+      <h4 class="aud-empty__title">Bonk. This stone does not exist.</h4>
+      <p class="aud-empty__text">Neither Huginn nor Muninn found this page. The route may never have been engraved.</p>
+      <a class="aud-btn" href="#top">Back to the Thing</a>
     </div>
   </section>
 

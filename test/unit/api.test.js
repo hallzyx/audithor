@@ -1,4 +1,4 @@
-// Pruebas de la API con datos SINTÉTICOS y un facilitador x402 falso (sin red).
+// API tests with SYNTHETIC data and a fake x402 facilitator (no network).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -24,7 +24,7 @@ before(async () => {
 });
 after(async () => rm(dir, { recursive: true, force: true }));
 
-test('auditoría sin x402: 201, informe con hash válido, piedra pendiente de configurar', async () => {
+test('audit without x402: 201, report with a valid hash, stone pending configuration', async () => {
   const app = await mkApp();
   const res = await app.inject({ method: 'POST', url: '/api/audits', payload: { account: '0.0.3001', consent: true, listed: true } });
   assert.equal(res.statusCode, 201);
@@ -40,7 +40,7 @@ test('auditoría sin x402: 201, informe con hash válido, piedra pendiente de co
   await app.close();
 });
 
-test('validación estricta, consentimiento y cabeceras de seguridad', async () => {
+test('strict validation, consent and security headers', async () => {
   const app = await mkApp();
   for (const account of ['0.0.abc', '1.2.3', '0.0.0', '0.0.1; rm -rf', 'x'.repeat(41)]) {
     const r = await app.inject({ method: 'POST', url: '/api/audits', payload: { account, consent: true } });
@@ -57,7 +57,7 @@ test('validación estricta, consentimiento y cabeceras de seguridad', async () =
   assert.equal(h.headers['x-content-type-options'], 'nosniff');
   assert.equal(h.headers['access-control-allow-origin'], undefined, 'CORS cerrado por defecto');
   const cfg = await app.inject({ url: '/api/config' });
-  assert.ok(!JSON.stringify(cfg.json()).toLowerCase().includes('key'), 'la config pública no expone llaves');
+  assert.ok(!JSON.stringify(cfg.json()).toLowerCase().includes('key'), 'the public config does not expose keys');
   const nf = await app.inject({ url: '/no-existe' });
   assert.equal(nf.statusCode, 404);
   await app.close();
@@ -89,7 +89,7 @@ test('x402: primera gratis, luego 402 con PAYMENT-REQUIRED; verify+settle liquid
   assert.equal(fromB64json(paid.headers['payment-response']).success, true);
   assert.deepEqual(calls.map((c) => c[0]), ['verify', 'settle']);
 
-  // payload que no coincide con los requisitos: no se llama al facilitador
+  // payload that does not match the requirements: the facilitator is not called
   const bad = { ...payload, accepted: { ...payload.accepted, amount: '1' } };
   const r = await app.inject({ method: 'POST', url: '/api/audits', headers: { 'payment-signature': b64json(bad) }, payload: { account: '0.0.3001', consent: true } });
   assert.equal(r.statusCode, 402);
@@ -98,7 +98,7 @@ test('x402: primera gratis, luego 402 con PAYMENT-REQUIRED; verify+settle liquid
   await app.close();
 });
 
-test('x402: settle fallido → 402 y no se entrega el informe', async () => {
+test('x402: failed settle → 402 and the report is not delivered', async () => {
   const facilitator = {
     feePayerFor: async () => '0.0.7162784',
     verify: async () => ({ isValid: true }),
@@ -110,6 +110,6 @@ test('x402: settle fallido → 402 y no se entrega el informe', async () => {
   const r = await app.inject({ method: 'POST', url: '/api/audits', headers: { 'payment-signature': b64json(payload) }, payload: { account: '0.0.3001', consent: true } });
   assert.equal(r.statusCode, 402);
   assert.equal(r.json().report, undefined);
-  assert.match(r.json().error.message, /No se cobró nada/);
+  assert.match(r.json().error.message, /Nothing was charged/);
   await app.close();
 });

@@ -1,51 +1,51 @@
-# Audithor · Brand kit «Saga Rúnica» (+ Bonk)
+# Audithor · "Runic Saga" brand kit (+ Bonk)
 
-> Los hechos se graban en piedra. A los que fingen, les cae el martillo.
+> Facts are carved in stone. For those who pretend, the hammer falls.
 
-Kit de marca implementable: tokens, logos, iconos rúnicos, generador de bindrune, componentes vanilla, animaciones de dictamen y brand book. Sin dependencias en tiempo de ejecución (HTML/CSS/JS plano).
+An implementable brand kit: tokens, logos, runic icons, bindrune generator, vanilla components, verdict animations and a brand book. No runtime dependencies (plain HTML/CSS/JS).
 
-## Previsualizar
-- **Brand book**: abre `brand/index.html` con doble clic (funciona con `file://`, sin servidor; CSS/JS/SVG van inline). Las fuentes se cargan de Google Fonts y caen a Georgia / system-ui / ui-monospace sin conexión. Los únicos recursos externos son `logo/favicon.svg` y `logo/og-image.png`.
-- **Referencia de componentes**: `brand/components/components.html`.
-- Con servidor (opcional): `npx serve brand` o `python3 -m http.server -d brand`.
+## Preview
+- **Brand book**: open `brand/index.html` with a double click (works over `file://`, no server; CSS/JS/SVG are inline). Fonts load from Google Fonts and fall back to Georgia / system-ui / ui-monospace offline. The only external resources are `logo/favicon.svg` and `logo/og-image.png`.
+- **Component reference**: `brand/components/components.html`.
+- With a server (optional): `npx serve brand` or `python3 -m http.server -d brand`.
 
-## Comandos (desde `brand/`)
-| Comando | Qué hace |
+## Commands (from `brand/`)
+| Command | What it does |
 |---|---|
-| `npm run build` (`node scripts/build.mjs`) | Regenera `tokens.css`, `contrast.json`, logos, iconos, sprite, badges, `index.html` y `components/components.html`. Falla si algún par de contraste no pasa AA. |
-| `npm test` | Tests del bindrune (determinismo, unicidad, runas prohibidas, geometría segura). |
-| `npm run png` | Rasteriza `og-image.png` y los iconos PNG (Playwright). |
-| `npm run check` | QA con Playwright: escritorio/móvil, claro/oscuro, consola, desbordes, nombres accesibles, reduced motion. Capturas en `brand/.qa/` (ignorado). |
+| `npm run build` (`node scripts/build.mjs`) | Regenerates `tokens.css`, `contrast.json`, logos, icons, sprite, badges, `index.html` and `components/components.html`. Fails if any contrast pair misses AA. |
+| `npm test` | Bindrune tests (determinism, uniqueness, forbidden runes, safe geometry). |
+| `npm run png` | Rasterizes `og-image.png` and the PNG icons (Playwright). |
+| `npm run check` | Playwright QA: desktop/mobile, light/dark, console, overflows, accessible names, reduced motion. Screenshots in `brand/.qa/` (ignored). |
 
-## Árbol
+## Tree
 ```
 brand/
-├── index.html                  ← brand book (GENERADO desde book/)
+├── index.html                  ← brand book (GENERATED from book/)
 ├── package.json                ← exports + scripts
 ├── tokens/
-│   ├── tokens.json             ← FUENTE ÚNICA (color, tipo, espacio, radios, sombras, motion, z)
-│   ├── tokens.css              ← variables --aud-* (GENERADO)
-│   ├── tailwind.preset.cjs     ← preset Tailwind que lee tokens.json
-│   └── contrast.json           ← ratios WCAG calculados (GENERADO)
-├── logo/                       ← isotipo, wordmark, lockups h/v × 4 variantes, favicon, og-image (+ README de uso)
+│   ├── tokens.json             ← SINGLE SOURCE (color, type, space, radii, shadows, motion, z)
+│   ├── tokens.css              ← --aud-* variables (GENERATED)
+│   ├── tailwind.preset.cjs     ← Tailwind preset reading tokens.json
+│   └── contrast.json           ← computed WCAG ratios (GENERATED)
+├── logo/                       ← isotype, wordmark, h/v lockups × 4 variants, favicon, og-image (+ usage README)
 ├── runes/
-│   ├── icons/*.svg             ← 15 iconos (5 runas + 7 temáticos + 3 de dictamen)
+│   ├── icons/*.svg             ← 15 icons (5 runes + 7 thematic + 3 verdict)
 │   └── sprite.svg              ← <symbol id="aud-i-*">
 ├── bindrune/
-│   ├── bindrune.js             ← generador determinista (ES module, navegador + Node)
+│   ├── bindrune.js             ← deterministic generator (ES module, browser + Node)
 │   └── bindrune.test.mjs
 ├── components/
-│   ├── components.css          ← botones, input, dictamen, piedra, tabla, chips, toasts, vacío, 404, loader
-│   ├── components.html         ← referencia de marcado (GENERADO)
-│   ├── badge.js                ← insignias SVG (dictamen, ENS, MCP)
+│   ├── components.css          ← buttons, input, verdict, stone, table, chips, toasts, empty, 404, loader
+│   ├── components.html         ← markup reference (GENERATED)
+│   ├── badge.js                ← SVG badges (verdict, ENS, MCP)
 │   └── badges/*.svg
 ├── motion/
-│   ├── bonk.css                ← escenas Grabado / Grieta / Bonk (~1 s, reduced motion)
-│   └── bonk.js                 ← montar/reproducir escenas + sonido WebAudio opcional
-├── book/                       ← fuentes del brand book (plantillas, fragmento de componentes, css/js)
+│   ├── bonk.css                ← Engraved / Crack / Bonk scenes (~1 s, reduced motion)
+│   └── bonk.js                 ← mount/play scenes + optional WebAudio sound
+├── book/                       ← brand book sources (templates, components fragment, css/js)
 └── scripts/                    ← build.mjs, render-png.cjs, check-book.cjs
 ```
 
-Guía para devs: [`docs/BRAND.md`](../docs/BRAND.md). Microcopy: [`docs/COPY.md`](../docs/COPY.md).
+Dev guide: [`docs/BRAND.md`](../docs/BRAND.md). Microcopy: [`docs/COPY.md`](../docs/COPY.md).
 
-**Editar**: cambia `tokens/tokens.json`, `book/*` o los generadores en `scripts/build.mjs`, y vuelve a ejecutar el build. No edites a mano los archivos marcados como GENERADO.
+**Editing**: change `tokens/tokens.json`, `book/*` or the generators in `scripts/build.mjs`, then re-run the build. Don't hand-edit files marked GENERATED.

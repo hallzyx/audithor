@@ -5,7 +5,7 @@ import { runAudit } from '../../server/audit/engine.js';
 import { loadRules, loadConfig } from '../../server/config.js';
 import { SCENARIOS, NOW_MS } from '../fixtures/synthetic-ledger.js';
 
-test('nombre rúnico y registros ENSIP-26 + calificación', async () => {
+test('runic name and ENSIP-26 records + rating', async () => {
   const r = await runAudit({ ledger: SCENARIOS.honest().L, account: '0.0.1001', rules: loadRules(), network: 'testnet', hashscanBase: 'x', now: NOW_MS });
   assert.equal(labelFor('0.0.1001'), '0-0-1001');
   assert.equal(accountFromLabel('0-0-1001'), '0.0.1001');

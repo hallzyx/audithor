@@ -1,19 +1,19 @@
 /**
- * Audithor · Escenas de dictamen (Grabado · Grieta · Bonk) + sonido sintético opcional.
- * ES module sin dependencias. Requiere bonk.css y tokens.css.
+ * Audithor · Verdict scenes (Engraved · Crack · Bonk) + optional synthetic sound.
+ * Dependency-free ES module. Requires bonk.css and tokens.css.
  *
  *   import { mountVerdictScene, playVerdict } from './bonk.js';
  *   const el = mountVerdictScene(document.querySelector('#scene'), 'suspect');
- *   button.onclick = () => playVerdict(el, 'suspect', { sound: true }); // sonido solo con opt-in
+ *   button.onclick = () => playVerdict(el, 'suspect', { sound: true }); // sound only with opt-in
  *
- * Accesibilidad: la escena es decorativa (aria-hidden); el dictamen se anuncia en una
- * región aria-live con texto Skald. Con prefers-reduced-motion se muestra el estado final.
+ * Accessibility: the scene is decorative (aria-hidden); the verdict is announced in an
+ * aria-live region with Skald text. With prefers-reduced-motion the final state is shown.
  */
 
 export const VERDICTS = Object.freeze({
-  verified: { scene: 'grabado', official: 'Verificado', label: 'Grabado', announce: 'Dictamen: Verificado. La runa queda grabada.' },
-  partial:  { scene: 'grieta',  official: 'Parcial',    label: 'Grieta',  announce: 'Dictamen: Parcial. La piedra muestra una grieta.' },
-  suspect:  { scene: 'bonk',    official: 'Sospechoso', label: 'Bonk',    announce: 'Dictamen: Sospechoso. Cae el martillo.' },
+  verified: { scene: 'grabado', official: 'Verified', label: 'Engraved', announce: 'Verdict: Verified. The rune is engraved.' },
+  partial:  { scene: 'grieta',  official: 'Partial',    label: 'Crack',   announce: 'Verdict: Partial. The stone shows a crack.' },
+  suspect:  { scene: 'bonk',    official: 'Suspicious', label: 'Bonk',   announce: 'Verdict: Suspicious. The hammer falls.' },
 });
 const ALIAS = { grabado: 'verified', grieta: 'partial', bonk: 'suspect' };
 export function normalizeVerdict(v) {
@@ -23,7 +23,7 @@ export function normalizeVerdict(v) {
 }
 
 let uid = 0;
-/** Devuelve el SVG de la escena (string). Cada llamada usa IDs únicos. */
+/** Returns the scene SVG (string). Each call uses unique IDs. */
 export function verdictSceneSVG() {
   const n = ++uid;
   const stone = 'M58 200L50 88Q120 -2 190 88L182 200Z';
@@ -64,7 +64,7 @@ export function verdictSceneSVG() {
   );
 }
 
-/** Monta la escena dentro de `host` (lo convierte en .aud-scene). Devuelve el host. */
+/** Mounts the scene inside `host` (turning it into .aud-scene). Returns the host. */
 export function mountVerdictScene(host, verdict = 'verified') {
   const v = normalizeVerdict(verdict);
   host.classList.add('aud-scene');
@@ -77,16 +77,16 @@ export const prefersReducedMotion = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Reproduce el dictamen. Resuelve cuando termina (~1 s; inmediato con movimiento reducido).
+ * Plays the verdict. Resolves when finished (~1 s; immediate with reduced motion).
  * @param {HTMLElement} host  elemento .aud-scene (de mountVerdictScene)
  * @param {'verified'|'partial'|'suspect'|'grabado'|'grieta'|'bonk'} verdict
- * @param {{sound?: boolean, announce?: boolean}} [opts] sound=false por defecto (opt-in explícito)
+ * @param {{sound?: boolean, announce?: boolean}} [opts] sound=false by default (explicit opt-in)
  */
 export function playVerdict(host, verdict, opts = {}) {
   const v = normalizeVerdict(verdict);
   host.dataset.verdict = v;
   host.classList.remove('is-played');
-  void host.offsetWidth; // reinicia las animaciones CSS
+  void host.offsetWidth; // restarts the CSS animations
   host.classList.add('is-played');
   if (opts.announce !== false) {
     const live = host.querySelector('[role="status"]');
@@ -98,11 +98,11 @@ export function playVerdict(host, verdict, opts = {}) {
 }
 
 /* ------------------------------------------------------------------ audio
- * Sonido 100 % sintético (WebAudio): sin muestras ni copyright.
+ * 100 % synthetic sound (WebAudio): no samples, no copyright.
  *  Grabado: golpe suave de cincel + campanilla de escarcha.
  *  Grieta:  golpe seco corto + crujido filtrado.
- *  Bonk:    thud grave (60→35 Hz) + trueno (ruido marrón con filtro que se cierra, ~1.6 s).
- * Llamar solo tras un gesto del usuario y con su opt-in (p. ej. toggle "Sonido de dictamen").
+ *  Bonk:    deep thud (60→35 Hz) + thunder (brown noise with a closing filter, ~1.6 s).
+ * Call only after a user gesture and with their opt-in (e.g. the "Verdict sound" toggle).
  */
 let ctx;
 function audio() {

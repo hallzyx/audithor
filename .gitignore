@@ -9,3 +9,4 @@ data/
 screenshots-tmp/
 coverage/
 .DS_Store
+dist/

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Verificación independiente de una piedra rúnica: lee el mensaje de HCS en Mirror Node (sin pasar por
-// el servidor de Audithor), obtiene el informe (archivo local o URL) y recalcula su SHA-256 canónico.
+// Independent verification of a rune stone: reads the HCS message on Mirror Node (without going through
+// Audithor's server), gets the report (local file or URL) and recomputes its canonical SHA-256.
 //
 // Uso: node scripts/verify-certificate.mjs --topic 0.0.X --seq N [--report informe.json | --report-url URL] [--network testnet]
-//      node scripts/verify-certificate.mjs --topic 0.0.X --account 0.0.Y     (última piedra de una cuenta)
+//      node scripts/verify-certificate.mjs --topic 0.0.X --account 0.0.Y     (latest stone of an account)
 import { readFile } from 'node:fs/promises';
 import { reportHash } from '../server/lib/canonical.js';
 import { parseCertMessage, verifyReportAgainstMessage } from '../server/hcs/certificate.js';
@@ -53,16 +53,16 @@ if (!m) {
   process.exit(1);
 }
 const text = Buffer.from(m.message, 'base64').toString('utf8');
-console.log(`✓ Mensaje #${seq} leído de ${mirror} · consenso ${m.consensus_timestamp} · pagado por ${m.payer_account_id}`);
+console.log(`✓ Message #${seq} read from ${mirror} · consensus ${m.consensus_timestamp} · paid by ${m.payer_account_id}`);
 const parsed = parseCertMessage(text);
 if (!parsed.ok) {
   console.error('✗', parsed.error);
   process.exit(1);
 }
 const msg = parsed.msg;
-console.log(`✓ Piedra ${msg.schema}: cuenta ${msg.account} · dictamen ${msg.verdict} · terceros ${msg.thirdPct} % · hash ${msg.reportHash}`);
+console.log(`✓ Stone ${msg.schema}: account ${msg.account} · verdict ${msg.verdict} · third parties ${msg.thirdPct} % · hash ${msg.reportHash}`);
 const info = await get(`/api/v1/topics/${topic}`);
-console.log(info?.submit_key?.key ? `✓ El tema exige llave de envío (${info.submit_key.key.slice(0, 16)}…)` : '! El tema no tiene llave de envío: cualquiera puede escribir en él');
+console.log(info?.submit_key?.key ? `✓ The topic requires a submit key (${info.submit_key.key.slice(0, 16)}…)` : '! The topic has no submit key: anyone can write to it');
 
 let report;
 if (arg('report')) report = JSON.parse(await readFile(arg('report'), 'utf8'));

@@ -1,10 +1,10 @@
 # Audithor
 
-> Los hechos se graban en piedra.
+> Facts are carved in stone.
 
-Audithor audita a agentes de IA en **Hedera**: dado un ID de cuenta (`0.0.x`), lee su historial en Mirror Node, separa los ingresos de **terceros reales** de los **ligados al dueño** (wash trading, flujos circulares), emite un dictamen (**Verificado / Parcial / Sospechoso**) con cada hallazgo enlazado a HashScan, cobra la auditoría por **x402** (liquidación en Hedera) y graba el certificado, la *piedra rúnica*, en un tema de **Hedera Consensus Service** que cualquiera puede verificar sin confiar en el servidor.
+Audithor audits AI agents on **Hedera**. Given an account ID (`0.0.x`), it reads the account's history from Mirror Node, separates **real third-party income** from **owner-linked income** (wash trading, circular flows), issues a verdict (**Verified / Partial / Suspicious**) with every finding linked to HashScan, charges for the audit through **x402** (settled on Hedera), and records the certificate, the *rune stone*, on a **Hedera Consensus Service** topic that anyone can verify without trusting the server.
 
-Todo funciona en **Hedera testnet**. Construido para ETHGlobal Agentic Markets (Hedera · Most Profitable Agent, ENS).
+Everything runs on **Hedera testnet**. Built for ETHGlobal Agentic Markets (Hedera · Most Profitable Agent, ENS).
 
 ---
 
@@ -12,107 +12,109 @@ Todo funciona en **Hedera testnet**. Construido para ETHGlobal Agentic Markets (
 
 ```bash
 npm i
-npm run dev          # http://localhost:3000
-npm test             # unitarias (datos sintéticos) + integración contra testnet (se omiten si no hay red)
+npm run build:web    # builds the frontend (React + Vite) into dist/web
+npm start            # API + frontend at http://localhost:3000
+# Development with reload: `npm run dev` (API, :3000) and `npm run dev:web` (Vite, http://localhost:5173)
+npm test             # unit tests (synthetic data) + integration against testnet (skipped when offline)
 ```
 
-Sin ninguna variable de entorno ya puedes auditar cuentas reales de testnet: la lectura de Mirror Node no necesita llaves. La piedra se calcula y se firma con su hash SHA-256, pero queda **«pendiente de configurar»** hasta que pongas las llaves de Hedera (ver abajo).
+With no environment variables you can already audit real testnet accounts: reading Mirror Node needs no keys. The stone is computed and sealed with its SHA-256 hash, but stays **"pending configuration"** until you add Hedera keys (see below).
 
-Para probar: abre la UI, pega una cuenta de testnet (p. ej. `0.0.11553311`, una cuenta pública con pagos x402 que vuelven al origen) y marca el consentimiento.
+To try it: open the UI, paste a testnet account (for example `0.0.11553311`, a public account with x402 payments that loop back to their origin) and tick the consent box.
 
 ```bash
 curl -s -XPOST localhost:3000/api/audits -H 'content-type: application/json' \
   -d '{"account":"0.0.11553311","consent":true}' | jq '.report.verdict'
 ```
 
-## Estado del MVP por requisito
+## MVP status by requirement
 
-| RF | Requisito | Estado |
+| ID | Requirement | Status |
 |---|---|---|
-| RF-01 | Entrada `0.0.x` (y nombre ENS) | ✅ `0.0.x` con validación estricta; ✅ nombres rúnicos propios `0-0-N.<padre>.eth` (resolución sin red) |
-| RF-02 | Historial desde Mirror Node | ✅ paginación acotada, caché, reintentos, presupuesto y tiempo máximo |
-| RF-03 | Ingresos, costos, margen, clientes únicos/recurrentes, concentración | ✅ |
-| RF-04 | Origen de fondos 2-3 saltos | ✅ `maxHops` configurable (2 por defecto) |
-| RF-05 | Flujos circulares y contrapartes sin historial | ✅ |
-| RF-06 | Dictamen + % terceros vs vinculados | ✅ reglas con umbrales en `config/methodology.json` |
-| RF-07 | Evidencias enlazadas a HashScan | ✅ cada hallazgo y cada fila de la tabla |
-| RF-08 | Cobro x402 con liquidación en Hedera, primera gratis | ✅ implementado (x402 v2, esquema `exact`, Blocky402); ⚠️ liquidación real no probada aquí (requiere cuenta pagadora con HBAR) |
-| RF-09 | Certificado/hash en HCS | ✅ implementado (`audithor.cert/v1`); ⚠️ publicación real no probada aquí (requiere llaves) |
-| RF-10 | Verificación independiente leyendo HCS | ✅ navegador (Mirror Node directo + WebCrypto) y CLI |
-| RF-11 | Cuenta propia del agente auditor que cobra y gasta | ✅ el operador recibe x402 y paga las comisiones de HCS; ⚠️ requiere llaves |
-| RF-12 | Subnombre ENS con registros de servicio y calificación | ✅ implementado detrás de `ENS_ENABLED` (ENSIP-26 + `audithor.*`); ⚠️ no probado en Sepolia |
-| RF-13 | El auditado no puede editar su calificación | 🟡 el subnombre pertenece a la wallet de Audithor (no al auditado). Permisos ENSv2 finos: pendiente de confirmar disponibilidad en Sepolia |
-| RF-14 | Consulta MCP «¿conviene pagarle?» | ✅ `should_pay` por HTTP (`POST /mcp`) y stdio; también `GET /api/should-pay` |
-| RF-15 | Compras de prueba a otros agentes | ⏳ pendiente (el cliente `scripts/pay-and-audit.mjs` es la base) |
-| RF-16 | Ranking público opt-in | ✅ Salón de Piedras (`/salon`), solo cuentas con opt-in |
+| RF-01 | `0.0.x` input (and ENS name) | ✅ `0.0.x` with strict validation; ✅ own rune names `0-0-N.<parent>.eth` (offline resolution) |
+| RF-02 | History from Mirror Node | ✅ bounded pagination, cache, retries, request budget and time limit |
+| RF-03 | Income, costs, margin, unique/recurring clients, concentration | ✅ |
+| RF-04 | Source of funds, 2-3 hops | ✅ configurable `maxHops` (2 by default) |
+| RF-05 | Circular flows and counterparties with no history | ✅ |
+| RF-06 | Verdict + third-party vs linked % | ✅ rules with thresholds in `config/methodology.json` |
+| RF-07 | Evidence linked to HashScan | ✅ every finding and every table row |
+| RF-08 | x402 charging settled on Hedera, first audit free | ✅ x402 v2, `exact` scheme, Blocky402; real testnet settlement verified (`npm run pay`) |
+| RF-09 | Certificate/hash on HCS | ✅ `audithor.cert/v1`; real testnet publication verified, and read back by the verifier |
+| RF-10 | Independent verification reading HCS | ✅ browser (direct Mirror Node + WebCrypto) and CLI |
+| RF-11 | The auditor agent's own account that earns and spends | ✅ the operator receives x402 and pays the HCS fees |
+| RF-12 | ENS subname with service records and rating | ✅ ENSv2 on Sepolia behind `ENS_ENABLED` (ENSIP-26 + `audithor.*`); tested end to end: UserRegistry + resolver proxies, subname `register`, records via `multicall`, read back with viem `getEnsText` |
+| RF-13 | The audited party cannot edit their own rating | 🟡 the subname belongs to Audithor's wallet (not the audited party). Fine-grained ENSv2 permissions: availability on Sepolia still to be confirmed |
+| RF-14 | MCP query "is it worth paying them?" | ✅ `should_pay` over HTTP (`POST /mcp`) and stdio; also `GET /api/should-pay` |
+| RF-15 | Test purchases from other agents | ⏳ pending (`scripts/pay-and-audit.mjs` is the base) |
+| RF-16 | Public opt-in ranking | ✅ Hall of Stones (`/hall`), opted-in accounts only |
 
-## Variables de entorno
+## Environment variables
 
-Copia `.env.example` a `.env` (los scripts `npm run …` lo cargan con `--env-file-if-exists`). **Los secretos van solo en variables de entorno**; `.env` y `data/` están en `.gitignore`. La llave privada nunca llega al navegador (`/api/config` solo expone datos públicos).
+Copy `.env.example` to `.env` (the `npm run …` scripts load it with `--env-file-if-exists`). **Secrets live only in environment variables**; `.env` and `data/` are in `.gitignore`. The private key never reaches the browser (`/api/config` exposes public data only).
 
-| Variable | Por defecto | Para qué |
+| Variable | Default | Purpose |
 |---|---|---|
-| `PORT`, `HOST` | `3000`, `0.0.0.0` | Servidor HTTP |
-| `PUBLIC_BASE_URL` | `http://localhost:3000` | URL pública: se graba en la piedra como `reportUrl` |
-| `DATA_DIR` | `./data` | Informes (JSON), índice y estado (tema creado) |
-| `CORS_ORIGINS` | vacío | Orígenes permitidos; vacío = solo mismo origen |
-| `RATE_LIMIT_PER_MIN`, `AUDIT_RATE_LIMIT_PER_MIN` | `30`, `6` | Límites por IP |
-| `TRUST_PROXY` | `false` | `true` detrás de un proxy (IP real para el rate limit) |
-| `HEDERA_NETWORK` | `testnet` | Red (todo el MVP es testnet) |
-| `HEDERA_OPERATOR_ID` / `HEDERA_OPERATOR_KEY` | vacío | **Cuenta del agente auditor**: graba piedras en HCS y cobra x402 |
+| `PORT`, `HOST` | `3000`, `0.0.0.0` | HTTP server |
+| `PUBLIC_BASE_URL` | `http://localhost:3000` | Public URL: recorded in the stone as `reportUrl` |
+| `DATA_DIR` | `./data` | Reports (JSON), index and state (created topic) |
+| `CORS_ORIGINS` | empty | Allowed origins; empty = same origin only |
+| `RATE_LIMIT_PER_MIN`, `AUDIT_RATE_LIMIT_PER_MIN` | `30`, `6` | Per-IP limits |
+| `TRUST_PROXY` | `false` | `true` behind a proxy (real IP for rate limiting) |
+| `HEDERA_NETWORK` | `testnet` | Network (the whole MVP is testnet) |
+| `HEDERA_OPERATOR_ID` / `HEDERA_OPERATOR_KEY` | empty | **Auditor agent account**: records stones on HCS and receives x402 |
 | `HEDERA_OPERATOR_KEY_TYPE` | `auto` | `auto` / `ecdsa` / `ed25519` |
-| `HCS_TOPIC_ID` | vacío | Tema de piedras. Vacío: se crea en la primera piedra y se guarda en `DATA_DIR/state.json` |
-| `X402_ENABLED` | `false` | Activa el cobro |
-| `X402_FACILITATOR_URL` | `https://api.testnet.blocky402.com` | Facilitador x402 de Hedera |
-| `X402_PAY_TO` | `HEDERA_OPERATOR_ID` | Cuenta que cobra |
-| `X402_ASSET` / `X402_AMOUNT` | `0.0.0` / `50000000` | HBAR en tinybars (0,5 HBAR) o un token HTS |
-| `X402_ASSET_DECIMALS` / `X402_ASSET_SYMBOL` | `8` / `HBAR` | Formato del precio |
-| `X402_FREE_FIRST` | `true` | Primera auditoría de cada cuenta gratis (RF-08) |
-| `X402_FEE_PAYER` | vacío | Si vacío se lee de `GET /supported` del facilitador |
-| `AUDIT_RULES_PATH` | `config/methodology.json` | Umbrales del método |
-| `ENS_ENABLED`, `SEPOLIA_RPC_URL`, `ENS_PRIVATE_KEY`, `ENS_PARENT_NAME` | vacío | P1: nombre rúnico en Sepolia |
-| `MCP_ENABLED` | `true` | Expone `POST /mcp` |
-| `PAYER_ACCOUNT_ID`, `PAYER_PRIVATE_KEY` | vacío | Solo para el cliente x402 de ejemplo |
+| `HCS_TOPIC_ID` | empty | Stones topic. Empty: created with the first stone and saved in `DATA_DIR/state.json` |
+| `X402_ENABLED` | `false` | Turns charging on |
+| `X402_FACILITATOR_URL` | `https://api.testnet.blocky402.com` | Hedera x402 facilitator |
+| `X402_PAY_TO` | `HEDERA_OPERATOR_ID` | Account that gets paid |
+| `X402_ASSET` / `X402_AMOUNT` | `0.0.0` / `50000000` | HBAR in tinybars (0.5 HBAR) or an HTS token |
+| `X402_ASSET_DECIMALS` / `X402_ASSET_SYMBOL` | `8` / `HBAR` | Price formatting |
+| `X402_FREE_FIRST` | `true` | First audit of each account is free (RF-08) |
+| `X402_FEE_PAYER` | empty | If empty, read from the facilitator's `GET /supported` |
+| `AUDIT_RULES_PATH` | `config/methodology.json` | Method thresholds |
+| `ENS_ENABLED`, `SEPOLIA_RPC_URL`, `ENS_PRIVATE_KEY`, `ENS_PARENT_NAME` | empty | P1: rune name on Sepolia |
+| `MCP_ENABLED` | `true` | Exposes `POST /mcp` |
+| `PAYER_ACCOUNT_ID`, `PAYER_PRIVATE_KEY` | empty | Only for the sample x402 client |
 
-## Configurar Hedera (HCS) y la cuenta del agente
+## Setting up Hedera (HCS) and the agent account
 
-1. Crea una cuenta de testnet en <https://portal.hedera.com> (ECDSA) y fondéala con el faucet. Esa es la **cuenta del agente auditor**.
-2. En `.env`: `HEDERA_OPERATOR_ID=0.0.x` y `HEDERA_OPERATOR_KEY=<llave privada DER o hex>`.
-3. Crea el tema de piedras (submit key = llave del operador, así solo Audithor puede grabar):
+1. Create a testnet account at <https://portal.hedera.com> (ECDSA) and fund it from the faucet. This is the **auditor agent account**.
+2. In `.env`: `HEDERA_OPERATOR_ID=0.0.x` and `HEDERA_OPERATOR_KEY=<DER or hex private key>`.
+3. Create the stones topic (submit key = the operator key, so only Audithor can write to it):
    ```bash
-   npm run hcs:create-topic      # imprime HCS_TOPIC_ID=0.0.y
+   npm run hcs:create-topic      # prints HCS_TOPIC_ID=0.0.y
    ```
-   Añade `HCS_TOPIC_ID` al `.env`. (Si no lo haces, el servidor lo crea con la primera piedra y lo guarda en `data/state.json`.)
-4. Reinicia: cada auditoría graba su piedra. Las auditorías previas pendientes se graban con el botón «Grabar en HCS» o `POST /api/reports/{hash}/publish`.
+   Add `HCS_TOPIC_ID` to `.env`. (If you skip this, the server creates the topic with the first stone and saves it in `data/state.json`.)
+4. Restart: every audit records its stone. Earlier pending audits are recorded with the "Record on Hedera" button or `POST /api/reports/{hash}/publish`.
 
-## Cobro por x402
+## Charging with x402
 
-- `X402_ENABLED=true` y `X402_PAY_TO` (o el operador). La primera auditoría de cada cuenta es gratuita.
-- Sin pago: `402 Payment Required` con cabecera `PAYMENT-REQUIRED` (base64 de `PaymentRequired`, x402 v2):
+- `X402_ENABLED=true` and `X402_PAY_TO` (or the operator). The first audit of each account is free.
+- Without payment: `402 Payment Required` with a `PAYMENT-REQUIRED` header (base64 of `PaymentRequired`, x402 v2):
   `{"scheme":"exact","network":"hedera:testnet","amount":"50000000","asset":"0.0.0","payTo":"0.0.x","maxTimeoutSeconds":180,"extra":{"feePayer":"0.0.7162784"}}`.
-- El cliente firma una `TransferTransaction` (pagador de la tx = `feePayer` del facilitador) y reintenta con `PAYMENT-SIGNATURE`. El servidor llama a `/verify` del facilitador, ejecuta la auditoría y luego `/settle`; si la liquidación falla no entrega el informe y no se cobra nada. La respuesta lleva `PAYMENT-RESPONSE` y el informe enlaza la transacción en HashScan.
-- Cliente de ejemplo (agente comprador):
+- The client signs a `TransferTransaction` (transaction payer = the facilitator's `feePayer`) and retries with `PAYMENT-SIGNATURE`. The server calls the facilitator's `/verify`, runs the audit, then `/settle`; if settlement fails it does not deliver the report and nothing is charged. The response carries `PAYMENT-RESPONSE` and the report links the transaction on HashScan.
+- Sample client (buyer agent):
   ```bash
-  PAYER_ACCOUNT_ID=0.0.x PAYER_PRIVATE_KEY=302e… npm run pay -- 0.0.AGENTE --api http://localhost:3000
+  PAYER_ACCOUNT_ID=0.0.x PAYER_PRIVATE_KEY=302e… npm run pay -- 0.0.AGENT --api http://localhost:3000
   ```
 
-## Demo end-to-end (para el video)
+## End-to-end demo (for the video)
 
-1. **Agente de control (simulado, declarado)**: crea en testnet un dueño, un agente y clientes fondeados por el dueño que le pagan, más un flujo circular:
+1. **Control agent (simulated, declared)**: creates on testnet an owner, an agent and owner-funded clients that pay it, plus a circular flow:
    ```bash
-   npm run seed            # requiere el operador con ~40 HBAR; guarda IDs en data/control-accounts.json
+   npm run seed            # needs the operator with ~40 HBAR; saves IDs to data/control-accounts.json
    ```
-2. **Cuenta honesta real**: elige una cuenta de testnet con clientes independientes (tu propio agente tras recibir pagos de otros equipos, o una cuenta pública con opt-in del dueño).
-3. Audita ambas en la UI (o `npm run smoke -- 0.0.HONESTA 0.0.CONTROL`) y muestra: escena Grabado/Grieta vs Bonk, tabla de evidencias con enlaces a HashScan, piedra rúnica y verificación en `/verificar` (lee Mirror Node directo).
-4. Verificación sin el servidor:
+2. **Real honest account**: pick a testnet account with independent clients (your own agent after receiving payments from other teams, or a public account with the owner's opt-in).
+3. Audit both in the UI (or `npm run smoke -- 0.0.HONEST 0.0.CONTROL`) and show: the Carved/Crack vs Bonk scene, the evidence table with HashScan links, the rune stone and verification at `/verify` (reads Mirror Node directly).
+4. Verification without the server:
    ```bash
-   npm run verify -- --topic 0.0.TEMA --seq N            # descarga el informe de la URL grabada
-   npm run verify -- --topic 0.0.TEMA --seq N --report informe.json
+   npm run verify -- --topic 0.0.TOPIC --seq N            # downloads the report from the recorded URL
+   npm run verify -- --topic 0.0.TOPIC --seq N --report report.json
    ```
 
-## Verificación independiente (RF-10)
+## Independent verification (RF-10)
 
-La piedra es un mensaje `audithor.cert/v1` en HCS (≤ 1 KB):
+The stone is an `audithor.cert/v1` message on HCS (≤ 1 KB):
 
 ```json
 {"account":"0.0.x","app":"audithor","engine":"1.0.0","issuedAt":"…","linkedPct":100,"network":"testnet",
@@ -120,73 +122,73 @@ La piedra es un mensaje `audithor.cert/v1` en HCS (≤ 1 KB):
  "score":0,"thirdPct":0,"verdict":"suspect","window":{"from":"…","to":"…"}}
 ```
 
-`reportHash` = SHA-256 del informe en JSON canónico (claves ordenadas, sin espacios, excluyendo el bloque `integrity`). Para verificar: leer `GET {mirror}/api/v1/topics/{tema}/messages/{seq}`, decodificar base64, obtener el informe (URL o copia propia), recalcular el hash y comparar. El tema tiene submit key: solo la llave de Audithor puede grabar en él.
+`reportHash` = SHA-256 of the report as canonical JSON (sorted keys, no whitespace, excluding the `integrity` block). To verify: read `GET {mirror}/api/v1/topics/{topic}/messages/{seq}`, base64-decode it, obtain the report (URL or your own copy), recompute the hash and compare. The topic has a submit key: only Audithor's key can write to it.
 
 ## MCP
 
-- HTTP (Streamable, sin estado): `POST /mcp`, herramienta `should_pay({account})`.
-- stdio (Claude Desktop u otro agente): `npm run mcp` (local) o `AUDITHOR_API=https://tu-despliegue npm run mcp`.
+- HTTP (Streamable, stateless): `POST /mcp`, tool `should_pay({account})`.
+- stdio (Claude Desktop or another agent): `npm run mcp` (local) or `AUDITHOR_API=https://your-deployment npm run mcp`.
 
 ```json
-{ "mcpServers": { "audithor": { "command": "node", "args": ["server/mcp/stdio.js"], "env": { "AUDITHOR_API": "https://tu-despliegue" } } } }
+{ "mcpServers": { "audithor": { "command": "node", "args": ["--import", "tsx", "server/mcp/stdio.ts"], "env": { "AUDITHOR_API": "https://your-deployment" } } } }
 ```
 
-## Arquitectura
+## Architecture
 
 ```
-navegador (public/, vanilla + brand kit) ──► API Fastify (server/app.js) ──► motor (server/audit/)
-     │                                          │   x402 (server/x402/) ──► facilitador Blocky402 ──► Hedera
-     │                                          │   piedra (server/hcs/) ──► HCS (SDK Hiero)
+browser (web/, React + TypeScript + Vite, brand kit) ──► Fastify API (server/app.ts) ──► engine (server/audit/)
+     │                                          │   x402 (server/x402/) ──► Blocky402 facilitator ──► Hedera
+     │                                          │   stone (server/hcs/) ──► HCS (Hiero SDK)
      │                                          │   ENS (server/ens/, P1) ──► Sepolia
-     │                                          │   MCP (server/mcp/) ◄── agentes compradores
-     └── verificador ──────────────► Mirror Node (directo, sin pasar por Audithor)
+     │                                          │   MCP (server/mcp/) ◄── buyer agents
+     └── verifier ──────────────► Mirror Node (direct, bypassing Audithor)
 ```
 
-Detalle en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md); método y umbrales en [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md) y en `/metodologia`; marca en [`docs/BRAND.md`](docs/BRAND.md).
+Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); method and thresholds in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) and at `/methodology`; brand in [`docs/BRAND.md`](docs/BRAND.md).
 
-## Modelo económico (requisito de Hedera)
+## Economic model (Hedera requirement)
 
-Audithor es un agente con cuenta propia en Hedera que **gana y gasta**:
+Audithor is an agent with its own Hedera account that **earns and spends**:
 
-| Flujo | Cuenta | Dirección | Visible en |
+| Flow | Account | Direction | Visible on |
 |---|---|---|---|
-| Cobro de auditorías por x402 (0,5 HBAR por defecto, la primera de cada cuenta gratis) | `X402_PAY_TO` (operador) | ingreso de terceros | HashScan (tx de liquidación del facilitador) |
-| Grabado de piedras en HCS (`TopicMessageSubmit`, una comisión de red por piedra) | operador | costo | HashScan (tema) |
-| Creación del tema y registros ENS (P1) | operador / wallet ENS | costo | HashScan / Etherscan Sepolia |
-| Compras de prueba a otros agentes (P1, pendiente) | operador | costo | HashScan |
+| Audit fees via x402 (0.5 HBAR by default, the first audit of each account free) | `X402_PAY_TO` (operator) | third-party income | HashScan (the facilitator's settlement tx) |
+| Recording stones on HCS (`TopicMessageSubmit`, one network fee per stone) | operator | cost | HashScan (topic) |
+| Topic creation and ENS records (P1) | operator / ENS wallet | cost | HashScan / Sepolia Etherscan |
+| Test purchases from other agents (P1, pending) | operator | cost | HashScan |
 
-Hipótesis de ingresos tras el hackathon: auditoría puntual por x402, re-certificación periódica y consulta previa al pago (MCP) cobrada al agente comprador. Audithor puede auditarse a sí mismo: sus ingresos deben venir de terceros (otros equipos), no del constructor.
+Post-hackathon revenue hypotheses: one-off audits via x402, periodic re-certification, and the pre-payment query (MCP) charged to the buyer agent. Audithor can audit itself: its income must come from third parties (other teams), not from the builder.
 
-## Despliegue
+## Deployment
 
 ```bash
 docker build -t audithor .
 docker run -p 3000:3000 --env-file .env -v audithor-data:/data audithor
 ```
 
-Cualquier PaaS con Docker o Node 22 sirve (Render, Fly.io, Railway). Pon `PUBLIC_BASE_URL` con el dominio final, `TRUST_PROXY=true` detrás de proxy y un volumen persistente en `/data`. El despliegue real requiere la cuenta del usuario.
+Any PaaS with Docker or Node 22 works (Render, Fly.io, Railway). Set `PUBLIC_BASE_URL` to the final domain, `TRUST_PROXY=true` behind a proxy, and a persistent volume at `/data`. A real deployment requires the user's own account.
 
-## Seguridad
+## Security
 
-Validación estricta de entradas (`0.0.N`, límites de tamaño, JSON schema sin propiedades extra), CORS cerrado por defecto, cabeceras seguras (CSP, `nosniff`, `frame-ancestors 'none'`), rate limiting por IP, cuerpo máximo de 16 KB, sin SSRF (solo el Mirror Node configurado, validado contra `*.hedera.com`, y el facilitador por https), errores sin secretos, llaves solo en el servidor.
+Strict input validation (`0.0.N`, size limits, JSON schema with no extra properties), CORS closed by default, secure headers (CSP, `nosniff`, `frame-ancestors 'none'`), per-IP rate limiting, 16 KB maximum body, no SSRF (only the configured Mirror Node, validated against `*.hedera.com`, and the facilitator over https), errors without secrets, keys only on the server.
 
-## Pruebas
+## Tests
 
-| Comando | Qué cubre |
+| Command | What it covers |
 |---|---|
-| `npm run test:unit` | Motor con **datos sintéticos** (declarados en `test/fixtures/synthetic-ledger.js`): caso honesto, wash trading, circular 2 y 3 saltos, fondeado por el dueño, sin historial, sin ingresos, concentración, misma llave, x402 vía facilitador; API (validación, CORS, x402 402→verify→settle, settle fallido); JSON canónico servidor = navegador; mensaje HCS; Mirror client (SSRF, reintentos, presupuesto); ENS |
-| `npm run test:integration` | Auditoría real contra Mirror Node de testnet y `GET /supported` de Blocky402 (se omiten con mensaje si no hay red) |
-| `npm run smoke` | E2E contra un servidor en marcha |
-| `npm run ui:check` | Capturas Playwright escritorio/móvil, consola y desbordes |
+| `npm run test:unit` | Engine with **synthetic data** (declared in `test/fixtures/synthetic-ledger.js`): honest case, wash trading, circular 2 and 3 hops, owner-funded, no history, no income, concentration, same key, x402 via facilitator; API (validation, CORS, x402 402→verify→settle, failed settle); canonical JSON server = browser; HCS message; Mirror client (SSRF, retries, budget); ENS |
+| `npm run test:integration` | Real audit against testnet Mirror Node and Blocky402's `GET /supported` (skipped with a message when offline) |
+| `npm run smoke` | E2E against a running server |
+| `npm run ui:check` | Playwright desktop/mobile screenshots, console and overflow checks |
 
-## Ética
+## Ethics
 
-Los hallazgos son evidencia enlazada, no acusaciones: el informe describe flujos observables, nunca intenciones. Auditar cuentas de terceros exige confirmar permiso (opt-in) y el Salón de Piedras solo muestra cuentas con opt-in. El scoring es por reglas y puede dar falsos positivos; cada informe declara umbrales y límites.
+Findings are linked evidence, not accusations: the report describes observable flows, never intent. Auditing third-party accounts requires confirming permission (opt-in), and the Hall of Stones shows only opted-in accounts. Scoring is rule-based and can produce false positives; every report declares its thresholds and limits.
 
-## Uso de herramientas de IA
+## AI tooling disclosure
 
-Este repositorio se desarrolló con ayuda de Claude (Anthropic) como asistente de programación: motor, API, UI y documentación fueron generados y revisados con IA bajo dirección del equipo. El brand kit (`brand/`) también se produjo con asistencia de IA.
+This repository was developed with help from Claude (Anthropic) as a coding assistant: engine, API, UI and documentation were generated and reviewed with AI under the team's direction. The brand kit (`brand/`) was also produced with AI assistance.
 
-## Licencia
+## License
 
 MIT

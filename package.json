@@ -8,18 +8,21 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "node --env-file-if-exists=.env server/index.js",
-    "dev": "node --env-file-if-exists=.env --watch-path=server --watch-path=public server/index.js",
-    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
-    "test:unit": "node --test \"test/unit/*.test.js\"",
-    "test:integration": "node --test \"test/integration/*.test.js\"",
-    "verify": "node --env-file-if-exists=.env scripts/verify-certificate.mjs",
-    "seed": "node --env-file-if-exists=.env scripts/seed-control-accounts.mjs",
-    "smoke": "node --env-file-if-exists=.env scripts/smoke-e2e.mjs",
-    "hcs:create-topic": "node --env-file-if-exists=.env scripts/create-topic.mjs",
-    "mcp": "node --env-file-if-exists=.env server/mcp/stdio.js",
-    "pay": "node --env-file-if-exists=.env scripts/pay-and-audit.mjs",
-    "ui:check": "node scripts/ui-check.cjs"
+    "start": "node --env-file-if-exists=.env --import tsx server/index.ts",
+    "dev": "node --env-file-if-exists=.env --import tsx --watch-path=server server/index.ts",
+    "test": "node --import tsx --test --test-concurrency=1 \"test/**/*.test.js\"",
+    "test:unit": "node --import tsx --test \"test/unit/*.test.js\"",
+    "test:integration": "node --import tsx --test \"test/integration/*.test.js\"",
+    "verify": "node --env-file-if-exists=.env --import tsx scripts/verify-certificate.mjs",
+    "seed": "node --env-file-if-exists=.env --import tsx scripts/seed-control-accounts.mjs",
+    "smoke": "node --env-file-if-exists=.env --import tsx scripts/smoke-e2e.mjs",
+    "hcs:create-topic": "node --env-file-if-exists=.env --import tsx scripts/create-topic.mjs",
+    "mcp": "node --env-file-if-exists=.env --import tsx server/mcp/stdio.ts",
+    "pay": "node --env-file-if-exists=.env --import tsx scripts/pay-and-audit.mjs",
+    "ui:check": "node scripts/ui-check.cjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web",
+    "build:web": "vite build --config web/vite.config.ts",
+    "dev:web": "vite --config web/vite.config.ts"
   },
   "license": "MIT",
   "dependencies": {
@@ -30,10 +33,22 @@
     "@hiero-ledger/sdk": "^2.91.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "fastify": "^5.12.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "tsx": "^4.23.15",
     "viem": "^2.58.8",
     "zod": "^4.6.7"
   },
   "overrides": {
     "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
   }
 }

@@ -1,4 +1,4 @@
-/* Lógica propia del brand book: tema, bindrune interactivo y escenas de dictamen. */
+/* Brand book logic: theme, interactive bindrune and verdict scenes. */
 (function () {
   const B = window.AudBindrune;
   const K = window.AudBonk;
@@ -49,7 +49,7 @@
   // Escenas
   const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => K.mountVerdictScene(el, el.dataset.scene));
   const sound = document.getElementById('sound-toggle');
-  // estado inicial: ya jugadas (muestran el estado final) sin anunciar
+  // initial state: already played (showing the final state) without announcing
   scenes.forEach((el) => K.playVerdict(el, el.dataset.verdict, { announce: false }));
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-play]');

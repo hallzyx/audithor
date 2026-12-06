@@ -1,6 +1,6 @@
 # Audithor · Microcopy catalog (EN primary · ES)
 
-**Source of truth for product screens:** `public/locales/en.json` and `public/locales/es.json` (stable keys, plural forms `{one, other}`). This file explains the rules and lists the key strings; when they differ, the locale files win. The landing page (`public/index.html`) still carries its own Spanish copy until it is redesigned.
+**Source of truth for product screens:** `web/public/locales/en.json` and `web/public/locales/es.json` (stable keys, plural forms `{one, other}`). This file explains the rules and lists the key strings; when they differ, the locale files win. The landing page (`web/src/pages/Home.tsx`) is now English-first as well.
 
 Two voices: **Skald** (formal, never jokes) and **Bonk** (one-line wink). If money, a certificate, evidence or a third-party account is involved → **Skald**.
 
@@ -31,7 +31,7 @@ Writing rules: sentences ≤ 15 words · one idea per sentence · numbers over a
 | `suspect` | **Suspicious** | **Sospechoso** | Bonk / Bonk | {pct} of income loops back from the agent itself. |
 | `none` | No verdict | Sin dictamen | — | No income in the last {days} days. Nothing to judge yet. |
 
-The "why" sentence is derived in the browser from the report's metrics and thresholds (`public/js/report-text.js`), never from the Spanish `verdict.summary` string, so the signed JSON and its hash are untouched.
+The "why" sentence is derived in the browser from the report's metrics and thresholds (`web/src/lib/reportText.ts`), never from the Spanish `verdict.summary` string, so the signed JSON and its hash are untouched.
 
 Class chips: Third party / Tercero · Owner-linked / Vinculado · Circular / Circular · No history / Sin historial · Not traced / No rastreada.
 

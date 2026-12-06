@@ -11,7 +11,7 @@ const fakeFetch = (pages, calls = []) => async (url) => {
   return new Response(JSON.stringify(body), { status: 200 });
 };
 
-test('pagina siguiendo links.next con límite y caché', async () => {
+test('paginates following links.next with a limit and cache', async () => {
   const calls = [];
   const pages = {
     '/api/v1/transactions?a=1': { transactions: [1, 2], links: { next: '/api/v1/transactions?a=2' } },
@@ -23,15 +23,15 @@ test('pagina siguiendo links.next con límite y caché', async () => {
   assert.deepEqual(r.items, [1, 2, 3]);
   assert.equal(r.truncated, true);
   await c.get('/api/v1/transactions?a=1');
-  assert.equal(calls.length, 2, 'la segunda lectura sale de caché');
+  assert.equal(calls.length, 2, 'the second read comes from cache');
 });
 
-test('anti-SSRF: rechaza rutas fuera de /api/v1 y otros orígenes', async () => {
+test('anti-SSRF: rejects paths outside /api/v1 and other origins', async () => {
   const c = new MirrorClient({ baseUrl: 'https://testnet.mirrornode.hedera.com', fetchImpl: fakeFetch({}) });
-  for (const p of ['https://evil.com/api/v1/x', '//evil.com/api/v1/x', '/api/v1/../admin', '/other']) await assert.rejects(c.get(p), /no permitida|no permitido/i, p);
+  for (const p of ['https://evil.com/api/v1/x', '//evil.com/api/v1/x', '/api/v1/../admin', '/other']) await assert.rejects(c.get(p), /not allowed/i, p);
 });
 
-test('reintenta 5xx y respeta el presupuesto', async () => {
+test('retries 5xx and respects the budget', async () => {
   let n = 0;
   const c = new MirrorClient({ baseUrl: 'https://testnet.mirrornode.hedera.com', retries: 2, fetchImpl: async () => (++n < 2 ? new Response('x', { status: 503 }) : new Response('{"ok":1}', { status: 200 })) });
   assert.deepEqual(await c.get('/api/v1/x'), { ok: 1 });

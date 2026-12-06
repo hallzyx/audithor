@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * QA del brand book con Playwright: abre brand/index.html (file://) en escritorio y móvil,
- * guarda capturas, informa errores de consola, desbordes horizontales y botones sin nombre accesible.
+ * Brand book QA with Playwright: opens brand/index.html (file://) on desktop and mobile,
+ * saves screenshots, reports console errors, horizontal overflows and buttons without an accessible name.
  * Uso: node brand/scripts/check-book.cjs [carpeta-capturas]
  */
 const { chromium } = require('playwright');
@@ -33,7 +33,7 @@ const pages = ['index.html', 'components/components.html'];
         await page.goto('file://' + path.join(ROOT, file), { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
         if (theme === 'light') await page.click('[data-theme-toggle]');
-        await page.waitForTimeout(1300); // deja terminar las escenas
+        await page.waitForTimeout(1300); // let the scenes finish
         const report = await page.evaluate(() => {
           const vw = document.documentElement.clientWidth;
           const overflow = [];
@@ -57,12 +57,12 @@ const pages = ['index.html', 'components/components.html'];
         console.log(`${bad ? '✗' : '✓'} ${file} · ${t.name} · ${theme} — scrollWidth ${report.scrollW}/${report.vw} · fuentes: ${report.fonts.join(', ') || 'fallback'}`);
         errors.forEach((e) => console.log('   consola', e));
         report.overflow.forEach((o) => console.log('   desborde', o));
-        report.unnamed.forEach((o) => console.log('   sin nombre', o));
+        report.unnamed.forEach((o) => console.log('   unnamed', o));
         await ctx.close();
       }
     }
   }
-  // Movimiento reducido: las escenas deben mostrar el estado final sin animación
+  // Reduced motion: scenes must show the final state without animation
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   await page.goto('file://' + path.join(ROOT, 'index.html'));

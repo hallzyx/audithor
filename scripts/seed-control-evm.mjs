@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Seed de cuentas de CONTROL en Hedera TESTNET usando solo el relay JSON-RPC (HTTPS, puerto 443).
-// Alternativa a seed-control-accounts.mjs para entornos sin acceso gRPC a los nodos de consenso.
-// En Hedera, enviar HBAR a una dirección EVM nueva crea la cuenta automáticamente (alias ECDSA).
-// Requiere HEDERA_OPERATOR_ID/KEY con llave ECDSA y ~40 HBAR. Llaves de control -> DATA_DIR (ignorado por git).
+// Seeds CONTROL accounts on Hedera TESTNET using only the JSON-RPC relay (HTTPS, port 443).
+// Alternative to seed-control-accounts.mjs for environments without gRPC access to consensus nodes.
+// On Hedera, sending HBAR to a new EVM address creates the account automatically (ECDSA alias).
+// Requires HEDERA_OPERATOR_ID/KEY with an ECDSA key and ~40 HBAR. Control keys -> DATA_DIR (git-ignored).
 //
-//   --scenario honest | wash | both   (por defecto both)
-//   honest: 4 clientes independientes pagan 2 veces cada uno al agente (ingresos de terceros).
-//   wash:   dueño fondea agente y clientes; clientes pagan al agente; el agente devuelve y el cliente reenvía (circular).
+//   --scenario honest | wash | both   (default: both)
+//   honest: 4 independent clients each pay the agent twice (third-party income).
+//   wash:   owner funds the agent and clients; clients pay the agent; the agent pays back and the client forwards it (circular).
 // Uso: NODE_USE_ENV_PROXY=1 node --env-file-if-exists=.env scripts/seed-control-evm.mjs
 import { createPublicClient, createWalletClient, http, parseEther, defineChain } from 'viem';
 import { privateKeyToAccount, generatePrivateKey } from 'viem/accounts';
@@ -18,7 +18,7 @@ import { parsePrivateKey } from '../server/hcs/hedera.js';
 
 const cfg = loadConfig();
 if (cfg.network !== 'testnet') { console.error('Solo testnet.'); process.exit(2); }
-if (!cfg.hedera.configured) { console.error('Faltan HEDERA_OPERATOR_ID y HEDERA_OPERATOR_KEY.'); process.exit(2); }
+if (!cfg.hedera.configured) { console.error('HEDERA_OPERATOR_ID and HEDERA_OPERATOR_KEY are missing.'); process.exit(2); }
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const scenario = arg('scenario', 'both');
 const RPC = process.env.HEDERA_JSON_RPC_URL || 'https://testnet.hashio.io/api';
@@ -27,19 +27,19 @@ const pub = createPublicClient({ chain, transport: http(RPC) });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const opRaw = parsePrivateKey(PrivateKey, cfg.hedera.operatorKey, cfg.hedera.operatorKeyType).toStringRaw();
-const operator = { label: 'operador', account: privateKeyToAccount(`0x${opRaw}`) };
+const operator = { label: 'operator', account: privateKeyToAccount(`0x${opRaw}`) };
 const wallet = (acct) => createWalletClient({ account: acct, chain, transport: http(RPC) });
 
-// Primera transferencia a una dirección nueva = creación automática de cuenta (~610k de gas); luego 21k.
+// First transfer to a new address = automatic account creation (~610k gas); afterwards 21k.
 const created = new Set();
 async function send(from, to, hbar, label) {
   const gasPrice = await pub.getGasPrice();
   const gas = created.has(to.account.address) ? 21000n : 1_000_000n;
   const hash = await wallet(from.account).sendTransaction({ to: to.account.address, value: parseEther(String(hbar)), gas, gasPrice });
   const rcpt = await pub.waitForTransactionReceipt({ hash, timeout: 60_000 });
-  if (rcpt.status !== 'success') throw new Error(`transferencia revertida: ${from.label} → ${to.label}`);
+  if (rcpt.status !== 'success') throw new Error(`transfer reverted: ${from.label} → ${to.label}`);
   created.add(to.account.address);
-  console.log(`  → ${from.label} paga ${hbar} HBAR a ${to.label} (${label}) ${rcpt.status} ${hash.slice(0, 12)}…`);
+  console.log(`  → ${from.label} pays ${hbar} HBAR to ${to.label} (${label}) ${rcpt.status} ${hash.slice(0, 12)}…`);
   return hash;
 }
 const mk = (label) => { const pk = generatePrivateKey(); return { label, pk, account: privateKeyToAccount(pk) }; };
@@ -49,7 +49,7 @@ async function resolveId(w) {
     if (r.ok) { w.id = (await r.json()).account; return w.id; }
     await sleep(1500);
   }
-  throw new Error(`No se resolvió el ID de ${w.label}`);
+  throw new Error(`Could not resolve the ID of ${w.label}`);
 }
 
 async function honest() {
@@ -64,9 +64,9 @@ async function honest() {
 }
 async function wash() {
   console.log('\nEscenario WASH TRADING / circular…');
-  const owner = mk('dueño-wash'), agent = mk('agente-wash');
+  const owner = mk('owner-wash'), agent = mk('agent-wash');
   const clients = [1, 2, 3].map((i) => mk(`cliente-vinculado-${i}`));
-  await send(operator, owner, 30, 'fondeo dueño');
+  await send(operator, owner, 30, 'owner funding');
   await send(owner, agent, 2, 'fondeo agente');
   for (const c of clients) await send(owner, c, 3, 'fondeo cliente vinculado');
   for (let round = 0; round < 3; round++) for (const c of clients) await send(c, agent, 0.5, 'pago por servicio (control)');
@@ -77,7 +77,7 @@ async function wash() {
 }
 
 const file = path.join(cfg.dataDir, 'control-accounts-evm.json');
-const out = { note: 'Cuentas de CONTROL simuladas (testnet) vía JSON-RPC. No son clientes reales.', createdAt: new Date().toISOString(), network: 'testnet' };
+const out = { note: 'Simulated CONTROL accounts (testnet) via JSON-RPC. Not real clients.', createdAt: new Date().toISOString(), network: 'testnet' };
 const ser = (w) => ({ id: w.id, evm: w.account.address, privateKey: w.pk });
 const save = async () => { await mkdir(cfg.dataDir, { recursive: true }); await writeFile(file, JSON.stringify(out, null, 2), { mode: 0o600 }); };
 try {
