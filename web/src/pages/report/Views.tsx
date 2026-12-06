@@ -92,6 +92,7 @@ function CertificateCard({ c, reload }: { c: Ctx; reload: (cert: any) => void })
   const [busy, setBusy] = useState(false);
   const cert = META.cert || { status: 'pending_config' };
   const published = cert.status === 'published';
+  const ensName: string | null = META.ens?.name || null;
   const topicId = cert.topicId || META.topicId;
   const status = published ? t('cert.published', { date: fmtDate(cert.publishedAt || R.generatedAt), topic: topicId, seq: cert.sequence }) : cert.status === 'failed' ? t('cert.failed') : META.hcsConfigured ? t('cert.notRecorded') : t('cert.pendingConfig');
 
@@ -116,10 +117,14 @@ function CertificateCard({ c, reload }: { c: Ctx; reload: (cert: any) => void })
           <p className="cert__flavor">{t('cert.flavor')}</p>
           <p className="cert__status"><span className={`dot ${published ? 'is-ok' : ''}`} aria-hidden="true" />{status}</p>
           <p className="cert__hash">{t('cert.hash')} <Copyable value={R.integrity.hash} shown={`${R.integrity.hash.slice(0, 10)}…${R.integrity.hash.slice(-6)}`} /></p>
+          {ensName ? <p className="cert__hash">{t('cert.ens')} <Copyable value={ensName} shown={ensName} /></p> : null}
         </div>
       </div>
       <div className="cert__actions">
         <button type="button" className="aud-btn aud-btn--sm" onClick={() => openVerify(c)}><Icon name="runa-dagaz" />{t('actions.verify')}</button>
+        {ensName ? (
+          <a className="aud-btn aud-btn--sm aud-btn--ghost" href={`https://sepolia.app.ens.domains/${ensName}`} target="_blank" rel="noopener noreferrer">{t('cert.ensView')}<span className="aud-visually-hidden">{` ${t('common.newTab')}`}</span></a>
+        ) : null}
         {published ? (
           <a className="aud-btn aud-btn--sm aud-btn--ghost" href={`https://hashscan.io/${R.network}/topic/${topicId}`} target="_blank" rel="noopener noreferrer">{t('cert.hashscan')}<span className="aud-visually-hidden">{` ${t('common.newTab')}`}</span></a>
         ) : META.hcsConfigured ? (

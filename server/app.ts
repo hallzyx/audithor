@@ -22,7 +22,7 @@ import { registerMcp } from './mcp/http.js';
 
 const WEB = path.join(ROOT, 'dist', 'web');
 // Routes served by the React SPA (the client picks the page; unknown ones show the client 404).
-const SPA_ROUTES = ['/', '/verificar', '/salon', '/metodologia', '/verify', '/hall', '/methodology'];
+const SPA_ROUTES = ['/', '/verificar', '/salon', '/metodologia', '/verify', '/hall', '/methodology', '/ppt'];
 const REPORT_VIEWS = new Set(['graph', 'evidence', 'method']);
 
 export async function buildApp(svc: Services, { logger = true }: { logger?: boolean } = {}) {

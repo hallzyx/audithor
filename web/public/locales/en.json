@@ -209,6 +209,8 @@
     "notRecorded": "Signed with SHA-256. Not recorded on Hedera yet.",
     "failed": "Recording on Hedera failed. You can try again.",
     "hash": "Fingerprint",
+    "ens": "ENS name",
+    "ensView": "View on ENS",
     "hashscan": "View on HashScan",
     "record": "Record on Hedera",
     "recordedToast": "Stone recorded on Hedera",

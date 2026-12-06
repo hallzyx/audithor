@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { AppLayout, SiteLayout } from './components/Layouts';
 import { Hall } from './pages/Hall';
@@ -7,10 +8,14 @@ import { NotFound } from './pages/NotFound';
 import { Verify } from './pages/Verify';
 import { LegacyReportRedirect, Report } from './pages/report/Report';
 
+// Pitch deck: its own chunk and stylesheet, loaded only on /ppt.
+const Deck = lazy(() => import('./pages/ppt/Deck').then((m) => ({ default: m.Deck })));
+
 /** SPA routes. */
 export function App() {
   return (
     <Routes>
+      <Route path="/ppt" element={<Suspense fallback={null}><Deck /></Suspense>} />
       <Route element={<SiteLayout />}>
         <Route path="/" element={<Home />} />
       </Route>

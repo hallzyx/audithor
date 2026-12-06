@@ -209,6 +209,8 @@
     "notRecorded": "Firmado con SHA-256. Aún no grabado en Hedera.",
     "failed": "Falló la grabación en Hedera. Puedes reintentar.",
     "hash": "Huella",
+    "ens": "Nombre ENS",
+    "ensView": "Ver en ENS",
     "hashscan": "Ver en HashScan",
     "record": "Grabar en Hedera",
     "recordedToast": "Piedra grabada en Hedera",
