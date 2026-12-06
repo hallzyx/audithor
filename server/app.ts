@@ -195,7 +195,7 @@ export async function buildApp(svc: Services, { logger = true }: { logger?: bool
 
       await store.saveReport(report, { listed: Boolean(req.body.listed), payment });
       const certificate = req.body.publish === false ? { status: 'not_requested' } : await svc.certify(report);
-      return reply.code(201).send({ hash: report.integrity.hash, reportUrl: svc.reportUrl(report.integrity.hash), pageUrl: `${cfg.publicUrl}/informe/${report.integrity.hash}`, payment, certificate, report });
+      return reply.code(201).send({ hash: report.integrity.hash, reportUrl: svc.reportUrl(report.integrity.hash), pageUrl: `${cfg.publicUrl}/report/${report.integrity.hash}`, payment, certificate, report });
     },
   );
 

@@ -166,6 +166,8 @@ docker build -t audithor .
 docker run -p 3000:3000 --env-file .env -v audithor-data:/data audithor
 ```
 
+Full VPS guide (Compose, Dokploy/Traefik, backups, updates): [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
 Any PaaS with Docker or Node 22 works (Render, Fly.io, Railway). Set `PUBLIC_BASE_URL` to the final domain, `TRUST_PROXY=true` behind a proxy, and a persistent volume at `/data`. A real deployment requires the user's own account.
 
 ## Security

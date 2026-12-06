@@ -26,7 +26,7 @@ export async function shouldPay(svc, account, { maxAgeMs = FRESH_MS, allowAudit 
     linked_pct: report.metrics.pct.linked,
     window_days: report.window.effectiveDays,
     summary: v.summary,
-    evidence_url: `${cfg.publicUrl}/informe/${report.integrity.hash}`,
+    evidence_url: `${cfg.publicUrl}/report/${report.integrity.hash}`,
     report_url: svc.reportUrl(report.integrity.hash),
     report_hash: report.integrity.hash,
     hcs_topic: cert.status === 'published' ? cert.topicId : null,

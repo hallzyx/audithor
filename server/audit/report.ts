@@ -262,7 +262,7 @@ function verdictSummary(code, m, rules, clients) {
   return `Verdict: Suspicious. ${fmt(m.pct.linked)} % of income comes from owner-linked accounts or circular flows. Only ${fmt(m.pct.third)} % comes from independent third parties.`;
 }
 
-const fmt = (n) => String(n).replace('.', ',');
+const fmt = (n) => String(n);
 const sum = (a) => a.reduce((s, v) => s + v, 0);
 const uniq = (a) => [...new Set(a.filter(Boolean))];
 function round(n, d) {

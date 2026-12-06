@@ -1,0 +1,30 @@
+# Audithor single-container deployment.
+#   cp .env.example .env   # fill in testnet values only
+#   docker compose up -d --build   # standalone use needs a proxy or a temporary ports mapping
+services:
+  audithor:
+    build: .
+    image: audithor:latest
+    container_name: audithor
+    env_file: .env
+    environment:
+      # Fixed inside the container regardless of what .env says.
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      DATA_DIR: /data
+    # No host port is published: Dokploy/Traefik (or any proxy on the same Docker network)
+    # routes to container port 3000.
+    expose:
+      - "3000"
+    volumes:
+      - audithor-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  audithor-data:

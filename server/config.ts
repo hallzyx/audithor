@@ -120,7 +120,7 @@ export function publicConfig(cfg) {
 
 export function formatPrice(x) {
   const n = Number(x.amount) / 10 ** x.assetDecimals;
-  return `${n.toLocaleString('es-PE', { maximumFractionDigits: 6 })} ${x.assetSymbol}`;
+  return `${n.toLocaleString('en-US', { maximumFractionDigits: 6 })} ${x.assetSymbol}`;
 }
 
 export function hasFile(p) {

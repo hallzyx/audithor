@@ -1,8 +1,19 @@
+# Never ship secrets, runtime data or local artifacts in the image.
 node_modules
-data
+.git
+.gitignore
 .env
 .env.*
-.git
+!.env.example
+data
+dist
 .qa
 brand/.qa
+screenshots*
+*.log
+coverage
 test
+docs
+.DS_Store
+Dockerfile
+.dockerignore
