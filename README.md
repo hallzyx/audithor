@@ -193,4 +193,4 @@ This repository was developed with help from Claude (Anthropic) as a coding assi
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
