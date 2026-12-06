@@ -35,6 +35,10 @@ export async function buildApp(svc: Services, { logger = true }: { logger?: bool
     ajv: { customOptions: { removeAdditional: false, coerceTypes: false, allErrors: false } },
   });
 
+  // "Pay with HashPack" (WalletConnect) needs its relay, explorer API and verify iframe; only opened when a project ID is set.
+  const wc = cfg.walletConnectProjectId;
+  const wcHttp = wc ? ['https://*.walletconnect.com', 'https://*.walletconnect.org', 'https://*.reown.com'] : [];
+  const wcWss = wc ? ['wss://*.walletconnect.com', 'wss://*.walletconnect.org'] : [];
   await app.register(helmet, {
     contentSecurityPolicy: {
       directives: {
@@ -42,8 +46,9 @@ export async function buildApp(svc: Services, { logger = true }: { logger?: bool
         scriptSrc: ["'self'"],
         styleSrc: ["'self'", 'https://fonts.googleapis.com', "'unsafe-inline'"],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-        imgSrc: ["'self'", 'data:'],
-        connectSrc: ["'self'", cfg.mirrorUrl],
+        imgSrc: ["'self'", 'data:', ...wcHttp],
+        connectSrc: ["'self'", cfg.mirrorUrl, ...wcHttp, ...wcWss],
+        frameSrc: wc ? ["'self'", 'https://verify.walletconnect.com', 'https://verify.walletconnect.org'] : ["'none'"],
         objectSrc: ["'none'"],
         frameAncestors: ["'none'"],
         baseUri: ["'self'"],
